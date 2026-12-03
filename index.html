@@ -2260,7 +2260,8 @@ function addLoot(it,quiet){
   if(!quiet&&!it.leg)toast('<span style="color:'+R.c+'">'+it.name+'</span><br><small>'+R.n+' · Stufe '+it.lvl+'</small>',2200);
   save();ui(true);
 }
-let xT=[.15,.3],xRec=[0,0];
+let xT=[.15,.3],xRec=[0,0],xTg=[];
+function xTargets(main,n){const out=[];if(!main)return out;const cand=enemies.filter(e=>!e.dead&&!e.boss&&e!==main&&e.y>-e.h/2).sort((a,b)=>(b.y+b.h)-(a.y+a.h));for(let i=0;i<n;i++)out.push(cand[i]||main);return out;}
 const xSlots=()=>legOf('s')==='kalamari'?1+((S.L.arm||0)>=1?1:0):0;
 const xw=()=>(S.eq.x||(S.eq.x=[]));
 const xAct=()=>xw().slice(0,xSlots()).filter(Boolean);
@@ -2452,7 +2453,7 @@ function update(dt){
       if(rk)texts.push({x:mx,y:my-6,s:'RAKETE!',sfx:true,col:'#ff7a3a',rot:rnd(-.2,.2),l:.6,a:0});
       if(lw==='dj'&&shotN%4===0){for(const o of enemies.slice())if(!o.dead&&o.y>-o.h/2){zaps.push({x1:mx,y1:my,x2:o.x+o.w/2,y2:o.y+o.h/2,l:.2});hit(o,shotDmg()*.3,false,null,false,'strom');}texts.push({x:TX+21,y:TY-18,s:'BEAT-DROP!',sfx:true,col:'#ffe14a',rot:rnd(-.2,.2),l:.7,a:0});}}flashes.push({x:mx,y:my,r:7,l:.08,m:.08,col:S.eq.w.el?ELS[S.eq.w.el].glow:'180,240,255'});}
   }
-  {const X=xAct();for(let i=0;i<X.length;i++){const w=X[i];xT[i]-=dt;xRec[i]=Math.max(0,xRec[i]-dt);if(tg&&xT[i]<=0&&tg.y>-tg.h/3&&!rocket&&!dead){xT[i]=1/(rate()*w.rm/S.eq.w.rm)*(freezeT>0?2.2:1);const Wm=WMAN[w.man]||{};if(Wm.jam&&Math.random()<Wm.jam){xT[i]=1.2;continue;}
+  {const X=xAct();xTg=xTargets(tg,X.length);for(let i=0;i<X.length;i++){const w=X[i],tg=xTg[i];xT[i]-=dt;xRec[i]=Math.max(0,xRec[i]-dt);if(tg&&xT[i]<=0&&tg.y>-tg.h/3&&!rocket&&!dead){xT[i]=1/(rate()*w.rm/S.eq.w.rm)*(freezeT>0?2.2:1);const Wm=WMAN[w.man]||{};if(Wm.jam&&Math.random()<Wm.jam){xT[i]=1.2;continue;}
     const tp=tipPos(i),a=aim(tg,tp),mx=tp.x+face*Math.cos(a)*10,my=tp.y+Math.sin(a)*10;xRec[i]=.07;shots.push({x:mx,y:my,tg,d:shotDmg()*w.dm/S.eq.w.dm,el:w.el||null,el2:w.el2||null,man:w.man,bn:Wm.bounce?1:0,bm:.35});flashes.push({x:mx,y:my,r:6,l:.08,m:.08,col:w.el?ELS[w.el].glow:'180,240,255'});}}}
   for(const b of shots){
     if(b.tg.dead||b.orph){if(!b.orph){b.orph=true;b.ol=.45;if(b.vx==null){b.vx=0;b.vy=-1;}}
@@ -2565,7 +2566,7 @@ function draw(){
       const path=()=>{c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(cx,cy,tp.x,tp.y+2);};c.lineCap='round';
       path();c.strokeStyle=OL;c.lineWidth=4.6;c.stroke();path();c.strokeStyle='#c4508e';c.lineWidth=3.2;c.stroke();path();c.strokeStyle='rgba(255,170,210,.55)';c.lineWidth=1;c.stroke();
       c.fillStyle='#ffd0e4';for(const t of [.3,.55,.8]){const u=1-t,px=u*u*bx+2*u*t*cx+t*t*tp.x,py=u*u*by+2*u*t*cy+t*t*(tp.y+2);c.beginPath();EL(c,px+face*.9,py,.7,.7);c.fill();}
-      const tg2=target(),a2=tg2?aim(tg2,tp):-.5;c.save();c.translate(tp.x,tp.y);c.scale(face,1);c.rotate(a2);c.drawImage(A.gun[X[i].man||'std'],-4-(xRec[i]>0?2:0),-7,15,11.5);c.restore();
+      const tg2=(xTg[i]&&!xTg[i].dead)?xTg[i]:target(),a2=tg2?aim(tg2,tp):-.5;c.save();c.translate(tp.x,tp.y);c.scale(face,1);c.rotate(a2);c.drawImage(A.gun[X[i].man||'std'],-4-(xRec[i]>0?2:0),-7,15,11.5);c.restore();
       c.fillStyle=OL;c.beginPath();EL(c,tp.x,tp.y+2,2.1,2.1);c.fill();c.fillStyle='#c4508e';c.beginPath();EL(c,tp.x,tp.y+2,1.4,1.4);c.fill();}}}
   for(const b of bons){if(b.wt!=null){c.globalAlpha=Math.max(0,1-b.wt/.6);c.drawImage(A.bonW,b.x-4.5,b.y-11+b.wt*6,9,11);c.globalAlpha=1;continue;}if(b.land&&b.t>7&&Math.floor(time*8)%2)continue;c.drawImage(A.bon,b.x-4.5,b.y-11+(b.land?Math.sin(time*4+b.x):0),9,11);}
   if(discoT>0){c.save();c.translate(Math.round(W/2-15),Math.round(bossY+4+Math.sin(time*3)*2));c.drawImage(A.ab.disco,0,0,28,28);c.restore();}
@@ -2984,7 +2985,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.40</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.41</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstand sichern &amp; laden<em>›</em></button><button class="mit red" id="mDel">🗑 Alles löschen<em>›</em></button></div>'
