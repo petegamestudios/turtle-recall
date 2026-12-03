@@ -539,6 +539,9 @@ html,body,button,canvas{-webkit-touch-callout:none;touch-action:manipulation}
 .ptop #menuBtn{width:34px;height:34px;border-radius:10px;flex:none}
 .ptop .pill{margin-left:auto;padding:3px 9px 3px 5px;text-transform:none;letter-spacing:0}
 .ptop .pillbtn.autob{margin-right:0}
+/* v3.39 Knöpfe mittig */
+.side{top:50%!important;transform:translateY(-50%)}
+#top{top:20px!important}
 </style>
 </head>
 <body>
@@ -2981,7 +2984,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.38</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.39</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstand sichern &amp; laden<em>›</em></button><button class="mit red" id="mDel">🗑 Alles löschen<em>›</em></button></div>'
@@ -3010,7 +3013,7 @@ function resize(){
   fxC.width=Math.round(st.width*dpr);fxC.height=Math.round(cssH*dpr);const oldK=K;K=fxC.width/W;pxC.width=fxC.width;pxC.height=fxC.height;
   buildArt();if(changed||Math.abs(oldK-K)>.01||!BG||BG.width!==Math.ceil(W*K))buildBG();
   canvasTop=top;
-  const kb=$('kb').getBoundingClientRect();bossY=Math.round((kb.bottom-st.top-top)/scale)-2;{const mr=document.querySelector('.side.r .minirow');if(mr){const r=mr.getBoundingClientRect();comboY=Math.round((r.bottom-st.top-top)/scale)+12;}}
+  const kb=$('kb').getBoundingClientRect();bossY=Math.round((kb.bottom-st.top-top)/scale)-2;comboY=Math.round((kb.bottom-st.top-top)/scale)+14;
   for(const e of enemies)if(e.boss)e.ty=bossY;
 }
 function updLoot(){const st=$('stage').getBoundingClientRect(),pr=$('lootBtn').querySelector('.tile').getBoundingClientRect();if(pr.width)lootT={x:(pr.left+pr.width/2-st.left)/scale,y:(pr.top+pr.height/2-st.top-canvasTop)/scale};}
