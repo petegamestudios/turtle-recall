@@ -1783,7 +1783,7 @@ const maxHP=(st=S.stage)=>Math.round(100*(1+.06*S.lv.armor)*sF(st)*LH()*S.eq.s.h
 const regen=()=>maxHP()*Math.min(.015,.003+.00015*S.lv.armor)*(1+S.eq.s.rg);
 const ALB={w:Object.keys(LEGENDS).filter(k=>LEGENDS[k].k==='w'),s:Object.keys(LEGENDS).filter(k=>LEGENDS[k].k==='s'),b:['strudel','tuete','oel','hai','krabbe','ente','krake','fernseher','klo','handy','kuehl','teppich']};
 const albKey=(pg,id)=>pg==='b'?'boss_'+id:id;
-const rbCost=id=>id==='kalamari'?150:15;
+const rbCost=id=>Math.max(id==='kalamari'?150:15,Math.ceil(pearlsFor(S.best||1)*(id==='kalamari'?.25:.1)));
 function albumDone(pg){const a=S.album||{};return ALB[pg].every(id=>a[albKey(pg,id)]);}
 function albumPct(){const a=S.album||{};let n=0,t=0;for(const pg in ALB)for(const id of ALB[pg]){t++;if(a[albKey(pg,id)])n++;}return Math.round(n/t*100);}
 const enemyDmg=(m,st=S.stage)=>Math.ceil(25*m*sF(st)*Math.min(1,.3+st*.05)*wutF());
@@ -1839,16 +1839,16 @@ const LEG=[
   {id:'start',name:'Strömung',icon:FLAGICON,base:10,g:1.25,eff:l=>'Start auf Stufe '+(1+5*l),max:()=>Math.max(0,Math.floor((S.best*.6-1)/5))}
 ];
 LEG.push({id:'fin',name:'Flossen-Training',icon:FINICON,base:100,g:2,eff:l=>l?'Auto-Schwimmen, Tempo ×'+dec(1+.35*(l-1)):'Auto-Schwimmen gesperrt',next:l=>l===1?'freischalten':'×'+dec(1+.35*(l-1)),max:()=>10},
-  {id:'tough',name:'Zähe Haut',icon:HEARTICON,base:400,g:4,eff:l=>'+'+l+' Boss-Treffer aushalten',max:()=>3},
-  {id:'stam',name:'Lange Puste',icon:FINICON,base:250,g:3,eff:l=>(3+l)+' Rollen am Stück',max:()=>3},
-  {id:'refl',name:'Panzer-Reflex',icon:$('icTap').src,base:150,g:2.2,eff:l=>'Unverwundbar '+(.32+.05*l).toFixed(2).replace('.',',')+' s',max:()=>5},
-  {id:'arm',name:'Noch ’n Arm',icon:ICONS.dmg,base:600,g:1,eff:l=>l?'3 Waffen mit der Kalamari-Kombo':'2 Waffen mit der Kalamari-Kombo',max:()=>1},
+  {id:'tough',name:'Zähe Haut',icon:HEARTICON,base:400,g:4,rs:[80,160,240],eff:l=>'+'+l+' Boss-Treffer aushalten',max:()=>3},
+  {id:'stam',name:'Lange Puste',icon:FINICON,base:250,g:3,rs:[60,140,220],eff:l=>(3+l)+' Rollen am Stück',max:()=>3},
+  {id:'refl',name:'Panzer-Reflex',icon:$('icTap').src,base:150,g:2.2,rs:[50,100,150,200,250],eff:l=>'Unverwundbar '+(.32+.05*l).toFixed(2).replace('.',',')+' s',max:()=>5},
+  {id:'arm',name:'Noch ’n Arm',icon:ICONS.dmg,base:600,g:1,rs:[300],eff:l=>l?'3 Waffen mit der Kalamari-Kombo':'2 Waffen mit der Kalamari-Kombo',max:()=>1},
   {id:'nemesis',name:'Erzfeind',icon:ICONS.dmg,base:80,g:1.6,eff:l=>'Boss-Schaden '+pct(Math.pow(1.25,l))},
   {id:'equip',name:'Ausrüstungs-Automatik',icon:$('icLoot').src,base:750,g:1,eff:l=>l?'Bessere Beute wird angelegt':'Beute nur per Hand anlegen',max:()=>1},
   {id:'auto',name:'Autopilot',icon:$('icGear').src,base:2000,g:1,eff:l=>l?'Kauft Upgrades von selbst':'Upgrades nur per Hand',max:()=>1},
   {id:'abauto',name:'Fähigkeiten-Automatik',icon:$('icTap').src,base:25000,g:1,eff:l=>l?'Fähigkeiten zünden von selbst':'Fähigkeiten nur per Hand',max:()=>1});
 LEG.push({id:'rate',name:'Angriffstempo',icon:ICONS.rate,base:3,g:1.35,eff:l=>'Schussrate ×'+dec(Math.pow(1.05,l)),max:()=>30});
-const legCost=(u,l)=>Math.ceil(u.base*Math.pow(u.g,l));
+const legCost=(u,l)=>u.rs?Math.max(u.base,pearlsFor(u.rs[Math.min(l,u.rs.length-1)])):Math.ceil(u.base*Math.pow(u.g,l));
 const ABS={
   rocket:{n:'Panzer-Rakete',cost:0,d:'Schießt sich senkrecht durch allen Müll über der Schildkröte (25× Schussschaden).',q:'„Ich hab keine Höhenangst. Nur Landeangst.“'},
   disco:{n:'Quallen-Disco',cost:6,d:'Aller Müll erstarrt 5 s im Tanz und nimmt +50 % Schaden.',q:'„Ein bisschen Glitzer hat noch keinem geschadet. Außer der Umwelt.“'},
@@ -1858,6 +1858,7 @@ const ABS={
   abfuhr:{n:'Müllabfuhr',cost:8,d:'Ein Müllabfuhr-U-Boot saugt den Meeresboden sauber: Verschmutzung −35 % (+5 % je Stufe, max. 60 %) und frisst tief sinkenden Müll (30× Schussschaden).',q:'„Montags, mittwochs, freitags. Und jetzt.“'},
   wal:{n:'Wal-Pups-Tsunami',cost:25,d:'Eine Blasenwelle drückt allen Müll nach oben (12× Schussschaden).',q:'„Pardon. War der Krill von gestern.“'}};
 const abLv=id=>S.ab[id]||0;
+const slotCost=()=>Math.max(30,pearlsFor(120));const AB_RS={disco:50,abfuhr:60,krake:80,moewe:100,selfie:120,wal:150};const abCost=id=>AB_RS[id]?Math.max(ABS[id].cost,pearlsFor(AB_RS[id])):ABS[id].cost;
 const abUp=l=>Math.max(5,Math.ceil(pearlsFor(25*(l+1))*.5));
 const abDmg=(id,m)=>shotDmg()*m*(1+.35*(abLv(id)-1));
 
@@ -2854,12 +2855,12 @@ function legacyModal(tab){
   }else{
     h+='<div class="slots">';
     for(let k=0;k<2;k++){const id=S.eqAb[k];
-      if(k>=S.slots)h+='<button class="slot lock" id="slotBuy"'+(S.pearls>=30?'':' disabled')+'><span>Platz 2</span><small>'+P+'30 freischalten</small></button>';
+      if(k>=S.slots)h+='<button class="slot lock" id="slotBuy"'+(S.pearls>=slotCost()?'':' disabled')+'><span>Platz 2</span><small>'+P+fmt(slotCost())+' freischalten</small></button>';
       else h+='<div class="slot">'+(id?'<img src="'+AB_URL[id]+'" alt=""><span>'+ABS[id].n+'</span>':'<span>Platz '+(k+1)+'</span><small>leer – unten ausrüsten</small>')+'</div>';}
     h+='</div><p class="lnote">Pfandbons laden die Power (bis 3 Ladungen). Fähigkeit unten rechts im Spiel antippen.</p>';
     for(const id in ABS){const A=ABS[id],l=abLv(id),eq=S.eqAb.includes(id),op=abOpen.has(id);
       let btns='';
-      if(!l)btns='<button class="ubtn abBuy" data-ab="'+id+'"'+(S.pearls>=A.cost?'':' disabled')+'><span>Kaufen</span><em>'+P+A.cost+'</em></button>';
+      if(!l)btns='<button class="ubtn abBuy" data-ab="'+id+'"'+(S.pearls>=abCost(id)?'':' disabled')+'><span>Kaufen</span><em>'+P+fmt(abCost(id))+'</em></button>';
       else{btns='<div class="bcol"><button class="pillbtn abEq'+(eq?' on':'')+'" data-ab="'+id+'">'+(eq?'✓ Aktiv':'Ausrüsten')+'</button>'+(l<10?'<button class="pillbtn abUp" data-ab="'+id+'"'+(S.pearls>=abUp(l)?'':' disabled')+'>Lv+ '+P+abUp(l)+'</button>':'<span class="maxl">Max</span>')+'</div>';}
       h+='<div class="bcard ab2'+(eq?' eq':'')+'"><div class="bic"><img src="'+AB_URL[id]+'" alt="">'+(l?'<span class="lvb">Lv '+l+'</span>':'')+'</div><div class="bt tog" data-a="'+id+'"><b>'+A.n+'</b><small>'+(op?A.d+(l>1?' Stärke +'+(l-1)*35+' %.':''):(l?'Tippen für Details':'Noch nicht freigeschaltet · Tippen für Details'))+'</small>'+(op?'<small class="quote">'+A.q+'</small>':'')+'</div>'+btns+'</div>';}
   }
@@ -2872,8 +2873,8 @@ function legacyModal(tab){
   box.querySelectorAll('.buy[data-i]').forEach(b=>b.onclick=()=>{const u=LEG[+b.dataset.i],l=S.L[u.id]||0,c=legCost(u,l);if(S.pearls<c||(u.max&&l>=u.max()))return;const m0=maxHP();S.pearls-=c;S.L[u.id]=l+1;if(u.id==='hp')S.hp+=maxHP()-m0;save();ui(true);
     legacyModal();});
   if($('jump'))$('jump').onclick=()=>{closeSheet();jumpTo();};
-  if($('slotBuy'))$('slotBuy').onclick=()=>{if(S.pearls<30)return;S.pearls-=30;S.slots=2;save();ui(true);legacyModal();};
-  box.querySelectorAll('.abBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,A=ABS[id];if(S.pearls<A.cost)return;S.pearls-=A.cost;S.ab[id]=1;if(S.eqAb.length<S.slots)S.eqAb.push(id);save();ui(true);legacyModal();});
+  if($('slotBuy'))$('slotBuy').onclick=()=>{const sc=slotCost();if(S.pearls<sc)return;S.pearls-=sc;S.slots=2;save();ui(true);legacyModal();};
+  box.querySelectorAll('.abBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,A=ABS[id];const ac=abCost(id);if(S.pearls<ac)return;S.pearls-=ac;S.ab[id]=1;if(S.eqAb.length<S.slots)S.eqAb.push(id);save();ui(true);legacyModal();});
   box.querySelectorAll('.abUp').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,c=abUp(abLv(id));if(S.pearls<c)return;S.pearls-=c;S.ab[id]++;save();ui(true);legacyModal();});
   box.querySelectorAll('.abEq').forEach(b=>b.onclick=()=>{const id=b.dataset.ab;if(S.eqAb.includes(id))S.eqAb=S.eqAb.filter(x=>x!==id);else if(S.eqAb.length<S.slots)S.eqAb.push(id);else S.eqAb[S.eqAb.length-1]=id;save();ui(true);legacyModal();});
   $('legClose').onclick=closeSheet;
@@ -2895,7 +2896,7 @@ function albumModal(tab){
   for(const id of ALB[albTab]){const got=a[albKey(albTab,id)];
     if(albTab==='b'){h+='<div class="acard'+(got?' got':'')+'"><div class="aimg"><img src="'+IC.bossImg[id]+'" alt=""></div><b>'+(got?BOSSDEF[id][0]:'???')+'</b><small>'+(got?BOSSDEF[id][1]:'Noch nicht besiegt')+'</small></div>';continue;}
     const L=LEGENDS[id],ic=L.k==='w'?IC.gun[L.man]:IC.shell[L.man];
-    h+='<div class="acard leg'+(got?' got':'')+'"><div class="aimg"><img src="'+ic+'" alt=""></div><b>'+(got?L.n:'???')+'</b><small>'+(got?L.fx:'Noch nicht gefunden')+'</small>'+(got?'<small class="quote">'+L.q+'</small><button class="pillbtn rebuild" data-id="'+id+'"'+(S.pearls>=rbCost(id)?'':' disabled')+'>Nachbauen '+P+rbCost(id)+'</button>':'')+'</div>';}
+    h+='<div class="acard leg'+(got?' got':'')+'"><div class="aimg"><img src="'+ic+'" alt=""></div><b>'+(got?L.n:'???')+'</b><small>'+(got?L.fx:'Noch nicht gefunden')+'</small>'+(got?'<small class="quote">'+L.q+'</small><button class="pillbtn rebuild" data-id="'+id+'"'+(S.pearls>=rbCost(id)?'':' disabled')+'>Nachbauen '+P+fmt(rbCost(id))+'</button>':'')+'</div>';}
   h+='</div></div>';
   box.innerHTML=h;$('modal').classList.add('show');
   box.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>albumModal(b.dataset.pg));
@@ -2985,7 +2986,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.41</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.42</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstand sichern &amp; laden<em>›</em></button><button class="mit red" id="mDel">🗑 Alles löschen<em>›</em></button></div>'
