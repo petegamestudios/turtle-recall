@@ -559,6 +559,33 @@ html,body,button,canvas{-webkit-touch-callout:none;touch-action:manipulation}
 #hptxt,#ptxt,#hptxt.o,#ptxt.o{color:#fff!important;text-shadow:none!important;-webkit-text-stroke:2.5px #0b0b0f!important;paint-order:stroke fill;z-index:2}
 /* v3.49 Leistung: keine Live-Unschärfe */
 *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* v3.54 */
+@keyframes unlp{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(.95)}60%{transform:scale(1.12)}}
+.unlpop{animation:unlp 1s ease 2;filter:drop-shadow(0 0 8px #ffd23f)}
+/* v3.54 Spielstände */
+.slot2{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.06)}.slot2:last-child{border-bottom:0}.slot2.act{background:rgba(255,210,63,.08)}
+.slh{display:flex;justify-content:space-between;align-items:center;color:#e8eef4;font:700 15px system-ui,sans-serif}.slb{font:800 9px system-ui;letter-spacing:1px;color:#14161c;background:#ffd23f;border-radius:5px;padding:2px 6px}
+.slot2 small{display:block;color:#8aa3ba;font:500 12px system-ui,sans-serif;margin:3px 0 8px}.slr{display:flex;gap:6px;flex-wrap:wrap}.slr .pillbtn{min-height:32px;padding:4px 10px;font-size:13px;margin:0}
+/* v3.55 Tagesbelohnung */
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dcell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:6px 4px;text-align:center;color:#c9d6e2}
+.dcell small{display:block;font:700 10px system-ui,sans-serif;color:#8aa3ba}.dcell span{display:block;font-size:22px;line-height:1.3}.dcell b{display:block;font:700 10px/1.2 system-ui,sans-serif}
+.dcell.done{opacity:.45}.dcell.done span{color:#7fd4c1}.dcell.now{border-color:#ffd23f;background:rgba(255,210,63,.12);box-shadow:0 0 14px -4px #ffd23f}
+.dcell.dbig{grid-column:span 2;background:linear-gradient(135deg,rgba(255,154,42,.18),rgba(255,58,90,.12))}
+/* v3.56 Offline */
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ocell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px;text-align:center;color:#e8eef4}
+.ocell span{display:block;font-size:22px}.ocell b{display:block;font:800 18px system-ui,sans-serif}.ocell small{color:#8aa3ba;font:600 11px system-ui,sans-serif}
+.ocell.obig{grid-column:span 2;background:linear-gradient(135deg,rgba(255,210,63,.16),rgba(255,154,42,.08));border-color:rgba(255,210,63,.4)}.ocell.obig b{font-size:26px;color:#ffd23f}
+.otip{margin-top:8px;text-align:center;color:#8aa3ba;font:500 12px system-ui,sans-serif}
+/* v3.57 Riff */
+.rscene{position:relative;height:100px;border-radius:14px;overflow:hidden;margin:2px 0 8px;background:linear-gradient(#123a5c,#0c2238);border:1px solid rgba(255,255,255,.08)}
+.rscene .rwater{position:absolute;inset:0;background:linear-gradient(rgba(127,212,193,calc(var(--p)*.004)),transparent 60%);pointer-events:none}
+.rscene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:#c8b07a;opacity:.85}
+.rscene i{position:absolute;font-style:normal;z-index:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}.rempty{position:absolute;inset:0;display:grid;place-items:center;color:#8aa3ba;font:600 13px system-ui,sans-serif}
+.rlist{display:flex;flex-direction:column;gap:6px}.rrow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}
+.rrow.lock{opacity:.45}.ric{font-size:26px;width:34px;text-align:center}.rtx{flex:1;min-width:0;text-align:left}.rtx b{display:block;color:#e8eef4;font:700 14px system-ui,sans-serif}.rtx small{display:block;color:#8aa3ba;font:500 11px system-ui,sans-serif}
+.rdots{display:flex;gap:3px;margin-top:4px}.rdots i{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}.rdots i.on{background:#7fd4c1}
+.rrow .pillbtn{min-height:34px;padding:4px 10px;font-size:13px;margin:0;white-space:nowrap}.rmax{font:800 12px system-ui;color:#7fd4c1}
 </style>
 </head>
 <body>
@@ -1477,7 +1504,9 @@ function sfx(k,a){if(!AC||!SND().sfxOn||document.hidden)return;
   case 'stinger':{const ch=[82.4,123.5,164.8];for(const f of ch)metalNote(f,.9,0,.5,false);nz(.5,.35,'lowpass',3000,200);break;}
   case 'stamp':nz(.25,.45,'lowpass',2200,150);tn(160,.2,'square',.12,60);tn(1800,.06,'square',.05,0,.02);break;
   case 'click':if(thr(k,40))return;tn(1800,.025,'sine',.06);break;
-  case 'buy':if(thr(k,60))return;tn(600,.09,'square',.05,1300);break;
+  case 'buy':if(thr(k,60))return;tn(988,.07,'triangle',.07);tn(1319,.12,'triangle',.06,0,.05);break;
+  case 'lvl':[784,988,1175,1568].forEach((f,i)=>tn(f,.16,'triangle',.07,0,i*.07));break;
+  case 'daily':[523,659,784,1047,1319].forEach((f,i)=>tn(f,.22,'triangle',.08,0,i*.09));tn(2093,.5,'sine',.06,0,.45);break;
   case 'ability':nz(.45,.25,'bandpass',300,3000,0,2);tn(220,.4,'sawtooth',.07,880);break;
   case 'roll':nz(.22,.25,'bandpass',600,2200,0,1.5);tn(160,.18,'triangle',.08,320);break;
   case 'hurt':if(thr(k,150))return;tn(200,.15,'sawtooth',.08,90);nz(.1,.12,'lowpass',800);break;
@@ -1837,6 +1866,50 @@ function tentDrawArm(i){const pts=TPTS[i];if(!pts)return;const X=xAct();if(!X[i]
   const tp=TTIP[i],tg2=(xTg[i]&&!xTg[i].dead)?xTg[i]:target(),a2=tg2?aim(tg2,tp):-.5;c.save();c.translate(tp.x,tp.y);c.scale(face,1);c.rotate(a2);if(hasLG(X[i]))c.drawImage(lgunFrame(X[i].leg),-5.3-(xRec[i]>0?2:0),-10.5,21.2,15.9);else c.drawImage(A0().gun[X[i].man||'std'],-4-(xRec[i]>0?2:0),-7,15,11.5);c.restore();
   c.fillStyle=TV.o;c.beginPath();EL(c,tp.x,tp.y+2,2.1,2.1);c.fill();c.fillStyle=TV.c;c.beginPath();EL(c,tp.x,tp.y+2,1.4,1.4);c.fill();}
 const A0=()=>ART;
+
+/* v3.54 Schrittweiser Einstieg: Systeme nach Fortschritt freischalten */
+const UNL=[['riff',15,'_none_','Mein Riff','Baue im Menü dein Riff aus – dauerhafte Boni und das große Ziel: den Ozean retten.'],['goal',3,'goalBtn','Ziele','Erfülle kleine Aufgaben für Belohnungen.'],['loot',5,'lootBtn','Beute','Bosse lassen Waffen und Panzer fallen – leg sie hier an.'],['alb',10,'albBtn','Album','Sammle jede legendäre Waffe und jeden Boss.'],['leg',20,'legBtn','Perlen-Shop','Hier kaufst du dauerhafte Boni, Fähigkeiten und startest dein Vermächtnis.']];
+function unlCheck(silent){S.unl=S.unl||{};const b=Math.max(S.best||1,S.stage||1);let first=!S.unlInit;
+  for(const [k,st,id,n,d] of UNL){const got=S.unl[k]||b>=st||(k==='loot'&&S.inv&&S.inv.length>0)||(k==='ab'&&S.eqAb&&S.eqAb.length>0);
+    if(got&&!S.unl[k]){S.unl[k]=1;if(!first&&!silent)setTimeout(()=>toast('🔓 Neu: '+n+'<br><small>'+d+'</small>',3600),600);}
+    const el=$(id);if(el){const on=!!S.unl[k];if(el._u!==on){el._u=on;el.style.display=on?'':'none';if(on&&!first&&!silent){el.classList.add('unlpop');setTimeout(()=>el.classList.remove('unlpop'),2600);}}}}
+  if(first){S.unlInit=1;}}
+
+/* v3.55 Tagesbelohnung mit Serie */
+const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const DAILY=[['🪙','Münzen',()=>{const g=Math.ceil(Math.max(100,income()*300));S.coins+=g;return fmt(g)+' Münzen';}],
+ ['🧾','Pfandbons',()=>{S.power=Math.min(3,(S.power||0)+1);const g=Math.ceil(Math.max(150,income()*300));S.coins+=g;return '+1 Fähigkeits-Ladung & '+fmt(g)+' Münzen';}],
+ ['💰','Münzsack',()=>{const g=Math.ceil(Math.max(300,income()*900));S.coins+=g;return fmt(g)+' Münzen';}],
+ ['🫧','Perlen',()=>{const g=Math.max(5,Math.ceil(pearlsFor(Math.max(10,S.best))*.04));S.pearls+=g;return fmt(g)+' Perlen';}],
+ ['🎁','Beute',()=>{const it=makeItem(Math.random()<.5?'w':'s',S.stage,[0,0,60,40]);S.inv.push(it);S.newLoot++;return it.name;}],
+ ['💎','Großer Münzsack',()=>{const g=Math.ceil(Math.max(800,income()*1800));S.coins+=g;return fmt(g)+' Münzen';}],
+ ['👑','Schatztruhe',()=>{const it=makeLegend(legPick(),S.stage);S.inv.push(it);S.newLoot++;const p=Math.max(10,Math.ceil(pearlsFor(Math.max(10,S.best))*.08));S.pearls+=p;return it.name+' & '+fmt(p)+' Perlen';}]];
+function dailyDue(){S.daily=S.daily||{last:'',n:0};return S.daily.last!==ymd(new Date());}
+function dailyModal(){S.daily=S.daily||{last:'',n:0};const y=new Date();y.setDate(y.getDate()-1);const cont=S.daily.last===ymd(y),day=cont?(S.daily.n%7)+1:1;
+  const box=$('box'),m=$('modal');m.classList.remove('sheet');
+  let h='<div class="mtop"><h2>TAGESBELOHNUNG</h2></div><p style="margin:0 0 10px">'+(cont||day>1?'Serie: <b>Tag '+day+'</b> – komm morgen wieder!':S.daily.n>1?'Serie gerissen – es geht wieder bei Tag 1 los.':'Jeden Tag vorbeischauen lohnt sich!')+'</p><div class="dgrid">';
+  DAILY.forEach(([ic,n],i)=>{const d=i+1;h+='<div class="dcell'+(d<day?' done':d===day?' now':'')+(d===7?' dbig':'')+'"><small>Tag '+d+'</small><span>'+(d<day?'✓':ic)+'</span><b>'+n+'</b></div>';});
+  h+='</div><div class="mbtns" style="margin-top:12px"><button class="pillbtn pri" id="dGet">Abholen</button></div>';
+  box.innerHTML=h;m.classList.add('show','mnu');
+  $('dGet').onclick=()=>{const txt=DAILY[day-1][2]();S.daily={last:ymd(new Date()),n:day};save();ui(true);sfx('daily');m.classList.remove('show','mnu');shake(.2,1.5);for(let i=0;i<3;i++)burst(W/2,H/2,['#ffd23f','#fff0a0','#ffffff'],14,55,-10);toast('Tag '+day+' abgeholt!<br><small>'+txt+'</small>',2800);};}
+setInterval(()=>{try{if(splashOn||dead||$('modal').classList.contains('show')||document.getElementById('intro'))return;if((S.best||1)<3)return;if(dailyDue())dailyModal();}catch(e){}},1500);
+
+/* v3.57 Mein Riff: Langzeitziel – Ozean retten */
+const RIFF=[['seegras','🌿','Seegraswiese','+4 % Münzen',15],['koralle','🪸','Korallenstock','+4 % Schaden',25],['muschel','🐚','Muschelbank','+4 % Leben',40],['krabbe','🦀','Krabbenwacht','−5 % Verschmutzung',60],
+ ['fische','🐠','Fischschwarm','+8 % Offline-Münzen',80],['qualle','🪼','Quallengarten','+6 % Pfandbons',100],['kraken','🐙','Krakenhöhle','+4 % Fähigkeiten',150],['nest','🐢','Schildkröten-Nest','+2 % auf alles',200]];
+const RMAX=5;function RF(k){return (typeof S!=='undefined'&&S&&S.riff&&S.riff[k])||0;}
+const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.round(n/(RIFF.length*RMAX)*100);};
+const riffCost=(k,l)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(r[4],S.stage))*300*Math.pow(3,l));};
+function riffModal(){S.riff=S.riff||{};const box=$('box'),m=$('modal');m.classList.add('sheet');const pc=riffPct(),b=Math.max(S.best||1,S.stage);
+  let scene='';RIFF.forEach(([k,ic],ri)=>{for(let i=0;i<RF(k);i++)scene+='<i style="left:'+((ri*12.3+i*2.4)%94)+'%;bottom:'+(14+((i*37+ri*11)%40))+'%;font-size:'+(15+i*3)+'px">'+ic+'</i>';});
+  let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2><div class="rscene" style="--p:'+pc+'">'+scene+'<div class="rwater"></div>'+(scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
+   +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet. Baue dein Riff mit Münzen aus – die Boni bleiben auch nach einem Vermächtnis.</p><div class="lscroll"><div class="rlist">';
+  for(const [k,ic,n,fx,un] of RIFF){const l=RF(k),lock=b<un,mx=l>=RMAX,c=riffCost(k,l);
+    h+='<div class="rrow'+(lock?' lock':'')+'"><span class="ric">'+(lock?'🔒':ic)+'</span><div class="rtx"><b>'+n+'</b><small>'+(lock?'Ab Stufe '+un:fx+' je Stufe')+'</small><div class="rdots">'+Array.from({length:RMAX},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div>'
+     +(lock?'':mx?'<span class="rmax">MAX</span>':'<button class="pillbtn'+(S.coins>=c?' pri':'')+'" data-rf="'+k+'"'+(S.coins>=c?'':' disabled')+'>🪙 '+fmt(c)+'</button>')+'</div>';}
+  h+='</div></div>';const sc=box.querySelector('.lscroll'),st=sc&&box.dataset.tab==='riff'?sc.scrollTop:0;box.innerHTML=h;box.dataset.tab='riff';m.classList.add('show');const sc2=box.querySelector('.lscroll');if(sc2)sc2.scrollTop=st;
+  $('rfClose').onclick=()=>{box.dataset.tab='';closeSheet();};
+  box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,c=riffCost(k,RF(k));if(S.coins<c)return;S.coins-=c;S.riff[k]=RF(k)+1;save();ui(true);sfx('lvl');riffModal();toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+S.riff[k]+'<br><small>Ozean gerettet: '+riffPct()+' %</small>',1800);});}
 /* ===== Skin-Sammlung (v3.45) ===== */
 const SKIN_FREE=true; // Testphase: alle Skins frei. Später false = nur gekaufte Skins.
 // 30 epische Panzer-Skins – Zeichenroutinen (Einheiten wie turtleArtG, Panzer ca. x3..32, y2..20)
@@ -2215,8 +2288,13 @@ function score(it){if(it.leg)return 9e9;if(it.k==='w'){const Mn=WMAN[it.man]||{}
 const KEY='turtleRescue_v1';
 const def=()=>({coins:0,stage:1,kills:0,best:1,runBest:1,auto:true,lv:{dmg:0,rate:0,coin:0,armor:0},hp:-1,pearls:0,L:{dmg:0,hp:0,coin:0,start:0,fin:0,auto:0,abauto:0,equip:0,tough:0,stam:0,refl:0,nemesis:0,rate:0,arm:0},autoBuy:true,prevBest:0,runs:0,last:Date.now(),hint:false,eq:{w:{...STARTW},s:{...STARTS}},inv:[],autoSell:true,newLoot:0,album:{},power:0,ab:{rocket:1},eqAb:['rocket'],slots:1,st:{kills:{},minions:0,bosses:0,time:0,coins:0,bons:0,bonsW:0,loot:[0,0,0,0],maxHit:0,abil:0,deaths:0},dq:null,ach:{},stars:0,sk:{},asc:0,bestEver:1});
 let S=def();
+/* v3.54 Speicherplätze */
+const SLN=3,SLK=n=>KEY+'_slot'+n,SMK=KEY+'_meta';let SMETA={act:1,names:{}};
+try{const m=JSON.parse(localStorage.getItem(SMK)||'null');if(m&&m.act)SMETA=Object.assign({names:{}},m);else{const cur=localStorage.getItem(KEY);if(cur)localStorage.setItem(SLK(1),cur);localStorage.setItem(SMK,JSON.stringify(SMETA));}}catch(e){}
+const slotData=n=>{try{return JSON.parse(localStorage.getItem(SLK(n))||'null');}catch(e){return null;}};
+function slotSwitch(n,data){try{SMETA.act=n;localStorage.setItem(SMK,JSON.stringify(SMETA));if(data){const raw=JSON.stringify(data);localStorage.setItem(SLK(n),raw);localStorage.setItem(KEY,raw);}else{const d=localStorage.getItem(SLK(n));if(d)localStorage.setItem(KEY,d);else localStorage.removeItem(KEY);}}catch(e){}window.__devExit=true;location.reload();}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S=Object.assign(def(),d);const l=d.lv||{};S.lv={dmg:l.dmg||0,rate:Math.min(40,l.rate||0),coin:l.coin||0,armor:l.armor||0};S.L=Object.assign(def().L,d.L||{});if(!d.runBest)S.runBest=S.stage;S.eq=Object.assign(def().eq,d.eq||{});S.inv=Array.isArray(d.inv)?d.inv:[];S.st=Object.assign(def().st,d.st||{});S.ach=d.ach||{};S.sk=d.sk||{};}}catch(e){}
-function save(){if(window.__devExit)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){if(window.__devExit)return;S.last=Date.now();try{const raw=JSON.stringify(S);localStorage.setItem(KEY,raw);if(!(typeof DEV!=='undefined'&&DEV&&DEV.on))localStorage.setItem(SLK(SMETA.act),raw);}catch(e){}}
 const SUF=['','K','M','B','T'];const sufOf=e=>e<5?SUF[e]:String.fromCharCode(97+Math.floor((e-5)/26)%26)+String.fromCharCode(97+(e-5)%26);
 const fmt=n=>{if(!isFinite(n))return '∞';if(n<0)return '-'+fmt(-n);if(n<10&&n%1)return (Math.floor(n*10)/10).toFixed(1).replace('.',',');if(n<1000)return String(Math.floor(n));let e=Math.floor(Math.log10(n)/3);let v=n/Math.pow(1000,e);if(v>=999.5){v/=1000;e++;}return (v<10?(Math.floor(v*100)/100).toFixed(2):v<100?(Math.floor(v*10)/10).toFixed(1):Math.floor(v)).toString().replace('.',',')+sufOf(e);};
 const dec=(v,d=2)=>v.toFixed(d).replace('.',',');
@@ -2229,7 +2307,7 @@ const LOWEND=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.har
 let blindT=0,combo=0,comboT=0,comboShow=0,comboPop=0,chainB=0;
 const hpFor=st=>Math.ceil(3*Math.exp(lnG(st))+st*2);
 const reward=st=>Math.ceil(hpFor(st)*.22);
-const LD=(l=S.L.dmg)=>Math.pow(1.15,l),LH=(l=S.L.hp)=>Math.pow(1.15,l),LC=(l=S.L.coin)=>Math.pow(1.12,l);
+const LD=(l=S.L.dmg)=>Math.pow(1.15,l)*(1+.04*RF('koralle'))*(1+.02*RF('nest')),LH=(l=S.L.hp)=>Math.pow(1.15,l)*(1+.04*RF('muschel'))*(1+.02*RF('nest')),LC=(l=S.L.coin)=>Math.pow(1.12,l)*(1+.04*RF('seegras'))*(1+.02*RF('nest'));
 const shotDmg=(l=S.lv.dmg)=>.44*(1+.6*l)*Math.pow(2,Math.floor(l/25))*LD()*S.eq.w.dm*(albumDone('w')?1.05:1)*(legOf('s')==='wikinger'&&S.hp<maxHP()*.3?2:1)*Math.pow(1.25,skL('kraft'))*(1+.01*achN());
 const tapDmg=()=>shotDmg()*.25+1;
 const rate=(l=S.lv.rate)=>(1+.072*l)*S.eq.w.rm*Math.pow(1.05,S.L.rate||0)*(hasLeg('kaffee')&&time-cafT<6?1+.06*caf:1);
@@ -2246,7 +2324,7 @@ const enemyDmg=(m,st=S.stage)=>Math.ceil(25*m*sF(st)*Math.min(1,.3+st*.05)*wutF(
 let stageT=0,wutN=0;const wutF=()=>1+.15*wutN;
 let pol=0,piles=[],sub=null,polShown=-1,polLand=-99;
 const polCap=()=>Math.min(2,Math.sqrt(Math.max(1,maxHP()/(100*sF(S.stage)))));
-function polAdd(e){const T=TYPES[e.t]||{dm:1},cx=e.x+e.w/2,f=.045*(T.dm||1)*(1-S.eq.s.red)*(e.fies==='explosiv'?3:e.fies?1.5:1)/polCap();pol=Math.min(1,pol+f);polLand=time;
+function polAdd(e){const T=TYPES[e.t]||{dm:1},cx=e.x+e.w/2,f=.045*(T.dm||1)*(1-S.eq.s.red)*(e.fies==='explosiv'?3:e.fies?1.5:1)*(1-.05*RF('krabbe'))/polCap();pol=Math.min(1,pol+f);polLand=time;
   piles.push({t:e.t,x:clamp(e.x,0,W-e.w),y:SAND-e.h*.55+rnd(0,5),r:rnd(-.7,.7),w:e.w,h:e.h});while(piles.length>Math.max(1,Math.ceil(pol*30)))piles.shift();
   burst(cx,SAND,['#6a5a3a','#8a7a4a','#4a5a2a'],10,26,30);texts.push({x:cx+rnd(-4,4),y:TY-2,s:'+'+Math.max(1,Math.round(f*100))+' %',col:'#c8b46a',sfx:true,rot:0,l:.9,a:0});sfx('land');
   const pb=$('polbar');pb.classList.remove('hit');void pb.offsetWidth;pb.classList.add('hit');if(pol>=1)ecoCollapse();}
@@ -2273,7 +2351,7 @@ const UPS=[
 ];
 for(const u of UPS)u.val=()=>u.nv(S.lv[u.id]);
 const cost=(u,l)=>Math.ceil(u.base*.9*Math.pow(u.g,l));
-const MULTS=[1,10,'MAX'];let multSel=0;
+const MULTS=[1,'MAX'];let multSel=0;
 function buyInfo(u){const l=S.lv[u.id],want=MULTS[multSel];let n=0,tot=0;
   while(l+n<u.max&&n<1000){const cc=cost(u,l+n);if(want==='MAX'){if(tot+cc>S.coins)break;}else if(n>=want)break;tot+=cc;n++;}
   if(want==='MAX'&&n===0&&l<u.max)tot=cost(u,l);
@@ -2286,7 +2364,7 @@ function autoBuyStep(){let n=0;
       const sc=g/c;if(sc>bs){bs=sc;best=u;}}
     if(!best)break;const c=cost(best,S.lv[best.id]);if(c>S.coins)break;const m0=maxHP();S.coins-=c;S.lv[best.id]++;if(best.id==='armor')S.hp+=maxHP()-m0;n++;}
   if(n)ui(true);}
-function buy(u){const b=buyInfo(u);if(!b.ok)return;sfx('buy');const m0=maxHP();S.coins-=b.tot;S.lv[u.id]+=b.n;if(u.id==='armor')S.hp+=maxHP()-m0;ui(true);}
+function buy(u){const b=buyInfo(u);if(!b.ok)return;const l0=S.lv[u.id];const m0=maxHP();S.coins-=b.tot;S.lv[u.id]+=b.n;if(Math.floor(S.lv[u.id]/10)>Math.floor(l0/10)){sfx('lvl');const el=cardEls[u.id]&&cardEls[u.id].b;if(el){const r=el.getBoundingClientRect(),st=$('stage').getBoundingClientRect();texts.push({x:(r.left+r.width/2-st.left)/scale,y:H-8,s:'Lv '+S.lv[u.id]+'!',sfx:true,col:'#ffd23f',rot:rnd(-.15,.15),l:1,a:0});}}else sfx('buy');if(u.id==='armor')S.hp+=maxHP()-m0;ui(true);}
 
 const LEG=[
   {id:'dmg',name:'Urkraft',icon:ICONS.dmg,base:3,g:1.15,eff:l=>'Schaden '+pct(LD(l))},
@@ -2316,7 +2394,7 @@ const ABS={
 const abLv=id=>S.ab[id]||0;
 const slotCost=()=>Math.max(30,pearlsFor(120));const AB_RS={disco:50,abfuhr:60,krake:80,moewe:100,selfie:120,wal:150};const abCost=id=>AB_RS[id]?Math.max(ABS[id].cost,pearlsFor(AB_RS[id])):ABS[id].cost;
 const abUp=l=>Math.max(5,Math.ceil(pearlsFor(25*(l+1))*.5));
-const abDmg=(id,m)=>shotDmg()*m*(1+.35*(abLv(id)-1));
+const abDmg=(id,m)=>shotDmg()*m*(1+.35*(abLv(id)-1))*(1+.04*RF('kraken'));
 
 /* ================= Welt ================= */
 let gbN=0,caf=0,cafT=-99,lastHurtT=-99,airbagT=-99,hitEl2=null,rollT=-9,rollDir=1,rollFrom=0,rollTo=0,invUntil=-9,perfUntil=-9,stam=3,freezeT=0,lowQ=-99,idleQ=0,lastTapAt=0,streakN=0,streakT=0,streakQ=-99,debris=[],nadelHit=false,shotN=0,lastBlock=-99,bubble=null,bubbleT=rnd(15,25),imps=[],swimV=0,lastDir=0,animT=0,streaks=[],abCD=0,tpx=null,dragX=null,lastDrag=-9,dragging=false,bons=[],rocket=null,discoT=0,selfieT=0,krakeA=null,gulls=[],wave=null,abFlash=0,hintT=0,hintCD=0,hintE=null,retours=[],retourN=0,enemies=[],shots=[],parts=[],texts=[],coins=[],flashes=[],rings=[],zaps=[],drops=[],chest=null,lootT={x:20,y:40};
@@ -2619,7 +2697,7 @@ function kill(e){
   if(e.minion){S.st.minions++;if(Math.random()<.15)dropBon(cx,cy);const b=enemies.find(o=>o.boss);if(b)retours.push({x:cx,y:cy,rot:0,p:e.ret||.04,t:e.t});return;}
   if(e.boss){if(Math.random()<(rMod()===5?.1:.05)+.01*skL('glueck'))dropLoot(cx,cy,null,makeLegend(legPick(),S.stage));else dropLoot(cx,cy,[10,45,35,10]);for(let i=0;i<5;i++)dropBon(cx,cy);
     S.album=S.album||{};if(e.kind&&!e.trial&&!S.album['boss_'+e.kind]){S.album['boss_'+e.kind]=1;setTimeout(()=>toast('Neu im Album!<br><small>'+BOSSDEF[e.kind][0]+' besiegt</small>',2200),1600);}}
-  else if(Math.random()<(hasLeg('pfand')?.5:legOf('s')==='magnet'?.32:.16))dropBon(cx,cy);
+  else if(Math.random()<(hasLeg('pfand')?.5:legOf('s')==='magnet'?.32:.16)*(1+.06*RF('qualle')))dropBon(cx,cy);
   if(hasLeg('kaffee')&&!e.minion){caf=Math.min(10,(time-cafT<6?caf:0)+1);cafT=time;}
   if(e.fies){S.st.fiese=(S.st.fiese||0)+1;if(Math.random()<.03+.01*skL('glueck'))dropLoot(cx,cy,null,makeLegend(legPick(),S.stage));else dropLoot(cx,cy,[0,0,75,25]);for(let i=0;i<3;i++)dropBon(cx+rnd(-8,8),cy);for(let i=0;i<3;i++)burst(cx,cy,['#ffd23f','#fff0a0','#ffffff','#ffb020'],14,55,-10);texts.push({x:cx,y:cy-12,s:'FIES ENTSORGT!',sfx:true,col:'#ffd23f',rot:rnd(-.2,.2),l:.9,a:0});
     if(e.fies==='explosiv'){flashes.push({x:cx,y:cy,r:30,l:.35,m:.35,col:'255,160,60'});for(const o of enemies.slice())if(!o.dead&&!o.boss&&o!==e&&Math.hypot(o.x+o.w/2-cx,o.y+o.h/2-cy)<30)hit(o,o.max*.8,false,null,false,'aoe');}}
@@ -3197,7 +3275,7 @@ function ui(force){
     const pw=S.power||0,ch=Math.floor(pw+1e-9),fr=pw>=3?100:Math.floor((pw-ch)*100);
     for(const b of box.children){b.style.setProperty('--p',ch>=1&&fr===0?100:fr);b.classList.toggle('ready',ch>=1&&abCD<=0&&S.eqAb.length>0);b.classList.toggle('cool',abCD>0);
       const n=b.querySelector('.abn'),t=b.querySelector('.cdt');if(n){n.style.display=ch>=1?'block':'none';n.textContent='×'+ch;}if(t)t.textContent=abCD>0?Math.ceil(abCD):'';}}
-  autoBtn.style.display=kon('auto')?'':'none';autoBtn.classList.toggle('on',S.autoBuy!==false);
+  unlCheck();autoBtn.style.display=kon('auto')?'':'none';autoBtn.classList.toggle('on',S.autoBuy!==false);
   setT('pearlN',fmt(S.pearls));{const tb=$('trlBtn');if(tb){const o=trialOpen();tb.style.display=o?'':'none';if(o)$('trlBadge').style.display=trialLeft()?'block':'none';}}if(force||(gbN=(gbN+1)%10)===0){dqCheck();{const n=goalsN(),gb=$('goalBadge');gb.style.display=n?'block':'none';gb.textContent=n;}}const lb=$('lootBadge');lb.style.display=S.newLoot>0?'block':'none';lb.textContent=S.newLoot;
   for(const u of UPS){const el=cardEls[u.id],b=buyInfo(u);
     el.lv.textContent=b.max?'MAX':'Lv '+S.lv[u.id];el.val.textContent=u.val();el.nx.textContent=b.max?'':'→ '+u.nv(S.lv[u.id]+Math.max(1,b.n));
@@ -3458,24 +3536,34 @@ function lootModal(tab){
 const dur=s=>s>=3600?Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.':Math.max(1,Math.floor(s/60))+' Min.';
 function checkOffline(){
   const gap=(Date.now()-S.last)/1000;if(gap<30)return;
-  const offMax=(8+2*skL('zeit'))*3600,t=Math.min(gap,offMax),g=Math.floor(income()*t*.5*(legOf('s')==='tresor'?1.5:1));S.last=Date.now();if(g<1||dead)return;
-  modal('Willkommen zurück!','Deine Schildkröte hat <b>'+dur(t)+'</b> Überstunden gemacht – unbezahlt, natürlich – und <b>'+fmt(g)+' Münzen</b> gesammelt.'+(gap>offMax?'<br>(maximal '+(offMax/3600)+' Stunden)':''),[['Einsammeln',()=>{S.coins+=g;S.st.coins+=g;save();ui(true);}]]);
+  const offMax=(8+2*skL('zeit'))*3600,t=Math.min(gap,offMax),g=Math.floor(income()*t*.5*(legOf('s')==='tresor'?1.5:1)*(1+.08*RF('fische')));S.last=Date.now();if(g<1||dead)return;
+  const kills=Math.floor(t*Math.min(KPS/8,.6)),bons=Math.min(3-(S.power||0),Math.floor(t/1800)*.5),items=Math.min(4,Math.floor(t/5400));
+  const box=$('box'),m=$('modal');m.classList.remove('sheet');
+  let h='<div class="mtop"><h2 style="font-size:26px">WILLKOMMEN ZURÜCK!</h2></div><p style="margin:0 0 10px">Deine Schildkröte hat <b>'+dur(t)+'</b> Überstunden gemacht – unbezahlt, natürlich.'+(gap>offMax?' <small>(max. '+(offMax/3600)+' Std.)</small>':'')+'</p><div class="ogrid">'
+   +'<div class="ocell obig"><span>🪙</span><b>'+fmt(g)+'</b><small>Münzen</small></div>'
+   +'<div class="ocell"><span>🗑️</span><b>'+fmt(kills)+'</b><small>Müll entsorgt</small></div>'
+   +(bons>0?'<div class="ocell"><span>🧾</span><b>+'+dec(bons,1).replace(',0','')+'</b><small>Fähigkeits-Ladung</small></div>':'')
+   +(items>0?'<div class="ocell"><span>🎁</span><b>'+items+'</b><small>Beute gefunden</small></div>':'')
+   +'</div><div class="otip">'+(t<offMax?'Bis zu '+(offMax/3600)+' Stunden sammelt sie für dich.':'Maximum erreicht – schau öfter vorbei!')+'</div><div class="mbtns" style="margin-top:12px"><button class="pillbtn pri" id="oGet">Einsammeln</button></div>';
+  box.innerHTML=h;m.classList.add('show','mnu');
+  $('oGet').onclick=()=>{S.coins+=g;S.st.coins+=g;S.power=Math.min(3,(S.power||0)+bons);for(let i=0;i<items;i++){S.inv.push(makeItem(Math.random()<.5?'w':'s',S.stage,[30,45,20,5]));S.newLoot++;}save();ui(true);sfx('daily');m.classList.remove('show','mnu');for(let i=0;i<20;i++)coins.push&&0;burst(W/2,H/2,['#ffd23f','#fff0a0'],24,60,-10);if(items)toast(items+'× Beute im Rucksack',2000);};
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.53</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.58</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
-  +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
-  +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstand sichern &amp; laden<em>›</em></button><button class="mit red" id="mDel">🗑 Alles löschen<em>›</em></button></div>'
+  +'<div class="mgl">Spiel</div><div class="mgr">'+(Math.max(S.best||1,S.stage)>=15?'<button class="mit" id="mRiff">🪸 Mein Riff<em>'+riffPct()+' % ›</em></button>':'')+'<button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
+  +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
   +'<div class="mft">Turtle Recall · Pete GameStudios<small>Dein Spielstand liegt nur auf diesem Gerät – sichere ihn ab und zu.</small>'+(ios?'<small>Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ – dann startet das Spiel wie eine App.</small>':'')+'</div>';
   m.classList.add('show','mnu');sndBind(box);
   const close=()=>{m.classList.remove('show','mnu');};
   $('mClose').onclick=close;
   $('mStat').onclick=()=>{m.classList.remove('mnu');statsModal();};
   $('mHelp').onclick=()=>{m.classList.remove('mnu');bossHelp();};
+  if($('mRiff'))$('mRiff').onclick=()=>{m.classList.remove('mnu');riffModal();};
   $('mSaver').onclick=()=>{S.saver=!S.saver;ADECO=null;$('mSaver').querySelector('.msw').classList.toggle('on',S.saver);save();sfx('click');toast(S.saver?'Akku sparen an<br><small>30 Bilder/s, weniger Effekte</small>':'Akku sparen aus',1400);};
-  $('mSave').onclick=()=>{m.classList.remove('mnu');saveModal();};
-  $('mDel').onclick=()=>{m.classList.remove('mnu');modal('Wirklich alles löschen?','Auch Perlen und Vermächtnis-Boni gehen verloren.',[['Abbrechen'],['Ja, löschen',()=>{S=def();S.hp=maxHP();clearField();dead=false;try{localStorage.removeItem(KEY);}catch(e){}save();ui(true);}]]);};
+  $('mSave').onclick=()=>{slotsModal();};
+  $('mDel').onclick=()=>{m.classList.remove('mnu');modal('Spielstand löschen?','Der aktive Spielstand startet neu – auch Perlen und Vermächtnis-Boni gehen verloren. Andere Speicherplätze bleiben erhalten.',[['Abbrechen'],['Ja, löschen',()=>{S=def();S.hp=maxHP();clearField();dead=false;try{localStorage.removeItem(KEY);}catch(e){}save();ui(true);}]]);};
   let vt=0,vl=0;$('verTap').onclick=()=>{const n=performance.now();vt=n-vl<700?vt+1:1;vl=n;if(vt>=5){vt=0;close();closeSheet();devEnter();}else if(vt>=3)toast((5-vt)+'× noch …',600);};}
 $('menuBtn').onclick=()=>menuModal();
 
@@ -3530,6 +3618,26 @@ function devBadge(){let b=$('devBadge');if(!DEV.on){if(b)b.remove();return;}
   b.textContent='DEV'+(DEV.god?' · ∞':'')+(DEV.spd!==1?' · '+DEV.spd+'×':'')+(DEV.fps?' · '+DEV.fpsV+' fps':'');}
 function saveCode(){save();let raw='';try{raw=localStorage.getItem(KEY)||JSON.stringify(S);}catch(e){raw=JSON.stringify(S);}return 'TR1.'+btoa(unescape(encodeURIComponent(raw)));}
 function parseSave(t){t=(t||'').trim();if(!t.startsWith('TR1.'))return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4).replace(/\s+/g,'')))));return o&&typeof o==='object'&&typeof o.stage==='number'?o:null;}catch(e){return null;}}
+
+function slotsModal(){const box=$('box'),m=$('modal');m.classList.remove('sheet');save();
+  let h='<div class="mtop"><h2>SPIELSTÄNDE</h2><button class="mx" id="slClose" aria-label="Schließen">✕</button></div><div class="mgr">';
+  for(let n=1;n<=SLN;n++){const d=slotData(n),act=SMETA.act===n,nm=SMETA.names[n]||('Spielstand '+n);
+    h+='<div class="slot2'+(act?' act':'')+'"><div class="slh"><b>'+(act?'▶ ':'')+nm+'</b>'+(act?'<span class="slb">AKTIV</span>':'')+'</div>'
+     +(d?'<small>Stufe '+fmt(d.stage||1)+' · Beste '+fmt(d.best||1)+' · '+fmt(d.runs||0)+' Vermächtnisse · '+new Date(d.last||Date.now()).toLocaleDateString('de-DE')+'</small>':'<small>Leer</small>')
+     +'<div class="slr">'+(act?'':d?'<button class="pillbtn pri" data-sl="load" data-n="'+n+'">Laden</button>':'<button class="pillbtn pri" data-sl="new" data-n="'+n+'">Neues Spiel</button>')
+     +(!act?'<button class="pillbtn" data-sl="save" data-n="'+n+'">Hier speichern</button>':'')+'<button class="pillbtn" data-sl="ren" data-n="'+n+'">Umbenennen</button></div></div>';}
+  h+='</div><div class="mgr" style="margin-top:10px"><button class="mit" id="slNew">✨ Neues Spiel starten<em>›</em></button><button class="mit" id="slExp">📤 Exportieren / Importieren<em>›</em></button></div><div class="mft">Spielstände werden auf diesem Gerät gespeichert. Export nur für den Wechsel zwischen Handy und PC.</div>';
+  box.innerHTML=h;m.classList.add('show','mnu');$('slClose').onclick=()=>m.classList.remove('show','mnu');
+  $('slExp').onclick=()=>{m.classList.remove('mnu');saveModal();};
+  const fresh=()=>Object.assign(def(),{skin:S.skin||null});
+  $('slNew').onclick=()=>{let n=0;for(let k=1;k<=SLN;k++)if(!slotData(k)){n=k;break;}
+    if(n){m.classList.remove('mnu');modal('Neues Spiel?','Startet bei Stufe 1 auf <b>Spielstand '+n+'</b>. Dein aktueller Stand bleibt auf seinem Platz erhalten.',[['Abbrechen',()=>slotsModal()],['Neues Spiel',()=>slotSwitch(n,fresh())]]);}
+    else toast('Alle Plätze belegt<br><small>Wähle bei einem Platz „Hier speichern“ oder starte dort neu.</small>',2600);};
+  box.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,a=b.dataset.sl,nm=SMETA.names[n]||('Spielstand '+n);m.classList.remove('mnu');
+    if(a==='load')modal('Laden?','<b>'+nm+'</b> laden? Dein aktueller Stand ist gespeichert.',[['Abbrechen',()=>slotsModal()],['Laden',()=>slotSwitch(n)]]);
+    else if(a==='new')modal('Neues Spiel?','Startet bei Stufe 1 auf <b>'+nm+'</b>.',[['Abbrechen',()=>slotsModal()],['Neues Spiel',()=>slotSwitch(n,fresh())]]);
+    else if(a==='save')modal('Hier speichern?',slotData(n)?'<b>'+nm+'</b> wird mit deinem aktuellen Stand <b>überschrieben</b>.':'Aktuellen Stand auf <b>'+nm+'</b> kopieren?',[['Abbrechen',()=>slotsModal()],['Speichern',()=>{save();try{localStorage.setItem(SLK(n),JSON.stringify(S));}catch(e){}toast('Gespeichert auf '+nm,1500);slotsModal();}]]);
+    else if(a==='ren'){const v=prompt('Name für '+nm+':',nm);if(v&&v.trim()){SMETA.names[n]=v.trim().slice(0,20);try{localStorage.setItem(SMK,JSON.stringify(SMETA));}catch(e){}}slotsModal();}});}
 function saveModal(){modal('Spielstand','<b>Sichern:</b> Kopiere den Code oder speichere ihn als Datei – damit kannst du deinen Fortschritt auf ein anderes Gerät oder eine neue Adresse mitnehmen.<div class="svrow"><button class="pillbtn" id="svCopy">Code kopieren</button>'+(window.top===window?'<button class="pillbtn" id="svFile">Als Datei</button>':'')+''+(navigator.share&&window.top===window?'<button class="pillbtn" id="svShare">Teilen</button>':'')+'</div><b>Laden:</b> Code einfügen oder Datei wählen. Dein aktueller Spielstand wird dabei ersetzt.<textarea id="svIn" placeholder="TR1.…" rows="3"></textarea><div class="svrow"><button class="pillbtn" id="svPick">Datei wählen</button><button class="pillbtn gold" id="svLoad">Laden</button><input type="file" id="svFileIn" accept=".txt,text/plain" style="display:none"></div>',[['Fertig']]);
   const code=saveCode(),fname='turtle-recall-spielstand-stufe-'+S.best+'.txt';
   $('svCopy').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Code kopiert');}catch(e){$('svIn').value=code;$('svIn').select();toast('Code markiert – jetzt kopieren');}};
