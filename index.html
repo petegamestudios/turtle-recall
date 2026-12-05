@@ -1806,15 +1806,15 @@ function tentStep(T,bx,by,tx,ty,dt,t,rec){const P=T.P,n=T.n,seg=T.seg;
  // wandernde Biegung starten (wie beim Kraken-Greifen)
  T.wt-=dt;if(T.wt<=0){T.wave=0;T.ws=Math.random()<.5?-1:1;T.wt=1.6+Math.random()*1.8;}
  if(T.wave>=0){T.wave+=dt*.8;if(T.wave>1.15)T.wave=-1;}
- for(let i=1;i<=n;i++){const p=P[i];let vx=(p.x-p.px)*.86,vy=(p.y-p.py)*.86;p.px=p.x;p.py=p.y;
+ for(let i=1;i<=n;i++){const p=P[i];let vx=(p.x-p.px)*.8,vy=(p.y-p.py)*.8;p.px=p.x;p.py=p.y;
   const s=i/n;
   // Auftrieb + sanfte Strömung
   vy-=.7*dt*dt*60;{const q=P[i-1],dx=p.x-q.x,dy=p.y-q.y,L=Math.hypot(dx,dy)||1,u=Math.sin(s*4.2-t*2.6+T.ph)*(.35+s*.9);vx+=-dy/L*u*dt*2.2;vy+=dx/L*u*dt*2.2;}
   // Spitze zieht zum Ziel (weich), Mitte leicht nach oben
-  const k=s*s*(rec>0?.8:1.7)*dt;vx+=(tx-p.x)*k*.9;vy+=(ty-p.y)*k*.9;
+  const k=s*s*2.6*dt;vx+=(tx-p.x)*k;vy+=(ty-p.y)*k;{const rx=bx+(tx-bx)*s,ry=by+(ty-by)*s,m=(1.4+3.2*s)*dt;vx+=(rx-p.x)*m;vy+=(ry-p.y)*m;}
   // wandernde Biegung: Glockenkurve um die Wellenfront
   if(T.wave>=0){const d=s-T.wave,b=Math.exp(-d*d*60)*Math.sin(Math.min(1,T.wave)*Math.PI)*1.5;const q=P[i-1],dx=p.x-q.x,dy=p.y-q.y,L=Math.hypot(dx,dy)||1;vx+=-dy/L*b*T.ws*dt*8;vy+=dx/L*b*T.ws*dt*8;}
-  if(rec>0&&i>n-3){vx-=rec*.8;vy+=rec*.6;}
+  if(rec>.85&&i===n){vx-=.25;vy+=.15;}
   p.x+=vx;p.y+=vy;}
  P[0].x=bx;P[0].y=by;P[0].px=bx;P[0].py=by;
  for(let it=0;it<8;it++){// Länge halten
@@ -1822,7 +1822,7 @@ function tentStep(T,bx,by,tx,ty,dt,t,rec){const P=T.P,n=T.n,seg=T.seg;
   // Basis zeigt nach oben (Wurzel im Panzer)
   P[1].x+=(bx-P[1].x)*.35;P[1].y+=((by-seg)-P[1].y)*.35;
   // leichte Biegesteifigkeit (gegen Knicke)
-  for(let i=1;i<n;i++){const a=P[i-1],b=P[i],c=P[i+1],mx=(a.x+c.x)/2,my=(a.y+c.y)/2;b.x+=(mx-b.x)*.04;b.y+=(my-b.y)*.04;}}
+  for(let i=1;i<n;i++){const a=P[i-1],b=P[i],c=P[i+1],mx=(a.x+c.x)/2,my=(a.y+c.y)/2;b.x+=(mx-b.x)*.09;b.y+=(my-b.y)*.09;}}
  return P.map(p=>[p.x,p.y]);}
 
 const TV={c:'#c4508e',o:'#5a1a3e',s:'#ffd0e4',sw:3,cup:1};
@@ -3463,7 +3463,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.52</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">3.53</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstand sichern &amp; laden<em>›</em></button><button class="mit red" id="mDel">🗑 Alles löschen<em>›</em></button></div>'
