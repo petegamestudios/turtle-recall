@@ -630,6 +630,7 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 .expbar{height:5px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden}.expbar i{display:block;height:100%;background:#2ec4b6}
 .expbt{display:flex;flex-direction:column;gap:4px}.expbt .pillbtn{min-height:26px;padding:2px 9px;font-size:11.5px}
 .petgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.petc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--pc);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;font:600 11px system-ui,sans-serif;color:#c9d8e6}.petc .pi{font-size:28px;line-height:1.2}.petc b{font:800 13px system-ui,sans-serif;color:#fff}.petc .pl{margin-top:3px;font:800 10.5px system-ui,sans-serif;color:#7fe3f5}.petc.lock{opacity:.5}
+.rlock{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 10px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.15);border-radius:14px;color:#c9d8e6;font:600 13px system-ui,sans-serif}.rlock .rli{font-size:34px}.rlock b{color:#fff}.rlock p{margin:0}.rlock .apct{width:100%}.rlock small{color:#8aa3b8}
 </style>
 </head>
 <body>
@@ -1993,12 +1994,13 @@ function RFz(z,k){if(typeof S==='undefined'||!S)return 0;if(!z)return (S.riff&&S
 function RF(k){let n=0;for(let z=0;z<RZN;z++)n+=RFz(z,k);return n;}
 const ZFIRST=[];function zFirst(z){if(ZFIRST[z]==null){ZFIRST[z]=9999;for(let st=1;st<=400;st++)if(zoneOf(st)===z){ZFIRST[z]=st;break;}}return ZFIRST[z];}
 const riffBest=()=>Math.max(S.bestEver||1,S.best||1,S.stage||1);
-const riffZOpen=z=>riffBest()>=zFirst(z);
+const rIdx=z=>ZORDER.indexOf(z),rPrev=z=>rIdx(z)>0?ZORDER[rIdx(z)-1]:-1,riffTot=z=>RIFF.reduce((a,r)=>a+RFz(z,r[0]),0),RNEED=()=>Math.ceil(RIFF.length*RMAX*.5);
+const riffZOpen=z=>riffBest()>=zFirst(z)&&(rPrev(z)<0||riffTot(rPrev(z))>=RNEED());
 const riffUn=(z,un)=>Math.max(un,zFirst(z));
 function riffSet(z,k,v){if(!z){S.riff=S.riff||{};S.riff[k]=v;}else{S.riffB=S.riffB||{};S.riffB[z]=S.riffB[z]||{};S.riffB[z][k]=v;}}
 function riffCanBuy(){for(let z=0;z<RZN;z++){if(!riffZOpen(z))continue;for(const r of RIFF){const l=RFz(z,r[0]);if(l<RMAX&&riffBest()>=riffUn(z,r[4])&&S.coins>=riffCost(r[0],l,z))return true;}}return false;}
 const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.floor(n/(RIFF.length*RMAX*RZN)*100);};
-const riffCost=(k,l,z=riffZ)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(riffUn(z,r[4]),S.stage))*400*Math.pow(3.4,l)*Math.pow(1.5,z)*(1-.05*labL('riff')));};
+const riffCost=(k,l,z=riffZ)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(riffUn(z,r[4]),S.stage))*400*Math.pow(3.4,l)*Math.pow(1.6,Math.max(0,rIdx(z)))*(1-.05*labL('riff')));};
 /* v0.38 Riff-Szene: komponiertes Riff im Spielstil, Elemente wachsen an festen Plätzen */
 let riffNew=null,riffRAF=0;
 function riffDraw(cv,t){const RW=340,RH=130,dpr=Math.min(3,window.devicePixelRatio||1),w=cv.clientWidth||RW;
@@ -2133,14 +2135,18 @@ let riffTab='riff',riffTick=0;
 function rseg(){const rd=expReady();return '<div class="rseg">'+[['riff','🪸 Riff'],['exp','⛵ Expedition'+(rd?' •':'')],['pets','🐬 Tiere']].map(([k,l])=>'<button class="'+(riffTab===k?'on':'')+'" data-rt="'+k+'">'+l+'</button>').join('')+'</div>';}
 
 function riffModal(tab){if(tab)riffTab=tab;S.riff=S.riff||{};const box=$('box'),m=$('modal');m.classList.add('sheet');const pc=riffPct(),b=Math.max(S.best||1,S.stage);
-  if(!riffZOpen(riffZ))riffZ=0;const z=riffZ,scene=RIFF.some(r=>RFz(z,r[0])>0);
-  let tabs='<div class="rztabs">';for(let i=0;i<RZN;i++){const op=riffZOpen(i),done=RIFF.every(r=>RFz(i,r[0])>=RMAX);tabs+='<button class="rzt'+(i===z?' on':'')+(op?'':' lk')+'" data-rz="'+i+'"'+(op?'':' disabled')+'>'+(op?ZONES[i].n+(done?' ✓':''):'🔒 '+ZONES[i].n)+'</button>';}tabs+='</div>';
+  const z=riffZ,scene=RIFF.some(r=>RFz(z,r[0])>0);
+  let tabs='<div class="rztabs">';for(const i of ZORDER){const op=riffZOpen(i),done=RIFF.every(r=>RFz(i,r[0])>=RMAX);tabs+='<button class="rzt'+(i===z?' on':'')+(op?'':' lk')+'" data-rz="'+i+'">'+(op?ZONES[i].n+(done?' ✓':''):'🔒 '+ZONES[i].n)+'</button>';}tabs+='</div>';
   let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2>'+rseg()+tabs+'<div class="rscene"><canvas id="riffCv"></canvas>'+(scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
    +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet: alle 10 Riffe zusammen. Jedes Biom hat sein eigenes Riff – die Boni zählen zusammen und bleiben auch nach einem Vermächtnis.</p><div class="lscroll"><div class="rlist">';
   for(const [k,ic,n,fx,un0] of RIFF){const un=riffUn(z,un0),l=RFz(z,k),lock=b<un,mx=l>=RMAX,c=riffCost(k,l,z);
     h+='<div class="rrow'+(lock?' lock':'')+'" data-rk="'+k+'"><span class="ric">'+(lock?'🔒':ic)+'</span><div class="rtx"><b>'+n+'</b><small>'+(lock?'Ab Stufe '+un:fx+' je Stufe')+'</small><div class="rdots">'+Array.from({length:RMAX},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div>'
      +(lock?'':mx?'<span class="rmax">MAX</span>':'<button class="pillbtn'+(S.coins>=c?' pri':'')+'" data-rf="'+k+'"'+(S.coins>=c?'':' disabled')+'>🪙 '+fmt(c)+'</button>')+'</div>';}
-  h+='</div></div>';if(riffTab!=='riff')h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">'+(riffTab==='exp'?'Expeditionen':'Meerestiere')+'</h2>'+rseg()+'<div class="lscroll">'+(riffTab==='exp'?expHtml():petsHtml())+'</div>';const sc=box.querySelector('.lscroll'),st=sc&&box.dataset.tab==='riff'?sc.scrollTop:0;box.innerHTML=h;box.dataset.tab='riff';m.classList.add('show');const sc2=box.querySelector('.lscroll');if(sc2)sc2.scrollTop=st;{const cv=$('riffCv');if(cv){riffDraw(cv,performance.now()/1000);riffLoop();}}
+  h+='</div></div>';if(riffTab==='riff'&&!riffZOpen(z)){const pv=rPrev(z),have=pv>=0?riffTot(pv):0,need=RNEED(),bio=riffBest()>=zFirst(z);
+    h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2>'+rseg()+tabs+'<div class="rlock"><div class="rli">🔒</div><b>'+ZONES[z].n+'-Riff</b>'
+     +(pv>=0?'<p>Baue das <b>'+ZONES[pv].n+'-Riff</b> zu 50 % aus.</p><div class="apct"><div class="abar"><i style="width:'+Math.min(100,have/need*100)+'%"></i></div><b class="o">'+Math.min(have,need)+' / '+need+'</b></div>':'')
+     +(bio?'':'<p>Erreiche außerdem das Biom '+ZONES[z].n+' (ab Stufe '+zFirst(z)+').</p>')+'<small>Schon gebaute Stufen bleiben erhalten und zählen weiter.</small></div>';}
+  if(riffTab!=='riff')h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">'+(riffTab==='exp'?'Expeditionen':'Meerestiere')+'</h2>'+rseg()+'<div class="lscroll">'+(riffTab==='exp'?expHtml():petsHtml())+'</div>';const sc=box.querySelector('.lscroll'),st=sc&&box.dataset.tab==='riff'?sc.scrollTop:0;box.innerHTML=h;box.dataset.tab='riff';m.classList.add('show');const sc2=box.querySelector('.lscroll');if(sc2)sc2.scrollTop=st;{const cv=$('riffCv');if(cv){riffDraw(cv,performance.now()/1000);riffLoop();}}
   $('rfClose').onclick=()=>{box.dataset.tab='';closeSheet();};
   box.querySelectorAll('[data-rt]').forEach(bt=>bt.onclick=()=>riffModal(bt.dataset.rt));
   box.querySelectorAll('[data-exs]').forEach(bt=>bt.onclick=()=>{expStart(+bt.dataset.exs,+bt.dataset.h);sfx('lvl');riffModal('exp');});
@@ -2148,7 +2154,7 @@ function riffModal(tab){if(tab)riffTab=tab;S.riff=S.riff||{};const box=$('box'),
   clearInterval(riffTick);if(riffTab==='exp')riffTick=setInterval(()=>{if(!$('modal').classList.contains('show')||riffTab!=='exp'||box.dataset.tab!=='riff'){clearInterval(riffTick);return;}riffModal('exp');},15000);
   box.querySelectorAll('[data-rz]').forEach(bt=>bt.onclick=()=>{riffZ=+bt.dataset.rz;riffNew=null;riffModal();});
   {const on=box.querySelector('.rzt.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});}
-  box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX)return;S.coins-=c;riffSet(z,k,l+1);riffNew={k,i:Math.min(4,l),t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+(l+1)+'<br><small>'+ZONES[z].n+' · Ozean gerettet: '+riffPct()+' %</small>',1800);});}
+  box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX||!riffZOpen(z))return;S.coins-=c;riffSet(z,k,l+1);riffNew={k,i:Math.min(4,l),t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+(l+1)+'<br><small>'+ZONES[z].n+' · Ozean gerettet: '+riffPct()+' %</small>',1800);});}
 /* ===== Skin-Sammlung (v3.45) ===== */
 const SKIN_FREE=true; // Testphase: alle Skins frei. Später false = nur gekaufte Skins.
 // 30 epische Panzer-Skins – Zeichenroutinen (Einheiten wie turtleArtG, Panzer ca. x3..32, y2..20)
@@ -3797,7 +3803,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.44</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.45</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
