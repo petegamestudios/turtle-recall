@@ -1,0 +1,37 @@
+# Turtle Recall – Projektregeln
+
+Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patrick (Deutsch, Programmier-Anfänger). Antworten immer auf Deutsch, kurz und handyfreundlich.
+
+## Arbeitsablauf (wichtig)
+- Wünsche und Fehler erst als **Aufgabenliste** sammeln, nichts vorab programmieren.
+- Gebaut wird erst, wenn Patrick **„erstellen“** schreibt. „erstellen“ heißt: bauen, testen und **direkt auf `main` pushen** (live über GitHub Pages).
+- Fehler sofort als kleines Paket, Neuerungen bündeln (3–6 Punkte, große nicht mit vielen großen).
+- Von nicht empfohlenen Umsetzungen begründet abraten (Vor-/Nachteile), Patrick entscheidet.
+- Gründlich nachdenken, damit keine Nacharbeit nötig ist. Bei Unsicherheit erst eine Vorschau zeigen.
+- UI: aufgeräumt, kompakt, einheitlich. Hinweis-Punkte sind türkis (`#2ec4b6`), Rot nur für echte Gefahr.
+
+## Dateien
+- `index.html` – das komplette Spiel (eine Datei, Canvas + HTML/CSS/JS, alle Grafiken im Code gezeichnet).
+- `sw.js` – Service Worker, **bei jedem Update `CACHE='turtle-recall-vX.XX'` erhöhen**.
+- `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
+
+## Versionen
+- Versionsnummer steht im Menü: `<b id="verTap">0.47</b>` und muss mit `sw.js` übereinstimmen.
+- Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
+- Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
+
+## Technik-Hinweise
+- Spielzustand `S`, Speicher-Key `turtleRescue_v1`, Spielstand-Slots `KEY+'_slot'+n`.
+- `STORE=true`: Entwicklermodus ist aus.
+- 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
+- Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
+- Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen.
+- Meerestiere `PETS` / `S.pets`, Expeditionen `S.exp`, Labor `LAB` / `S.lab`.
+- iOS 26 zeichnet bei Home-Bildschirm-Web-Apps einen Streifen unten nicht. **Keine eigene Höhenberechnung** (`#app` bleibt `position:fixed; top:0; bottom:0`), sonst wird die Upgrade-Leiste abgeschnitten.
+- Vor dem Push testen: Syntax (`node --check`), Bildschirmbreiten 375 und 393 px, keine JS-Fehler.
+
+## Offen / später
+- Play Store als TWA (PWABuilder), Paket-ID `com.petegamestudios.turtlerecall`, geschlossener Test mit 12+ Testern über 14 Tage.
+- `datenschutz.html` und das Repo `petegamestudios.github.io` (für `assetlinks.json`) erst, wenn Patrick Urlaub hat.
+- Skins sind in der Testphase frei (`SKIN_FREE=true`). Echtgeld nur für Kosmetik, das Thema kommt später.
+- iOS-App später über Capacitor (Patrick hat einen Mac).
