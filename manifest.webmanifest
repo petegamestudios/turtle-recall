@@ -1,17 +1,20 @@
 {
+  "id": "/turtle-recall/",
   "name": "Turtle Recall: Idle Ocean",
   "short_name": "Turtle Recall",
-  "description": "Ein Idle-Soulslike unter Wasser: Räum den Ozean auf, besiege Müll-Bosse und meistere die Prüfungen.",
+  "description": "Idle-Game unter Wasser: Räum den Ozean auf, besiege Müll-Monster und Bosse und sammle legendäre Waffen.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b2a44",
+  "background_color": "#061526",
   "theme_color": "#0b2a44",
+  "categories": ["games"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
