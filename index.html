@@ -3714,7 +3714,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.39</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.40</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
@@ -3737,7 +3737,6 @@ let canvasTop=0,bossY=40,comboY=66;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const STANDALONE=()=>!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
 function fitApp(){let h=window.innerHeight;const vv=window.visualViewport;if(vv&&vv.height>h)h=vv.height;
-  if(IOS&&STANDALONE()){const sh=(window.innerWidth<window.innerHeight)?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);if(sh>h&&sh-h<140)h=sh;}
   const de=document.documentElement;de.style.setProperty('--appH',Math.round(h)+'px');
   const w=Math.min(window.innerWidth,480),mn=Math.min(window.innerWidth,h),cls=mn>=600?'sz-t':(w<=360||h<=690)?'sz-s':(w>=390&&h>=840)?'sz-l':'sz-m';
   if(!de.classList.contains(cls)){de.classList.remove('sz-s','sz-m','sz-l','sz-t');de.classList.add(cls);}}
