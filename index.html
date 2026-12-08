@@ -634,6 +634,9 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 .rscene.zl canvas{filter:brightness(.45) blur(1.5px)}.rzlock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 18px;text-align:center;font:600 12.5px system-ui,sans-serif;color:#dbe8f3}.rzlock b{font:800 15px system-ui,sans-serif;color:#fff}.rzlock em{font-style:normal;color:#ffd23f}.rzlock .apct{width:100%;margin:0}
 .rzl{font-size:18px;opacity:.8;margin-right:6px}
 .rzlock .abar i{position:static;filter:none}
+/* v0.47 türkise Hinweise */
+.badge,.side.l .badge,.side.l .badge.o{background:#2ec4b6!important;color:#062a28!important}
+.side.l .badge.dot{min-width:0;width:14px;height:14px;padding:0;top:2px;right:2px;box-shadow:0 0 6px rgba(46,196,182,.7)}
 </style>
 </head>
 <body>
@@ -645,7 +648,7 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
       <div class="prog"><div class="dots" id="dots"></div><div class="stg o" id="stg">Stufe 1</div><div class="kb" id="kb"><i id="kfill"></i></div></div>
       <div class="right"><div class="pill" id="pill"><img id="icCoin" alt=""><span class="o" id="coins">0</span></div><div class="cps o" id="cps"></div></div>
     </div>
-    <div class="side l"><button class="rb big loot o" id="lootBtn"><img id="icLoot" alt="">Beute<i id="lootBadge" class="badge"></i></button><button class="rb big alb o" id="albBtn"><img id="icAlb" alt="">Album</button><button class="rb big goal o" id="goalBtn"><img id="icGoal" alt="">Ziele<i id="goalBadge" class="badge">!</i></button><button class="rb big leg o" id="legBtn"><img id="icPearl" alt=""><span id="pearlN">0</span></button><button class="rb big riff o" id="riffBtn"><img id="icRiff" alt="">Riff<i id="riffBadge" class="badge">!</i></button><button class="rb big trl o" id="trlBtn" style="display:none"><img id="icTrl" alt="">Prüfung<i id="trlBadge" class="badge">!</i></button></div>
+    <div class="side l"><button class="rb big loot o" id="lootBtn"><img id="icLoot" alt="">Beute<i id="lootBadge" class="badge"></i></button><button class="rb big alb o" id="albBtn"><img id="icAlb" alt="">Album</button><button class="rb big goal o" id="goalBtn"><img id="icGoal" alt="">Ziele<i id="goalBadge" class="badge">!</i></button><button class="rb big leg o" id="legBtn"><img id="icPearl" alt=""><span id="pearlN">0</span></button><button class="rb big riff o" id="riffBtn"><img id="icRiff" alt="">Riff<i id="riffBadge" class="badge dot"></i></button><button class="rb big trl o" id="trlBtn" style="display:none"><img id="icTrl" alt="">Prüfung<i id="trlBadge" class="badge dot"></i></button></div>
     <div class="side r"><div class="minirow"><button class="rb mini" id="musBtn" aria-label="Musik an/aus">♪</button><button class="rb mini" id="pauseBtn" aria-label="Pause">❚❚</button></div><button class="rb big fwd o" id="fwdBtn" style="display:none"><img id="icFwd" alt=""><span id="fwdTxt">Weiter</span></button></div>
     <div id="abBox"></div><div id="hpbar"><img id="icHeart" alt=""><div class="hb"><i id="hfill"></i></div><span id="hptxt" class="o"></span></div><div id="polbar"><img id="icPol" alt=""><div class="hb"><i id="pfill"></i></div><span id="ptxt" class="o"></span></div>
     <div id="toast" class="o"></div><div id="zoneBanner"></div><div id="tapHint"><img id="icTap" alt=""><span class="o">Tippen!</span></div>
@@ -3803,7 +3806,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.46</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.47</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
