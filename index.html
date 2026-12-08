@@ -625,6 +625,7 @@ html.sz-l .side.l .big{width:62px}html.sz-l .side.l .big .tile{width:62px;height
 html.sz-l .side.l{gap:8px!important}
 html.sz-t body{background:radial-gradient(ellipse at 50% 30%,#1f6f9a,#0c3456 55%,#061526)}
 html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5)}
+.rztabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 2px;scrollbar-width:none;flex-shrink:0}.rztabs::-webkit-scrollbar{display:none}.rzt{flex:none;font:700 12px system-ui,sans-serif;color:#9fb6c9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 11px;white-space:nowrap}.rzt.on{background:#2ec4b6;color:#062a28;border-color:#2ec4b6}.rzt.lk{opacity:.45}
 </style>
 </head>
 <body>
@@ -1983,25 +1984,33 @@ function buyFlash(sel,pearl){requestAnimationFrame(()=>{const box=$('box');let e
 /* v3.57 Mein Riff: Langzeitziel – Ozean retten */
 const RIFF=[['seegras','🌿','Seegraswiese','+4 % Münzen',15],['koralle','🪸','Korallenstock','+4 % Schaden',25],['muschel','🐚','Muschelbank','+4 % Leben',40],['krabbe','🦀','Krabbenwacht','−5 % Verschmutzung',60],
  ['fische','🐠','Fischschwarm','+8 % Offline-Münzen',80],['qualle','🪼','Quallengarten','+6 % Pfandbons',100],['kraken','🐙','Krakenhöhle','+4 % Fähigkeiten',150],['nest','🐢','Schildkröten-Nest','+2 % auf alles',200]];
-const RMAX=5;function RF(k){return (typeof S!=='undefined'&&S&&S.riff&&S.riff[k])||0;}
-const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.round(n/(RIFF.length*RMAX)*100);};
-const riffCost=(k,l)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(r[4],S.stage))*300*Math.pow(3,l));};
+const RMAX=10,RZN=10;let riffZ=0;
+function RFz(z,k){if(typeof S==='undefined'||!S)return 0;if(!z)return (S.riff&&S.riff[k])||0;return (S.riffB&&S.riffB[z]&&S.riffB[z][k])||0;}
+function RF(k){let n=0;for(let z=0;z<RZN;z++)n+=RFz(z,k);return n;}
+const ZFIRST=[];function zFirst(z){if(ZFIRST[z]==null){ZFIRST[z]=9999;for(let st=1;st<=400;st++)if(zoneOf(st)===z){ZFIRST[z]=st;break;}}return ZFIRST[z];}
+const riffBest=()=>Math.max(S.bestEver||1,S.best||1,S.stage||1);
+const riffZOpen=z=>riffBest()>=zFirst(z);
+const riffUn=(z,un)=>Math.max(un,zFirst(z));
+function riffSet(z,k,v){if(!z){S.riff=S.riff||{};S.riff[k]=v;}else{S.riffB=S.riffB||{};S.riffB[z]=S.riffB[z]||{};S.riffB[z][k]=v;}}
+function riffCanBuy(){for(let z=0;z<RZN;z++){if(!riffZOpen(z))continue;for(const r of RIFF){const l=RFz(z,r[0]);if(l<RMAX&&riffBest()>=riffUn(z,r[4])&&S.coins>=riffCost(r[0],l,z))return true;}}return false;}
+const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.floor(n/(RIFF.length*RMAX*RZN)*100);};
+const riffCost=(k,l,z=riffZ)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(riffUn(z,r[4]),S.stage))*400*Math.pow(3.4,l)*Math.pow(1.5,z));};
 /* v0.38 Riff-Szene: komponiertes Riff im Spielstil, Elemente wachsen an festen Plätzen */
 let riffNew=null,riffRAF=0;
 function riffDraw(cv,t){const RW=340,RH=130,dpr=Math.min(3,window.devicePixelRatio||1),w=cv.clientWidth||RW;
   if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(w*RH/RW*dpr);}
   const g=cv.getContext('2d'),s=cv.width/RW;g.setTransform(s,0,0,s,0,0);g.lineJoin='round';g.lineCap='round';
-  const L=k=>RF(k),SY=110,sand=x=>SY+Math.sin(x*.045)*2.2+Math.sin(x*.13+1)*1;
-  const pop=(k,i)=>{if(!riffNew||riffNew.k!==k||riffNew.i!==i)return 1;const p=Math.min(1,(t-riffNew.t)/.55);return p<1?1-Math.pow(1-p,3)*1+Math.sin(p*Math.PI)*.25:1;};
+  const L=k=>Math.min(5,RFz(riffZ,k)),LX=k=>RFz(riffZ,k),SY=110,sand=x=>SY+Math.sin(x*.045)*2.2+Math.sin(x*.13+1)*1;
+  const pop=(k,i)=>{const gr=1+.06*Math.max(0,LX(k)-5);if(!riffNew||riffNew.k!==k||riffNew.i!==i)return gr;const p=Math.min(1,(t-riffNew.t)/.55);return gr*(p<1?1-Math.pow(1-p,3)*1+Math.sin(p*Math.PI)*.25:1);};
   const ol=(path,fill,lw=1.4)=>{g.beginPath();path();g.fillStyle=fill;g.fill();g.lineWidth=lw;g.strokeStyle=OL;g.stroke();};
   const at=(x,y,sc,fn)=>{if(sc<=0.01)return;g.save();g.translate(x,y);g.scale(sc,sc);fn();g.restore();};
   // Wasser
-  const wg=g.createLinearGradient(0,0,0,RH);wg.addColorStop(0,'#2a86b8');wg.addColorStop(.55,'#155883');wg.addColorStop(1,'#0c3456');g.fillStyle=wg;g.fillRect(0,0,RW,RH);
+  const ZR=ZONES[riffZ]||ZONES[0],wg=g.createLinearGradient(0,0,0,RH);wg.addColorStop(0,ZR.w[0]);wg.addColorStop(.55,ZR.w[1]);wg.addColorStop(1,ZR.w[2]);g.fillStyle=wg;g.fillRect(0,0,RW,RH);
   g.save();g.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const x=40+i*85+Math.sin(t*.3+i)*10,lg2=g.createLinearGradient(0,0,0,SY);lg2.addColorStop(0,'rgba(200,245,255,.13)');lg2.addColorStop(1,'rgba(200,245,255,0)');g.fillStyle=lg2;g.beginPath();g.moveTo(x,0);g.lineTo(x+16,0);g.lineTo(x-12,SY);g.lineTo(x-34,SY);g.fill();}g.restore();
   // ferne Hügel
   g.fillStyle='rgba(10,45,72,.75)';g.beginPath();g.moveTo(0,SY);for(let x=0;x<=RW;x+=6)g.lineTo(x,SY-18-Math.sin(x*.03+1)*8-Math.sin(x*.09)*3);g.lineTo(RW,SY);g.fill();
   // Fischschwarm hinten (Hälfte), Quallen
-  const fishN=L('fische')*3;
+  const fishN=LX('fische')*2+(LX('fische')?1:0);
   const fish=(i,front)=>{const a=t*.32+i*(6.283/Math.max(1,fishN))*.55+(i%3)*.4,cx=170+Math.cos(a)*120,cy=36+(i%4)*6+Math.sin(a*2)*4,dir=-Math.sin(a)>0?1:-1,z=Math.cos(a+1.57)>0;if(z!==front)return;
     at(cx,cy,(front?1:.78)*pop('fische',Math.floor(i/3)),()=>{g.scale(dir,1);const c=['#ffd23f','#5fd0ff','#ff8a5c'][i%3];ol(()=>{g.ellipse(0,0,5.2,3,0,0,7);},c,1.1);ol(()=>{g.moveTo(-4.5,0);g.lineTo(-8.5,-3);g.lineTo(-8.5,3);g.closePath();},c,1.1);g.fillStyle='rgba(255,255,255,.55)';g.fillRect(-1,-2.6,1.4,5.2);g.fillStyle=OL;g.beginPath();g.arc(2.6,-.6,.8,0,7);g.fill();});};
   for(let i=0;i<fishN;i++)fish(i,false);
@@ -2029,7 +2038,7 @@ function riffDraw(cv,t){const RW=340,RH=130,dpr=Math.min(3,window.devicePixelRat
   for(let i=0;i<cl;i++){const [x,y,f,c,sc,sub]=CS[i],pp=pop('koralle',i);const [x2,y2,f2,c2,s2]=sub;at(x2,y2+.5,s2*pp,()=>f2(c2));at(x,y+.5,sc*pp*(1+Math.sin(t*1.2+i)*.015),()=>f(c));}
   // Sand
   const sp=()=>{g.moveTo(-2,RH+2);g.lineTo(-2,sand(0));for(let x=0;x<=RW;x+=4)g.lineTo(x,sand(x));g.lineTo(RW+2,RH+2);g.closePath();};
-  ol(sp,'#d8bf86',1.6);g.save();g.beginPath();sp();g.clip();g.fillStyle='#b99c62';g.fillRect(0,SY+9,RW,30);g.strokeStyle='rgba(90,60,20,.35)';g.lineWidth=.7;for(let i=0;i<9;i++){const x=(i*41)%RW,y=SY+6+(i*7)%12;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+6,y-1.4,x+12,y);g.stroke();}g.restore();
+  ol(sp,ZR.s[0],1.6);g.save();g.beginPath();sp();g.clip();g.fillStyle=ZR.s[1];g.fillRect(0,SY+9,RW,30);g.strokeStyle='rgba(90,60,20,.35)';g.lineWidth=.7;for(let i=0;i<9;i++){const x=(i*41)%RW,y=SY+6+(i*7)%12;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+6,y-1.4,x+12,y);g.stroke();}g.restore();
   // Seegras
   const sl=L('seegras'),GS=[[22,6],[48,5],[300,6],[326,5],[74,4]];
   for(let i=0;i<sl;i++){const [x,n]=GS[i],pp=pop('seegras',i);for(let b=0;b<n;b++){const bx=x+(b-n/2)*3,h=(16+((b*7+i*5)%9))*pp,pth=()=>{g.beginPath();g.moveTo(bx,sand(bx)+1);for(let k=1;k<=6;k++){const u=k/6;g.lineTo(bx+Math.sin(t*1.3+b+i+u*2)*u*3.5,sand(bx)+1-u*h);}};
@@ -2058,15 +2067,18 @@ function riffDraw(cv,t){const RW=340,RH=130,dpr=Math.min(3,window.devicePixelRat
   const vg=g.createRadialGradient(RW/2,RH*.45,RH*.4,RW/2,RH*.45,RW*.62);vg.addColorStop(0,'rgba(0,10,25,0)');vg.addColorStop(1,'rgba(0,10,25,.45)');g.fillStyle=vg;g.fillRect(0,0,RW,RH);}
 function riffLoop(){cancelAnimationFrame(riffRAF);let last=0;const step=ts=>{const cv=$('riffCv');if(!cv||!$('modal').classList.contains('show')){riffRAF=0;return;}if(ts-last>=(S.saver?66:33)){last=ts;riffDraw(cv,ts/1000);}riffRAF=requestAnimationFrame(step);};riffRAF=requestAnimationFrame(step);}
 function riffModal(){S.riff=S.riff||{};const box=$('box'),m=$('modal');m.classList.add('sheet');const pc=riffPct(),b=Math.max(S.best||1,S.stage);
-  const scene=RIFF.some(r=>RF(r[0])>0);
-  let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2><div class="rscene"><canvas id="riffCv"></canvas>'+(scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
-   +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet. Baue dein Riff mit Münzen aus – die Boni bleiben auch nach einem Vermächtnis.</p><div class="lscroll"><div class="rlist">';
-  for(const [k,ic,n,fx,un] of RIFF){const l=RF(k),lock=b<un,mx=l>=RMAX,c=riffCost(k,l);
+  if(!riffZOpen(riffZ))riffZ=0;const z=riffZ,scene=RIFF.some(r=>RFz(z,r[0])>0);
+  let tabs='<div class="rztabs">';for(let i=0;i<RZN;i++){const op=riffZOpen(i),done=RIFF.every(r=>RFz(i,r[0])>=RMAX);tabs+='<button class="rzt'+(i===z?' on':'')+(op?'':' lk')+'" data-rz="'+i+'"'+(op?'':' disabled')+'>'+(op?ZONES[i].n+(done?' ✓':''):'🔒 '+ZONES[i].n)+'</button>';}tabs+='</div>';
+  let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2>'+tabs+'<div class="rscene"><canvas id="riffCv"></canvas>'+(scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
+   +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet: alle 10 Riffe zusammen. Jedes Biom hat sein eigenes Riff – die Boni zählen zusammen und bleiben auch nach einem Vermächtnis.</p><div class="lscroll"><div class="rlist">';
+  for(const [k,ic,n,fx,un0] of RIFF){const un=riffUn(z,un0),l=RFz(z,k),lock=b<un,mx=l>=RMAX,c=riffCost(k,l,z);
     h+='<div class="rrow'+(lock?' lock':'')+'" data-rk="'+k+'"><span class="ric">'+(lock?'🔒':ic)+'</span><div class="rtx"><b>'+n+'</b><small>'+(lock?'Ab Stufe '+un:fx+' je Stufe')+'</small><div class="rdots">'+Array.from({length:RMAX},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div>'
      +(lock?'':mx?'<span class="rmax">MAX</span>':'<button class="pillbtn'+(S.coins>=c?' pri':'')+'" data-rf="'+k+'"'+(S.coins>=c?'':' disabled')+'>🪙 '+fmt(c)+'</button>')+'</div>';}
   h+='</div></div>';const sc=box.querySelector('.lscroll'),st=sc&&box.dataset.tab==='riff'?sc.scrollTop:0;box.innerHTML=h;box.dataset.tab='riff';m.classList.add('show');const sc2=box.querySelector('.lscroll');if(sc2)sc2.scrollTop=st;{const cv=$('riffCv');if(cv){riffDraw(cv,performance.now()/1000);riffLoop();}}
   $('rfClose').onclick=()=>{box.dataset.tab='';closeSheet();};
-  box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,c=riffCost(k,RF(k));if(S.coins<c)return;S.coins-=c;S.riff[k]=RF(k)+1;riffNew={k,i:S.riff[k]-1,t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+S.riff[k]+'<br><small>Ozean gerettet: '+riffPct()+' %</small>',1800);});}
+  box.querySelectorAll('[data-rz]').forEach(bt=>bt.onclick=()=>{riffZ=+bt.dataset.rz;riffNew=null;riffModal();});
+  {const on=box.querySelector('.rzt.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});}
+  box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX)return;S.coins-=c;riffSet(z,k,l+1);riffNew={k,i:Math.min(4,l),t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+(l+1)+'<br><small>'+ZONES[z].n+' · Ozean gerettet: '+riffPct()+' %</small>',1800);});}
 /* ===== Skin-Sammlung (v3.45) ===== */
 const SKIN_FREE=true; // Testphase: alle Skins frei. Später false = nur gekaufte Skins.
 // 30 epische Panzer-Skins – Zeichenroutinen (Einheiten wie turtleArtG, Panzer ca. x3..32, y2..20)
@@ -2482,7 +2494,7 @@ const enemyDmg=(m,st=S.stage)=>Math.ceil(25*m*sF(st)*Math.min(1,.3+st*.05)*wutF(
 let stageT=0,wutN=0;const wutF=()=>1+.15*wutN;
 let pol=0,piles=[],sub=null,polShown=-1,polLand=-99;
 const polCap=()=>Math.min(2,Math.sqrt(Math.max(1,maxHP()/(100*sF(S.stage)))));
-function polAdd(e){const T=TYPES[e.t]||{dm:1},cx=e.x+e.w/2,f=.045*(T.dm||1)*(1-S.eq.s.red)*(e.fies==='explosiv'?3:e.fies?1.5:1)*(1-.05*RF('krabbe'))/polCap();pol=Math.min(1,pol+f);polLand=time;
+function polAdd(e){const T=TYPES[e.t]||{dm:1},cx=e.x+e.w/2,f=.045*(T.dm||1)*(1-S.eq.s.red)*(e.fies==='explosiv'?3:e.fies?1.5:1)/(1+.06*RF('krabbe'))/polCap();pol=Math.min(1,pol+f);polLand=time;
   piles.push({t:e.t,x:clamp(e.x,0,W-e.w),y:SAND-e.h*.55+rnd(0,5),r:rnd(-.7,.7),w:e.w,h:e.h});while(piles.length>Math.max(1,Math.ceil(pol*30)))piles.shift();
   burst(cx,SAND,['#6a5a3a','#8a7a4a','#4a5a2a'],10,26,30);texts.push({x:cx+rnd(-4,4),y:TY-2,s:'+'+Math.max(1,Math.round(f*100))+' %',col:'#c8b46a',sfx:true,rot:0,l:.9,a:0});sfx('land');
   const pb=$('polbar');pb.classList.remove('hit');void pb.offsetWidth;pb.classList.add('hit');if(pol>=1)ecoCollapse();}
@@ -3437,7 +3449,7 @@ function ui(force){
     const pw=S.power||0,ch=Math.floor(pw+1e-9),fr=pw>=3?100:Math.floor((pw-ch)*100);
     for(const b of box.children){b.style.setProperty('--p',ch>=1&&fr===0?100:fr);b.classList.toggle('ready',ch>=1&&abCD<=0&&S.eqAb.length>0);b.classList.toggle('cool',abCD>0);
       const n=b.querySelector('.abn'),t=b.querySelector('.cdt');if(n){n.style.display=ch>=1?'block':'none';n.textContent='×'+ch;}if(t)t.textContent=abCD>0?Math.ceil(abCD):'';}}
-  if(S.unl&&S.unl.riff){setT('riffPct',riffPct()+' %');const can=RIFF.some(r=>Math.max(S.best||1,S.stage)>=r[4]&&RF(r[0])<RMAX&&S.coins>=riffCost(r[0],RF(r[0])));const rb=$('riffBadge');if(rb._c!==can){rb._c=can;rb.style.display=can?'block':'none';}}
+  if(S.unl&&S.unl.riff){setT('riffPct',riffPct()+' %');const can=riffCanBuy();const rb=$('riffBadge');if(rb._c!==can){rb._c=can;rb.style.display=can?'block':'none';}}
   unlCheck();autoBtn.style.display=kon('auto')?'':'none';autoBtn.classList.toggle('on',S.autoBuy!==false);
   setT('pearlN',fmt(S.pearls));{const tb=$('trlBtn');if(tb){const o=trialOpen();tb.style.display=o?'':'none';if(o)$('trlBadge').style.display=trialLeft()?'block':'none';}}if(force||(gbN=(gbN+1)%10)===0){dqCheck();{const n=goalsN(),gb=$('goalBadge');gb.style.display=n?'block':'none';gb.textContent=n;}}const lb=$('lootBadge');lb.style.display=S.newLoot>0?'block':'none';lb.textContent=S.newLoot;
   for(const u of UPS){const el=cardEls[u.id],b=buyInfo(u);
@@ -3713,7 +3725,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.41</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.42</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
