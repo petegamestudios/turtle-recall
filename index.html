@@ -626,6 +626,10 @@ html.sz-l .side.l{gap:8px!important}
 html.sz-t body{background:radial-gradient(ellipse at 50% 30%,#1f6f9a,#0c3456 55%,#061526)}
 html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5)}
 .rztabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 2px;scrollbar-width:none;flex-shrink:0}.rztabs::-webkit-scrollbar{display:none}.rzt{flex:none;font:700 12px system-ui,sans-serif;color:#9fb6c9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 11px;white-space:nowrap}.rzt.on{background:#2ec4b6;color:#062a28;border-color:#2ec4b6}.rzt.lk{opacity:.45}
+.rseg{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:12px;padding:3px;margin:0 0 10px;flex-shrink:0}.rseg button{flex:1;font:700 12px system-ui,sans-serif;color:#9fb6c9;background:none;border:0;border-radius:9px;padding:7px 2px;white-space:nowrap}.rseg button.on{background:#ffd23f;color:#14161c}
+.expbar{height:5px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden}.expbar i{display:block;height:100%;background:#2ec4b6}
+.expbt{display:flex;flex-direction:column;gap:4px}.expbt .pillbtn{min-height:26px;padding:2px 9px;font-size:11.5px}
+.petgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.petc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--pc);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;font:600 11px system-ui,sans-serif;color:#c9d8e6}.petc .pi{font-size:28px;line-height:1.2}.petc b{font:800 13px system-ui,sans-serif;color:#fff}.petc .pl{margin-top:3px;font:800 10.5px system-ui,sans-serif;color:#7fe3f5}.petc.lock{opacity:.5}
 </style>
 </head>
 <body>
@@ -2066,16 +2070,62 @@ function riffDraw(cv,t){const RW=340,RH=130,dpr=Math.min(3,window.devicePixelRat
   // Rand-Abdunklung
   const vg=g.createRadialGradient(RW/2,RH*.45,RH*.4,RW/2,RH*.45,RW*.62);vg.addColorStop(0,'rgba(0,10,25,0)');vg.addColorStop(1,'rgba(0,10,25,.45)');g.fillStyle=vg;g.fillRect(0,0,RW,RH);}
 function riffLoop(){cancelAnimationFrame(riffRAF);let last=0;const step=ts=>{const cv=$('riffCv');if(!cv||!$('modal').classList.contains('show')){riffRAF=0;return;}if(ts-last>=(S.saver?66:33)){last=ts;riffDraw(cv,ts/1000);}riffRAF=requestAnimationFrame(step);};riffRAF=requestAnimationFrame(step);}
-function riffModal(){S.riff=S.riff||{};const box=$('box'),m=$('modal');m.classList.add('sheet');const pc=riffPct(),b=Math.max(S.best||1,S.stage);
+/* ===== v0.43 Meerestiere & Expeditionen ===== */
+const PETS=[['garnele','🦐','Garnele',0,'coin',.02],['kugel','🐡','Kugelfisch',0,'hp',.02],['clown','🐠','Clownfisch',0,'dmg',.02],['seepf','🐟','Seenadel',0,'bon',.03],
+ ['tinte','🦑','Tintenfisch',1,'dmg',.035],['hummer','🦞','Hummer',1,'hp',.035],['robbe','🦭','Robbe',1,'off',.06],['pingu','🐧','Pinguin',1,'coin',.035],['qualle2','🪼','Leuchtqualle',1,'bon',.06],
+ ['delfin','🐬','Delfin',2,'exp',.04],['otter','🦦','Seeotter',2,'pearl',.06],['hai','🦈','Hai',2,'dmg',.06],['schildi','🐢','Lederschildkröte',2,'all',.025],
+ ['wal','🐋','Blauwal',3,'coin',.1],['krake2','🐙','Riesenkrake',3,'dmg',.09],['narwal','🦄','Narwal',3,'all',.05]];
+const PRAR=[['Gewöhnlich','#9fb6c9',1,60],['Selten','#4fc3ff',2,28],['Episch','#c07aff',3,10],['Legendär','#ffb020',5,2]];
+const PBTXT={coin:'Münzen',hp:'Leben',dmg:'Schaden',bon:'Pfandbons',off:'Offline-Münzen',exp:'schnellere Expeditionen',pearl:'Expeditions-Perlen',all:'auf alles'};
+const PMAX=10,PET_UNL=30,EXPD=[[1,'1 Std.'],[4,'4 Std.'],[12,'12 Std.']];
+const petL=id=>(typeof S!=='undefined'&&S&&S.pets&&S.pets[id]&&S.pets[id].l)||0;
+function petB(t){if(typeof S==='undefined'||!S||!S.pets)return 0;let v=0;for(const p of PETS)if(p[4]===t)v+=p[5]*petL(p[0]);return v;}
+const petPow=id=>{const p=PETS.find(x=>x[0]===id);return p?petL(id)*PRAR[p[3]][2]:0;};
+function petRoll(bonus=0){let w=0;const ws=PRAR.map((r,i)=>{const x=r[3]*(i?1+bonus:1);w+=x;return x;});let r=Math.random()*w,ra=0;for(;ra<3;ra++){if(r<ws[ra])break;r-=ws[ra];}const pool=PETS.filter(p=>p[3]===ra);return pool[Math.floor(Math.random()*pool.length)];}
+function petGive(p){S.pets=S.pets||{};const o=S.pets[p[0]]||(S.pets[p[0]]={l:0,n:0});let up=false;if(!o.l){o.l=1;o.n=0;up=true;}else if(o.l<PMAX){o.n++;if(o.n>=o.l){o.n-=o.l;o.l++;up=true;}}return {neu:o.l===1&&up,up,l:o.l};}
+function petBossDrop(){if(riffBest()<PET_UNL||Math.random()>.2)return;const p=petRoll();const r=petGive(p);save();toast((r.neu?'Neues Meerestier: ':'')+p[1]+' '+p[2]+(r.neu?'':r.up?' – Stufe '+r.l+'!':' +1')+'<br><small style="color:'+PRAR[p[3]][1]+'">'+PRAR[p[3]][0]+' · +'+Math.round(p[5]*100)+' % '+PBTXT[p[4]]+' je Stufe</small>',2200);}
+const expSlots=()=>{const b=riffBest();return b>=150?3:b>=80?2:1;};
+function expBusy(){const s=new Set();for(const e of (S.exp||[]))if(e)for(const id of e.crew)s.add(id);return s;}
+function expCrew(){const busy=expBusy();return PETS.map(p=>p[0]).filter(id=>petL(id)>0&&!busy.has(id)).sort((a,b)=>petPow(b)-petPow(a)).slice(0,3);}
+function expStart(slot,h){const crew=expCrew();if(!crew.length)return;const sp=Math.min(.4,petB('exp'));S.exp=S.exp||[];S.exp[slot]={h,crew,z:zoneOf(riffBest()),t0:Date.now(),end:Date.now()+h*3600000*(1-sp),pw:crew.reduce((a,id)=>a+petPow(id),0)};save();}
+function expClaim(slot){const e=S.exp&&S.exp[slot];if(!e||Date.now()<e.end)return;const f=1+e.pw*.04;
+  const co=Math.floor(income()*e.h*3600*.25*f),pe=Math.max(1,Math.floor(pearlsFor(riffBest())*.008*e.h*f*(1+petB('pearl')))),rolls=e.h>=12?3:e.h>=4?2:1,got=[];
+  S.coins+=co;S.st.coins+=co;S.pearls+=pe;for(let i=0;i<rolls;i++)if(Math.random()<.55){const p=petRoll(e.h/12);const r=petGive(p);got.push(p[1]+(r.neu?' neu!':r.up?' St. '+r.l:''));}
+  S.exp[slot]=null;save();ui(true);sfx('lvl');
+  modal('Expedition zurück!','Deine Crew hat mitgebracht:<br><b>🪙 '+fmt(co)+'</b> · <b>🫧 '+fmt(pe)+' Perlen</b>'+(got.length?'<br>'+got.join(' · '):'<br><small>Diesmal kein neues Tier.</small>'),[['Super',()=>riffModal('exp')]]);}
+const expReady=()=>(S.exp||[]).some(e=>e&&Date.now()>=e.end);
+function hhmm(ms){ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.ceil((ms%3600000)/60000);return h?h+' Std. '+m+' Min.':m+' Min.';}
+function expHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Expeditionen öffnen sich ab Stufe '+PET_UNL+'.</p>';
+  const ns=expSlots(),crew=expCrew();let h='<p class="lnote">Schick deine Meerestiere auf Erkundung. Je stärker die Crew und je länger die Reise, desto größer die Beute.</p><div class="rlist">';
+  for(let i=0;i<3;i++){const e=S.exp&&S.exp[i];
+    if(i>=ns){h+='<div class="rrow lock"><span class="ric">🔒</span><div class="rtx"><b>Expedition '+(i+1)+'</b><small>Ab Stufe '+(i===1?80:150)+'</small></div></div>';continue;}
+    if(e){const done=Date.now()>=e.end,pc=Math.min(100,(Date.now()-e.t0)/(e.end-e.t0)*100);
+      h+='<div class="rrow" data-ex="'+i+'"><span class="ric">🧭</span><div class="rtx"><b>'+ZONES[e.z].n+' · '+e.h+' Std.</b><small>'+e.crew.map(id=>PETS.find(p=>p[0]===id)[1]).join(' ')+' · '+(done?'Zurück!':'noch '+hhmm(e.end-Date.now()))+'</small><div class="expbar"><i style="width:'+pc+'%"></i></div></div>'+(done?'<button class="pillbtn pri" data-exc="'+i+'">Abholen</button>':'')+'</div>';}
+    else h+='<div class="rrow"><span class="ric">⛵</span><div class="rtx"><b>Expedition '+(i+1)+' frei</b><small>'+(crew.length?'Crew: '+crew.map(id=>PETS.find(p=>p[0]===id)[1]).join(' '):'Keine freien Tiere – Tiere bekommst du von Bossen.')+'</small></div>'+(crew.length?'<div class="expbt">'+EXPD.map(([hh,lb])=>'<button class="pillbtn" data-exs="'+i+'" data-h="'+hh+'">'+lb+'</button>').join('')+'</div>':'')+'</div>';}
+  return h+'</div>';}
+function petsHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Meerestiere findest du ab Stufe '+PET_UNL+' bei Bossen und auf Expeditionen.</p>';
+  const n=PETS.filter(p=>petL(p[0])).length;let h='<p class="lnote">'+n+' / '+PETS.length+' gefunden. Bosse (20 %) und Expeditionen bringen Tiere. Doppelte heben die Stufe – jede Stufe verstärkt den Bonus.</p><div class="petgrid">';
+  for(const p of PETS){const l=petL(p[0]),o=S.pets&&S.pets[p[0]],R=PRAR[p[3]];
+    h+='<div class="petc'+(l?'':' lock')+'" style="--pc:'+R[1]+'"><span class="pi">'+(l?p[1]:'❔')+'</span><b>'+(l?p[2]:'???')+'</b><small style="color:'+R[1]+'">'+R[0]+'</small>'+(l?'<small>+'+Math.round(p[5]*l*1000)/10+' % '+PBTXT[p[4]]+'</small><div class="pl">Stufe '+l+(l<PMAX?' · '+(o.n||0)+'/'+l:' · MAX')+'</div>':'')+'</div>';}
+  return h+'</div>';}
+
+let riffTab='riff',riffTick=0;
+function rseg(){const rd=expReady();return '<div class="rseg">'+[['riff','🪸 Riff'],['exp','⛵ Expedition'+(rd?' •':'')],['pets','🐬 Tiere']].map(([k,l])=>'<button class="'+(riffTab===k?'on':'')+'" data-rt="'+k+'">'+l+'</button>').join('')+'</div>';}
+
+function riffModal(tab){if(tab)riffTab=tab;S.riff=S.riff||{};const box=$('box'),m=$('modal');m.classList.add('sheet');const pc=riffPct(),b=Math.max(S.best||1,S.stage);
   if(!riffZOpen(riffZ))riffZ=0;const z=riffZ,scene=RIFF.some(r=>RFz(z,r[0])>0);
   let tabs='<div class="rztabs">';for(let i=0;i<RZN;i++){const op=riffZOpen(i),done=RIFF.every(r=>RFz(i,r[0])>=RMAX);tabs+='<button class="rzt'+(i===z?' on':'')+(op?'':' lk')+'" data-rz="'+i+'"'+(op?'':' disabled')+'>'+(op?ZONES[i].n+(done?' ✓':''):'🔒 '+ZONES[i].n)+'</button>';}tabs+='</div>';
-  let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2>'+tabs+'<div class="rscene"><canvas id="riffCv"></canvas>'+(scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
+  let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2>'+rseg()+tabs+'<div class="rscene"><canvas id="riffCv"></canvas>'+(scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
    +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet: alle 10 Riffe zusammen. Jedes Biom hat sein eigenes Riff – die Boni zählen zusammen und bleiben auch nach einem Vermächtnis.</p><div class="lscroll"><div class="rlist">';
   for(const [k,ic,n,fx,un0] of RIFF){const un=riffUn(z,un0),l=RFz(z,k),lock=b<un,mx=l>=RMAX,c=riffCost(k,l,z);
     h+='<div class="rrow'+(lock?' lock':'')+'" data-rk="'+k+'"><span class="ric">'+(lock?'🔒':ic)+'</span><div class="rtx"><b>'+n+'</b><small>'+(lock?'Ab Stufe '+un:fx+' je Stufe')+'</small><div class="rdots">'+Array.from({length:RMAX},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div>'
      +(lock?'':mx?'<span class="rmax">MAX</span>':'<button class="pillbtn'+(S.coins>=c?' pri':'')+'" data-rf="'+k+'"'+(S.coins>=c?'':' disabled')+'>🪙 '+fmt(c)+'</button>')+'</div>';}
-  h+='</div></div>';const sc=box.querySelector('.lscroll'),st=sc&&box.dataset.tab==='riff'?sc.scrollTop:0;box.innerHTML=h;box.dataset.tab='riff';m.classList.add('show');const sc2=box.querySelector('.lscroll');if(sc2)sc2.scrollTop=st;{const cv=$('riffCv');if(cv){riffDraw(cv,performance.now()/1000);riffLoop();}}
+  h+='</div></div>';if(riffTab!=='riff')h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">'+(riffTab==='exp'?'Expeditionen':'Meerestiere')+'</h2>'+rseg()+'<div class="lscroll">'+(riffTab==='exp'?expHtml():petsHtml())+'</div>';const sc=box.querySelector('.lscroll'),st=sc&&box.dataset.tab==='riff'?sc.scrollTop:0;box.innerHTML=h;box.dataset.tab='riff';m.classList.add('show');const sc2=box.querySelector('.lscroll');if(sc2)sc2.scrollTop=st;{const cv=$('riffCv');if(cv){riffDraw(cv,performance.now()/1000);riffLoop();}}
   $('rfClose').onclick=()=>{box.dataset.tab='';closeSheet();};
+  box.querySelectorAll('[data-rt]').forEach(bt=>bt.onclick=()=>riffModal(bt.dataset.rt));
+  box.querySelectorAll('[data-exs]').forEach(bt=>bt.onclick=()=>{expStart(+bt.dataset.exs,+bt.dataset.h);sfx('lvl');riffModal('exp');});
+  box.querySelectorAll('[data-exc]').forEach(bt=>bt.onclick=()=>expClaim(+bt.dataset.exc));
+  clearInterval(riffTick);if(riffTab==='exp')riffTick=setInterval(()=>{if(!$('modal').classList.contains('show')||riffTab!=='exp'||box.dataset.tab!=='riff'){clearInterval(riffTick);return;}riffModal('exp');},15000);
   box.querySelectorAll('[data-rz]').forEach(bt=>bt.onclick=()=>{riffZ=+bt.dataset.rz;riffNew=null;riffModal();});
   {const on=box.querySelector('.rzt.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});}
   box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX)return;S.coins-=c;riffSet(z,k,l+1);riffNew={k,i:Math.min(4,l),t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+(l+1)+'<br><small>'+ZONES[z].n+' · Ozean gerettet: '+riffPct()+' %</small>',1800);});}
@@ -2477,7 +2527,7 @@ const LOWEND=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.har
 let blindT=0,combo=0,comboT=0,comboShow=0,comboPop=0,chainB=0;
 const hpFor=st=>Math.ceil(3*Math.exp(lnG(st))+st*2);
 const reward=st=>Math.ceil(hpFor(st)*.22);
-const LD=(l=S.L.dmg)=>Math.pow(1.15,l)*(1+.04*RF('koralle'))*(1+.02*RF('nest')),LH=(l=S.L.hp)=>Math.pow(1.15,l)*(1+.04*RF('muschel'))*(1+.02*RF('nest')),LC=(l=S.L.coin)=>Math.pow(1.12,l)*(1+.04*RF('seegras'))*(1+.02*RF('nest'));
+const LD=(l=S.L.dmg)=>Math.pow(1.15,l)*(1+.04*RF('koralle'))*(1+.02*RF('nest'))*(1+petB('dmg')+petB('all')),LH=(l=S.L.hp)=>Math.pow(1.15,l)*(1+.04*RF('muschel'))*(1+.02*RF('nest'))*(1+petB('hp')+petB('all')),LC=(l=S.L.coin)=>Math.pow(1.12,l)*(1+.04*RF('seegras'))*(1+.02*RF('nest'))*(1+petB('coin')+petB('all'));
 const shotDmg=(l=S.lv.dmg)=>.44*(1+.6*l)*Math.pow(2,Math.floor(l/25))*LD()*S.eq.w.dm*(albumDone('w')?1.05:1)*(legOf('s')==='wikinger'&&S.hp<maxHP()*.3?2:1)*Math.pow(1.25,skL('kraft'))*(1+.01*achN());
 const tapDmg=()=>shotDmg()*.25+1;
 const rate=(l=S.lv.rate)=>(1+.072*l)*S.eq.w.rm*Math.pow(1.05,S.L.rate||0)*(hasLeg('kaffee')&&time-cafT<6?1+.06*caf:1);
@@ -2867,13 +2917,13 @@ function kill(e){
   if(e.minion){S.st.minions++;if(Math.random()<.15)dropBon(cx,cy);const b=enemies.find(o=>o.boss);if(b)retours.push({x:cx,y:cy,rot:0,p:e.ret||.04,t:e.t});return;}
   if(e.boss){if(Math.random()<(rMod()===5?.1:.05)+.01*skL('glueck'))dropLoot(cx,cy,null,makeLegend(legPick(),S.stage));else dropLoot(cx,cy,[10,45,35,10]);for(let i=0;i<5;i++)dropBon(cx,cy);
     S.album=S.album||{};if(e.kind&&!e.trial&&!S.album['boss_'+e.kind]){S.album['boss_'+e.kind]=1;setTimeout(()=>toast('Neu im Album!<br><small>'+BOSSDEF[e.kind][0]+' besiegt</small>',2200),1600);}}
-  else if(Math.random()<(hasLeg('pfand')?.5:legOf('s')==='magnet'?.32:.16)*(1+.06*RF('qualle')))dropBon(cx,cy);
+  else if(Math.random()<(hasLeg('pfand')?.5:legOf('s')==='magnet'?.32:.16)*(1+.06*RF('qualle'))*(1+petB('bon')))dropBon(cx,cy);
   if(hasLeg('kaffee')&&!e.minion){caf=Math.min(10,(time-cafT<6?caf:0)+1);cafT=time;}
   if(e.fies){S.st.fiese=(S.st.fiese||0)+1;if(Math.random()<.03+.01*skL('glueck'))dropLoot(cx,cy,null,makeLegend(legPick(),S.stage));else dropLoot(cx,cy,[0,0,75,25]);for(let i=0;i<3;i++)dropBon(cx+rnd(-8,8),cy);for(let i=0;i<3;i++)burst(cx,cy,['#ffd23f','#fff0a0','#ffffff','#ffb020'],14,55,-10);texts.push({x:cx,y:cy-12,s:'FIES ENTSORGT!',sfx:true,col:'#ffd23f',rot:rnd(-.2,.2),l:.9,a:0});
     if(e.fies==='explosiv'){flashes.push({x:cx,y:cy,r:30,l:.35,m:.35,col:'255,160,60'});for(const o of enemies.slice())if(!o.dead&&!o.boss&&o!==e&&Math.hypot(o.x+o.w/2-cx,o.y+o.h/2-cy)<30)hit(o,o.max*.8,false,null,false,'aoe');}}
   if(e.minion&&bossOn()&&hearts.length<1&&Math.random()<.14)hearts.push({x:cx,y:cy,land:false,lt:7});
   if(e.boss);else if(e.elite){dropLoot(cx,cy,[20,45,28,7]);for(let i=0;i<2;i++)dropBon(cx+rnd(-8,8),cy);}else if(Math.random()<(T.m>=3?.03:.008))dropLoot(cx,cy,[70,22,7,1]);
-  const g=(e.trial||e.tsu)?0:Math.ceil((e.boss||e.minion?1:TRASHR)*(e.elite?8:e.fies?10:1)*reward(S.stage)*(e.boss?8*(e.zone?1.5:1)*(rMod()===5?1.5:1):T.m)*coinMult());S.coins+=g;S.st.coins+=g;if(e.boss)S.st.bosses++;else S.st.kills[e.t]=(S.st.kills[e.t]||0)+1;
+  const g=(e.trial||e.tsu)?0:Math.ceil((e.boss||e.minion?1:TRASHR)*(e.elite?8:e.fies?10:1)*reward(S.stage)*(e.boss?8*(e.zone?1.5:1)*(rMod()===5?1.5:1):T.m)*coinMult());S.coins+=g;S.st.coins+=g;if(e.boss){S.st.bosses++;if(!e.trial&&!e.tsu)petBossDrop();}else S.st.kills[e.t]=(S.st.kills[e.t]||0)+1;
   if(e.boss||e.elite||e.fies||combo<6||Math.random()<.3)texts.push({x:cx,y:cy-4,s:'+'+fmt(g),coin:true,l:1.1,a:0});
   const n=e.boss?16:Math.max(2,Math.round(Math.min(7,3+Math.round(T.m*1.5))*(combo>8?.5:1)));
   for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(25,55);coins.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-15,t:0,d:rnd(.25,.45)});}
@@ -3449,7 +3499,7 @@ function ui(force){
     const pw=S.power||0,ch=Math.floor(pw+1e-9),fr=pw>=3?100:Math.floor((pw-ch)*100);
     for(const b of box.children){b.style.setProperty('--p',ch>=1&&fr===0?100:fr);b.classList.toggle('ready',ch>=1&&abCD<=0&&S.eqAb.length>0);b.classList.toggle('cool',abCD>0);
       const n=b.querySelector('.abn'),t=b.querySelector('.cdt');if(n){n.style.display=ch>=1?'block':'none';n.textContent='×'+ch;}if(t)t.textContent=abCD>0?Math.ceil(abCD):'';}}
-  if(S.unl&&S.unl.riff){setT('riffPct',riffPct()+' %');const can=riffCanBuy();const rb=$('riffBadge');if(rb._c!==can){rb._c=can;rb.style.display=can?'block':'none';}}
+  if(S.unl&&S.unl.riff){setT('riffPct',riffPct()+' %');const can=riffCanBuy()||expReady();const rb=$('riffBadge');if(rb._c!==can){rb._c=can;rb.style.display=can?'block':'none';}}
   unlCheck();autoBtn.style.display=kon('auto')?'':'none';autoBtn.classList.toggle('on',S.autoBuy!==false);
   setT('pearlN',fmt(S.pearls));{const tb=$('trlBtn');if(tb){const o=trialOpen();tb.style.display=o?'':'none';if(o)$('trlBadge').style.display=trialLeft()?'block':'none';}}if(force||(gbN=(gbN+1)%10)===0){dqCheck();{const n=goalsN(),gb=$('goalBadge');gb.style.display=n?'block':'none';gb.textContent=n;}}const lb=$('lootBadge');lb.style.display=S.newLoot>0?'block':'none';lb.textContent=S.newLoot;
   for(const u of UPS){const el=cardEls[u.id],b=buyInfo(u);
@@ -3711,7 +3761,7 @@ function lootModal(tab){
 const dur=s=>s>=3600?Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.':Math.max(1,Math.floor(s/60))+' Min.';
 function checkOffline(){
   const gap=(Date.now()-S.last)/1000;if(gap<30)return;
-  const offMax=(8+2*skL('zeit'))*3600,t=Math.min(gap,offMax),g=Math.floor(income()*t*.5*(legOf('s')==='tresor'?1.5:1)*(1+.08*RF('fische')));S.last=Date.now();if(g<1||dead)return;
+  const offMax=(8+2*skL('zeit'))*3600,t=Math.min(gap,offMax),g=Math.floor(income()*t*.5*(legOf('s')==='tresor'?1.5:1)*(1+.08*RF('fische'))*(1+petB('off')));S.last=Date.now();if(g<1||dead)return;
   const kills=Math.floor(t*Math.min(KPS/8,.6)),bons=Math.min(3-(S.power||0),Math.floor(t/1800)*.5),items=Math.min(4,Math.floor(t/5400));
   const box=$('box'),m=$('modal');m.classList.remove('sheet');
   let h='<div class="mtop"><h2 style="font-size:26px">WILLKOMMEN ZURÜCK!</h2></div><p style="margin:0 0 10px">Deine Schildkröte hat <b>'+dur(t)+'</b> Überstunden gemacht – unbezahlt, natürlich.'+(gap>offMax?' <small>(max. '+(offMax/3600)+' Std.)</small>':'')+'</p><div class="ogrid">'
@@ -3725,7 +3775,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.42</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.43</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
