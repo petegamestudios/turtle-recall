@@ -1998,7 +1998,7 @@ const riffUn=(z,un)=>Math.max(un,zFirst(z));
 function riffSet(z,k,v){if(!z){S.riff=S.riff||{};S.riff[k]=v;}else{S.riffB=S.riffB||{};S.riffB[z]=S.riffB[z]||{};S.riffB[z][k]=v;}}
 function riffCanBuy(){for(let z=0;z<RZN;z++){if(!riffZOpen(z))continue;for(const r of RIFF){const l=RFz(z,r[0]);if(l<RMAX&&riffBest()>=riffUn(z,r[4])&&S.coins>=riffCost(r[0],l,z))return true;}}return false;}
 const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.floor(n/(RIFF.length*RMAX*RZN)*100);};
-const riffCost=(k,l,z=riffZ)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(riffUn(z,r[4]),S.stage))*400*Math.pow(3.4,l)*Math.pow(1.5,z));};
+const riffCost=(k,l,z=riffZ)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(riffUn(z,r[4]),S.stage))*400*Math.pow(3.4,l)*Math.pow(1.5,z)*(1-.05*labL('riff')));};
 /* v0.38 Riff-Szene: komponiertes Riff im Spielstil, Elemente wachsen an festen Plätzen */
 let riffNew=null,riffRAF=0;
 function riffDraw(cv,t){const RW=340,RH=130,dpr=Math.min(3,window.devicePixelRatio||1),w=cv.clientWidth||RW;
@@ -2083,11 +2083,11 @@ function petB(t){if(typeof S==='undefined'||!S||!S.pets)return 0;let v=0;for(con
 const petPow=id=>{const p=PETS.find(x=>x[0]===id);return p?petL(id)*PRAR[p[3]][2]:0;};
 function petRoll(bonus=0){let w=0;const ws=PRAR.map((r,i)=>{const x=r[3]*(i?1+bonus:1);w+=x;return x;});let r=Math.random()*w,ra=0;for(;ra<3;ra++){if(r<ws[ra])break;r-=ws[ra];}const pool=PETS.filter(p=>p[3]===ra);return pool[Math.floor(Math.random()*pool.length)];}
 function petGive(p){S.pets=S.pets||{};const o=S.pets[p[0]]||(S.pets[p[0]]={l:0,n:0});let up=false;if(!o.l){o.l=1;o.n=0;up=true;}else if(o.l<PMAX){o.n++;if(o.n>=o.l){o.n-=o.l;o.l++;up=true;}}return {neu:o.l===1&&up,up,l:o.l};}
-function petBossDrop(){if(riffBest()<PET_UNL||Math.random()>.2)return;const p=petRoll();const r=petGive(p);save();toast((r.neu?'Neues Meerestier: ':'')+p[1]+' '+p[2]+(r.neu?'':r.up?' – Stufe '+r.l+'!':' +1')+'<br><small style="color:'+PRAR[p[3]][1]+'">'+PRAR[p[3]][0]+' · +'+Math.round(p[5]*100)+' % '+PBTXT[p[4]]+' je Stufe</small>',2200);}
-const expSlots=()=>{const b=riffBest();return b>=150?3:b>=80?2:1;};
+function petBossDrop(){if(riffBest()<PET_UNL||Math.random()>.2+.03*labL('tier'))return;const p=petRoll();const r=petGive(p);save();toast((r.neu?'Neues Meerestier: ':'')+p[1]+' '+p[2]+(r.neu?'':r.up?' – Stufe '+r.l+'!':' +1')+'<br><small style="color:'+PRAR[p[3]][1]+'">'+PRAR[p[3]][0]+' · +'+Math.round(p[5]*100)+' % '+PBTXT[p[4]]+' je Stufe</small>',2200);}
+const expSlots=()=>{const b=riffBest();return (b>=150?3:b>=80?2:1)+labL('expslot');};
 function expBusy(){const s=new Set();for(const e of (S.exp||[]))if(e)for(const id of e.crew)s.add(id);return s;}
 function expCrew(){const busy=expBusy();return PETS.map(p=>p[0]).filter(id=>petL(id)>0&&!busy.has(id)).sort((a,b)=>petPow(b)-petPow(a)).slice(0,3);}
-function expStart(slot,h){const crew=expCrew();if(!crew.length)return;const sp=Math.min(.4,petB('exp'));S.exp=S.exp||[];S.exp[slot]={h,crew,z:zoneOf(riffBest()),t0:Date.now(),end:Date.now()+h*3600000*(1-sp),pw:crew.reduce((a,id)=>a+petPow(id),0)};save();}
+function expStart(slot,h){const crew=expCrew();if(!crew.length)return;const sp=Math.min(.6,petB('exp')+.06*labL('schnell'));S.exp=S.exp||[];S.exp[slot]={h,crew,z:zoneOf(riffBest()),t0:Date.now(),end:Date.now()+h*3600000*(1-sp),pw:crew.reduce((a,id)=>a+petPow(id),0)};save();}
 function expClaim(slot){const e=S.exp&&S.exp[slot];if(!e||Date.now()<e.end)return;const f=1+e.pw*.04;
   const co=Math.floor(income()*e.h*3600*.25*f),pe=Math.max(1,Math.floor(pearlsFor(riffBest())*.008*e.h*f*(1+petB('pearl')))),rolls=e.h>=12?3:e.h>=4?2:1,got=[];
   S.coins+=co;S.st.coins+=co;S.pearls+=pe;for(let i=0;i<rolls;i++)if(Math.random()<.55){const p=petRoll(e.h/12);const r=petGive(p);got.push(p[1]+(r.neu?' neu!':r.up?' St. '+r.l:''));}
@@ -2097,7 +2097,7 @@ const expReady=()=>(S.exp||[]).some(e=>e&&Date.now()>=e.end);
 function hhmm(ms){ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.ceil((ms%3600000)/60000);return h?h+' Std. '+m+' Min.':m+' Min.';}
 function expHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Expeditionen öffnen sich ab Stufe '+PET_UNL+'.</p>';
   const ns=expSlots(),crew=expCrew();let h='<p class="lnote">Schick deine Meerestiere auf Erkundung. Je stärker die Crew und je länger die Reise, desto größer die Beute.</p><div class="rlist">';
-  for(let i=0;i<3;i++){const e=S.exp&&S.exp[i];
+  for(let i=0;i<Math.max(3,ns);i++){const e=S.exp&&S.exp[i];
     if(i>=ns){h+='<div class="rrow lock"><span class="ric">🔒</span><div class="rtx"><b>Expedition '+(i+1)+'</b><small>Ab Stufe '+(i===1?80:150)+'</small></div></div>';continue;}
     if(e){const done=Date.now()>=e.end,pc=Math.min(100,(Date.now()-e.t0)/(e.end-e.t0)*100);
       h+='<div class="rrow" data-ex="'+i+'"><span class="ric">🧭</span><div class="rtx"><b>'+ZONES[e.z].n+' · '+e.h+' Std.</b><small>'+e.crew.map(id=>PETS.find(p=>p[0]===id)[1]).join(' ')+' · '+(done?'Zurück!':'noch '+hhmm(e.end-Date.now()))+'</small><div class="expbar"><i style="width:'+pc+'%"></i></div></div>'+(done?'<button class="pillbtn pri" data-exc="'+i+'">Abholen</button>':'')+'</div>';}
@@ -2109,6 +2109,26 @@ function petsHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Meerestiere f
     h+='<div class="petc'+(l?'':' lock')+'" style="--pc:'+R[1]+'"><span class="pi">'+(l?p[1]:'❔')+'</span><b>'+(l?p[2]:'???')+'</b><small style="color:'+R[1]+'">'+R[0]+'</small>'+(l?'<small>+'+Math.round(p[5]*l*1000)/10+' % '+PBTXT[p[4]]+'</small><div class="pl">Stufe '+l+(l<PMAX?' · '+(o.n||0)+'/'+l:' · MAX')+'</div>':'')+'</div>';}
   return h+'</div>';}
 
+/* ===== v0.44 Forschungs-Labor ===== */
+const LAB=[['dmg','⚔️','Strömungs-Ballistik','+5 % Schaden',8],['coin','🪙','Pfand-Logistik','+5 % Münzen',8],['hp','🛡️','Panzer-Legierung','+5 % Leben',8],
+ ['perlen','🫧','Perlen-Zucht','+4 % Perlen beim Vermächtnis',6],['riff','🪸','Riff-Baukunst','−5 % Riff-Kosten',6],['tier','🐬','Tier-Lockruf','+3 % Tier-Chance bei Bossen',5],
+ ['schnell','🧭','Seekarten','−6 % Expeditionsdauer',5],['offline','🌙','Nachtschicht','+1 Std. Offline-Zeit',4],['expslot','⛵','Zweites Boot','+1 Expeditionsplatz',1],['slot','🔬','Zweites Labor','+1 Forschungsplatz',1]];
+const labL=id=>(typeof S!=='undefined'&&S&&S.lab&&S.lab.lv&&S.lab.lv[id])||0;
+const labSlots=()=>1+labL('slot');
+const labDur=(id,l)=>{const t=[.5,1,2,4,8,12,18,24];return t[Math.min(t.length-1,l)]*3600000;};
+const labCost=(id,l)=>Math.max(5,Math.ceil(pearlsFor(Math.max(60,riffBest()))*.015*Math.pow(1.9,l)*(id==='slot'||id==='expslot'?4:1)));
+function labQ(){S.lab=S.lab||{lv:{},q:[]};S.lab.q=S.lab.q||[];return S.lab.q;}
+function labTick(){const q=labQ();let ch=false;for(let i=q.length-1;i>=0;i--)if(Date.now()>=q[i].end){S.lab.lv[q[i].id]=labL(q[i].id)+1;toast('🔬 Forschung fertig: '+LAB.find(x=>x[0]===q[i].id)[2]+' Stufe '+S.lab.lv[q[i].id],2200);q.splice(i,1);ch=true;}if(ch)save();return ch;}
+function labStart(id){const q=labQ(),l=labL(id),c=labCost(id,l),r=LAB.find(x=>x[0]===id);if(q.length>=labSlots()||q.some(x=>x.id===id)||l>=r[4]||S.pearls<c)return;S.pearls-=c;q.push({id,t0:Date.now(),end:Date.now()+labDur(id,l)});save();sfx('lvl');}
+function labHtml(){labTick();const q=labQ(),free=q.length<labSlots();
+  let h='<p class="lnote">Forschung kostet Perlen und läuft über Zeit weiter – auch wenn das Spiel zu ist. Forschungsplätze: '+q.length+' / '+labSlots()+'. Bleibt nach Vermächtnis und Großer Flut erhalten.</p>';
+  for(const it of q){const r=LAB.find(x=>x[0]===it.id),pc=Math.min(100,(Date.now()-it.t0)/(it.end-it.t0)*100);
+    h+='<div class="bcard can"><div class="bic"><span class="skic">'+r[1]+'</span><span class="lvb">Lv '+(labL(r[0])+1)+'</span></div><div class="bt"><b>'+r[2]+'</b><small>läuft · noch '+hhmm(it.end-Date.now())+'</small><div class="expbar"><i style="width:'+pc+'%"></i></div></div></div>';}
+  for(const [id,ic,n,fx,mx] of LAB){const l=labL(id),run=q.some(x=>x.id===id);if(run)continue;const full=l>=mx,c=labCost(id,l),ok=!full&&free&&S.pearls>=c;
+    h+='<div class="bcard'+(ok?' can':'')+'"><div class="bic"><span class="skic">'+ic+'</span><span class="lvb">Lv '+l+'</span></div><div class="bt"><b>'+n+'</b><small>'+fx+(mx>1?' je Stufe (max '+mx+')':'')+(full?'':' · Dauer '+hhmm(labDur(id,l)))+'</small></div>'+
+      '<button class="ubtn labGo" data-lab="'+id+'"'+(ok?'':' disabled')+'>'+(full?'<span>Max</span>':'<span>'+(free?'Forschen':'Belegt')+'</span><em>🫧 '+fmt(c)+'</em>')+'</button></div>';}
+  return h;}
+setInterval(()=>{try{if(typeof S!=='undefined'&&S)labTick();}catch(e){}},5000);
 let riffTab='riff',riffTick=0;
 function rseg(){const rd=expReady();return '<div class="rseg">'+[['riff','🪸 Riff'],['exp','⛵ Expedition'+(rd?' •':'')],['pets','🐬 Tiere']].map(([k,l])=>'<button class="'+(riffTab===k?'on':'')+'" data-rt="'+k+'">'+l+'</button>').join('')+'</div>';}
 
@@ -2527,7 +2547,7 @@ const LOWEND=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.har
 let blindT=0,combo=0,comboT=0,comboShow=0,comboPop=0,chainB=0;
 const hpFor=st=>Math.ceil(3*Math.exp(lnG(st))+st*2);
 const reward=st=>Math.ceil(hpFor(st)*.22);
-const LD=(l=S.L.dmg)=>Math.pow(1.15,l)*(1+.04*RF('koralle'))*(1+.02*RF('nest'))*(1+petB('dmg')+petB('all')),LH=(l=S.L.hp)=>Math.pow(1.15,l)*(1+.04*RF('muschel'))*(1+.02*RF('nest'))*(1+petB('hp')+petB('all')),LC=(l=S.L.coin)=>Math.pow(1.12,l)*(1+.04*RF('seegras'))*(1+.02*RF('nest'))*(1+petB('coin')+petB('all'));
+const LD=(l=S.L.dmg)=>Math.pow(1.15,l)*(1+.04*RF('koralle'))*(1+.02*RF('nest'))*(1+petB('dmg')+petB('all'))*(1+.05*labL('dmg')),LH=(l=S.L.hp)=>Math.pow(1.15,l)*(1+.04*RF('muschel'))*(1+.02*RF('nest'))*(1+petB('hp')+petB('all'))*(1+.05*labL('hp')),LC=(l=S.L.coin)=>Math.pow(1.12,l)*(1+.04*RF('seegras'))*(1+.02*RF('nest'))*(1+petB('coin')+petB('all'))*(1+.05*labL('coin'));
 const shotDmg=(l=S.lv.dmg)=>.44*(1+.6*l)*Math.pow(2,Math.floor(l/25))*LD()*S.eq.w.dm*(albumDone('w')?1.05:1)*(legOf('s')==='wikinger'&&S.hp<maxHP()*.3?2:1)*Math.pow(1.25,skL('kraft'))*(1+.01*achN());
 const tapDmg=()=>shotDmg()*.25+1;
 const rate=(l=S.lv.rate)=>(1+.072*l)*S.eq.w.rm*Math.pow(1.05,S.L.rate||0)*(hasLeg('kaffee')&&time-cafT<6?1+.06*caf:1);
@@ -2556,7 +2576,7 @@ const sinkV=st=>Math.min(30,(5+st*.35)*1.5);
 const CRIT=.1,CRITX=3;
 const isBoss=st=>st%10===0||(rMod(st)===5&&st%5===0);
 const isElite=st=>st%5===0&&!isBoss(st);
-const pearlsFor=b=>b<10?0:Math.floor(.6*Math.pow(b-8,1.5)*Math.pow(1.036,Math.max(0,b-40))*(1+.2*skL('perle')));
+const pearlsFor=b=>b<10?0:Math.floor(.6*Math.pow(b-8,1.5)*Math.pow(1.036,Math.max(0,b-40))*(1+.2*skL('perle'))*(1+.04*labL('perlen')));
 const startStage=()=>1+5*S.L.start+10*skL('flut');
 const runStart=()=>S.runStart==null?startStage():S.runStart;
 const legPearls=()=>Math.max(0,pearlsFor(S.runBest)-pearlsFor(runStart()));
@@ -3602,7 +3622,7 @@ function legacyModal(tab){
   let h='<img class="ancestor" src="'+ancestorURL()+'" alt=""><button class="xbtn" id="legClose" aria-label="Schließen">✕</button>';
   h+='<div class="rcard"><img src="'+PEARLICON+'" alt=""><div class="rt"><span>Vermächtnis-Belohnung</span><b class="o">+'+fmt(p)+'</b><small>'+(p>0?'erreicht: Stufe '+S.runBest+' · Start war '+runStart():'Perlen gibt es für Fortschritt über deine Startstufe '+runStart()+' hinaus')+'</small></div>'+
     '<button class="bigbtn gold" id="legGo"'+(p>0?'':' disabled')+'>Neustart</button></div>';
-  h+='<div class="sbar"><div class="seg"><button class="'+(legTab==='boni'?'sel':'')+'" data-lt="boni">Boni</button><button class="'+(legTab==='ab'?'sel':'')+'" data-lt="ab">Fähigkeiten</button><button class="'+(legTab==='flut'?'sel':'')+'" data-lt="flut">Flut</button></div><div class="ppill">'+P+'<b>'+fmt(S.pearls)+'</b></div></div><div class="lscroll">';
+  h+='<div class="sbar"><div class="seg"><button class="'+(legTab==='boni'?'sel':'')+'" data-lt="boni">Boni</button><button class="'+(legTab==='ab'?'sel':'')+'" data-lt="ab">Fähigkeiten</button><button class="'+(legTab==='flut'?'sel':'')+'" data-lt="flut">Flut</button><button class="'+(legTab==='lab'?'sel':'')+'" data-lt="lab">Labor</button></div><div class="ppill">'+P+'<b>'+fmt(S.pearls)+'</b></div></div><div class="lscroll">';
   if(legTab==='boni'){
     const SHORT={dmg:'Schaden',rate:'Tempo',hp:'Leben',coin:'Münzen',start:'Start',fin:'Flossen',auto:'Autopilot',abauto:'Fähigkeiten',equip:'Ausrüstung',tough:'Treffer',stam:'Rollen',refl:'Reflex',nemesis:'Boss-Schaden',arm:'Arme'};
     for(const [cid,n,ids0] of LCATS){const ids=ids0.filter(x=>x!=='arm'||(S.album||{}).kalamari);const can=ids.some(x=>{const u=LEG.find(q=>q.id===x),l=S.L[x]||0;return (!u.max||l<u.max())&&S.pearls>=legCost(u,l);}),op=legCat===cid;
@@ -3615,6 +3635,7 @@ function legacyModal(tab){
       if(id==='start'&&S.stage<startStage())h+='<button class="bigbtn gold wide" id="jump">Jetzt auf Stufe '+startStage()+' springen</button>';}
       h+='</div>';}h+='</div>';}
     h+='<p class="lnote">Perlen-Boni bleiben für immer. Beim Neustart gehen Münzen, Upgrades, Stufe und Ausrüstung verloren – nur Perlen und Perlen-Boni bleiben.</p>';
+  }else if(legTab==='lab'){h+=labHtml();
   }else if(legTab==='flut'){const n=starsFor(S.best);
     h+='<div class="rcard flut"><div class="rt"><span>Große Flut</span><b class="o">⭐ +'+n+'</b><small>'+(S.best>=200?'Bestmarke Stufe '+S.best:'Ab Bestmarke Stufe 200 · jetzt '+S.best)+'</small></div><button class="bigbtn gold" id="floodGo"'+(n>0?'':' disabled')+'>Fluten</button></div>';
     h+='<p class="lnote">Die Große Flut setzt <b>alles</b> zurück – auch Perlen und Perlen-Boni (außer Flossen-Training und Autopilot). Dafür gibt es <b>Seesterne</b> für mächtige Boni, die für immer bleiben. Album, Erfolge und Fähigkeiten bleiben.</p>';
@@ -3637,6 +3658,7 @@ function legacyModal(tab){
   h+='</div>';
   box.innerHTML=h;$('modal').classList.add('show');
   box.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>legacyModal(b.dataset.lt));
+  box.querySelectorAll('.labGo').forEach(b=>b.onclick=()=>{labStart(b.dataset.lab);legacyModal('lab');});
   box.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{legCat=legCat===b.dataset.cat?null:b.dataset.cat;legacyModal();});
   box.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const id=b.dataset.a;abOpen.has(id)?abOpen.delete(id):abOpen.add(id);legacyModal();});
   box.querySelectorAll('.ktog').forEach(b=>b.onclick=()=>{const id=b.dataset.kt;S.koff=S.koff||{};S.koff[id]=!S.koff[id];sfx('click');save();ui(true);legacyModal();});
@@ -3761,7 +3783,7 @@ function lootModal(tab){
 const dur=s=>s>=3600?Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.':Math.max(1,Math.floor(s/60))+' Min.';
 function checkOffline(){
   const gap=(Date.now()-S.last)/1000;if(gap<30)return;
-  const offMax=(8+2*skL('zeit'))*3600,t=Math.min(gap,offMax),g=Math.floor(income()*t*.5*(legOf('s')==='tresor'?1.5:1)*(1+.08*RF('fische'))*(1+petB('off')));S.last=Date.now();if(g<1||dead)return;
+  const offMax=(8+2*skL('zeit')+labL('offline'))*3600,t=Math.min(gap,offMax),g=Math.floor(income()*t*.5*(legOf('s')==='tresor'?1.5:1)*(1+.08*RF('fische'))*(1+petB('off')));S.last=Date.now();if(g<1||dead)return;
   const kills=Math.floor(t*Math.min(KPS/8,.6)),bons=Math.min(3-(S.power||0),Math.floor(t/1800)*.5),items=Math.min(4,Math.floor(t/5400));
   const box=$('box'),m=$('modal');m.classList.remove('sheet');
   let h='<div class="mtop"><h2 style="font-size:26px">WILLKOMMEN ZURÜCK!</h2></div><p style="margin:0 0 10px">Deine Schildkröte hat <b>'+dur(t)+'</b> Überstunden gemacht – unbezahlt, natürlich.'+(gap>offMax?' <small>(max. '+(offMax/3600)+' Std.)</small>':'')+'</p><div class="ogrid">'
@@ -3775,7 +3797,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.43</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.44</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
