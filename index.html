@@ -3788,7 +3788,7 @@ function legacyModal(tab){
       let btns='';
       if(!l&&(S.best||0)<(AB_MIN[id]||0))btns='<button class="ubtn" disabled><span>🔒</span><em>Stufe '+AB_MIN[id]+'</em></button>';
       else if(!l)btns='<button class="ubtn abBuy" data-ab="'+id+'"'+(S.pearls>=abCost(id)?'':' disabled')+'><span>Kaufen</span><em>'+P+fmt(abCost(id))+'</em></button>';
-      else{const full=S.eqAb.length>=S.slots&&S.slots>1;btns='<div class="bcol">'+(eq?'<button class="pillbtn abEq on" data-ab="'+id+'">✓ Platz '+(S.eqAb.indexOf(id)+1)+'</button>':full?'<div class="slotpick"><button class="pillbtn abEq" data-ab="'+id+'" data-sl="0">→ 1</button><button class="pillbtn abEq" data-ab="'+id+'" data-sl="1">→ 2</button></div>':'<button class="pillbtn abEq" data-ab="'+id+'">Ausrüsten</button>')+(l<10?'<button class="pillbtn abUp" data-ab="'+id+'"'+(S.pearls>=abUp(l)?'':' disabled')+'>Lv+ '+P+abUp(l)+'</button>':'<span class="maxl">Max</span>')+'</div>';}
+      else{const full=S.eqAb.length>=S.slots&&S.slots>1;btns='<div class="bcol">'+(eq?'<button class="pillbtn abEq on" data-ab="'+id+'">✓ Platz '+(S.eqAb.indexOf(id)+1)+'</button>':full?'<div class="slotpick"><button class="pillbtn abEq" data-ab="'+id+'" data-sl="0">→ 1</button><button class="pillbtn abEq" data-ab="'+id+'" data-sl="1">→ 2</button></div>':'<button class="pillbtn abEq" data-ab="'+id+'">Ausrüsten</button>')+(l<10?'<button class="pillbtn abUp" data-ab="'+id+'"'+(S.pearls>=abUp(l)?'':' disabled')+'>Lv+ '+P+fmt(abUp(l))+'</button>':'<span class="maxl">Max</span>')+'</div>';}
       h+='<div class="bcard ab2'+(eq?' eq':'')+'"><div class="bic"><img src="'+AB_URL[id]+'" alt="">'+(l?'<span class="lvb">Lv '+l+'</span>':'')+'</div><div class="bt tog" data-a="'+id+'"><b>'+A.n+'</b><small>'+(op?A.d+(l>1?' Stärke +'+(l-1)*35+' %.':''):(l?'Tippen für Details':'Noch nicht freigeschaltet · Tippen für Details'))+'</small>'+(op?'<small class="quote">'+A.q+'</small>':'')+'</div>'+btns+'</div>';}
   }
   h+='</div>';
@@ -3949,7 +3949,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.54</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.55</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
