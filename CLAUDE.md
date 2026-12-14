@@ -28,6 +28,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen.
 - Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`.
 - Fähigkeiten `ABS` (Perlen-Shop), Preis über `AB_RS`, Mindeststufe `AB_MIN`. Meister Panzerbart: `pz` / `pzGold()` / `drawMaster`.
+- Erwachen legendärer Waffen: `S.aw[leg]` (0–3 Sterne, bleibt bei Sintflut), `AW()`, `AWM()`, `awDup()` (Album-Funde − 1 − verbrauchte), `awaken()`, ab `AWMIN`=250.
 - Erwachen legendärer Waffen: `S.aw[leg]` (0–3 Sterne, dauerhaft, übersteht Sintflut), `AW()/AWM()/awDup()/awCost()/awaken()`, Duplikate = `S.album[leg]-1` (Nachbauen zählt nicht), ab Stufe `AWMIN=250`.
 - Meerestiere `PETS` / `S.pets`, Expeditionen `S.exp`, Labor `LAB` / `S.lab`.
 - iOS 26 zeichnet bei Home-Bildschirm-Web-Apps einen Streifen unten nicht. **Keine eigene Höhenberechnung** (`#app` bleibt `position:fixed; top:0; bottom:0`), sonst wird die Upgrade-Leiste abgeschnitten.
