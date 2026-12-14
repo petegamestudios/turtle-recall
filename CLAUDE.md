@@ -16,7 +16,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.51</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.52</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -27,6 +27,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen.
 - Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`.
+- Fähigkeiten `ABS` (Perlen-Shop), Preis über `AB_RS`, Mindeststufe `AB_MIN`. Meister Panzerbart: `pz` / `pzGold()` / `drawMaster`.
 - Meerestiere `PETS` / `S.pets`, Expeditionen `S.exp`, Labor `LAB` / `S.lab`.
 - iOS 26 zeichnet bei Home-Bildschirm-Web-Apps einen Streifen unten nicht. **Keine eigene Höhenberechnung** (`#app` bleibt `position:fixed; top:0; bottom:0`), sonst wird die Upgrade-Leiste abgeschnitten.
 - Vor dem Push testen: Syntax (`node --check`), Bildschirmbreiten 375 und 393 px, keine JS-Fehler.
