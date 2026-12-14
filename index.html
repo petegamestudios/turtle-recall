@@ -638,6 +638,8 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 .badge,.side.l .badge,.side.l .badge.o{background:#2ec4b6!important;color:#062a28!important}
 .side.l .badge.dot{min-width:0;width:14px;height:14px;padding:0;top:2px;right:2px;box-shadow:0 0 6px rgba(46,196,182,.7)}
 .mit.mseg{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:default}.mseg2{display:flex;gap:2px;background:rgba(255,255,255,.07);border-radius:9px;padding:2px;flex:none}.mseg2 button{font:700 11.5px system-ui,sans-serif;color:#9fb6c9;background:none;border:0;border-radius:7px;padding:5px 8px}.mseg2 button.on{background:#2ec4b6;color:#062a28}
+html.cb .cmp.up{color:var(--cbup)!important}html.cb .cmp.dn{color:var(--cbdn)!important}
+.mit.mseg .mseg2 button{padding:5px 6px}
 </style>
 </head>
 <body>
@@ -1517,6 +1519,14 @@ const ELS={
   wirbel:{n:'Wirbel',p:'Wirbelnd',c:'#d8fbff',glow:'200,250,255',info:'getroffener Müll sinkt langsamer'},
   feuer:{n:'Feuerkoralle',p:'Glühend',c:'#ff8a3d',glow:'255,140,60',info:'brennt 2 Sekunden nach'},
   saeure:{n:'Säure',p:'Ätzend',c:'#9dff4a',glow:'150,255,80',info:'+50 % gegen Fässer, Netze, Wracks und Bosse'}};
+
+/* v0.50 Farbsehen: Paletten + Symbole */
+const RSYM=['○','●','◆','★','✦'];RAR.forEach((r,i)=>{r.sym=RSYM[i];r.c0=r.c;r.g0=r.g;});for(const k in ELS){ELS[k].c0=ELS[k].c;ELS[k].glow0=ELS[k].glow;}
+const CBPAL={rg:{rar:[['#e8eef2','232,238,242'],['#56b4e9','86,180,233'],['#4a6bff','74,107,255'],['#f0e442','240,228,66'],['#ff6a1a','255,106,26']],el:{strom:['#f0e442','240,228,66'],wirbel:['#e6f7ff','230,247,255'],feuer:['#ff6a1a','255,106,26'],saeure:['#cc79a7','204,121,167']},up:'#56b4e9',dn:'#ff6a1a'},
+ by:{rar:[['#e8eef2','232,238,242'],['#ff8fa3','255,143,163'],['#00c8d8','0,200,216'],['#ff3b3b','255,59,59'],['#ffd0e8','255,208,232']],el:{strom:['#ff8fa3','255,143,163'],wirbel:['#e6f7ff','230,247,255'],feuer:['#ff3b3b','255,59,59'],saeure:['#00c8d8','0,200,216']},up:'#00c8d8',dn:'#ff3b3b'}};
+const CBM=()=>(typeof S!=='undefined'&&S&&S.snd&&S.snd.cb)||'';
+function cbApply(){const m=CBM(),P=CBPAL[m];RAR.forEach((r,i)=>{r.c=P?P.rar[i][0]:r.c0;r.g=P?P.rar[i][1]:r.g0;});for(const k in ELS){const e=P&&P.el[k];ELS[k].c=e?e[0]:ELS[k].c0;ELS[k].glow=e?e[1]:ELS[k].glow0;}
+  const de=document.documentElement;de.classList.toggle('cb',!!m);if(P){de.style.setProperty('--cbup',P.up);de.style.setProperty('--cbdn',P.dn);}}
 const PRE=['Solid','Feucht','Poliert','Ehrgeizig','Überteuert','Handgemacht','Leicht benutzt','Fabrikneu','Gebraucht','Fragwürdig'];
 const end=g=>g==='m'?'er':g==='f'?'e':'es';
 const STARTW={id:1,k:'w',r:0,lvl:1,man:null,el:null,dm:1,rm:1,cr:0,name:'Blasen-Blaster'};
@@ -1774,10 +1784,11 @@ function sndRows(){const o=SND(),w=S.wake!==false;return '<div class="mgr">'
   +'<button class="mit" data-o="shake">📳 Bildschirm-Wackeln<span class="msw'+(opt('shake',true)?' on':'')+'"></span></button>'
   +(CAN_VIB?'<button class="mit" data-o="vib">📲 Vibration<span class="msw'+(opt('vib',true)?' on':'')+'"></span></button>':'')
   +'<div class="mit mseg"><span>🔢 Schadenszahlen</span><span class="mseg2">'+['Normal','Wenig','Aus'].map((l,i)=>'<button data-dn="'+i+'" class="'+((o.dmgN||0)===i?'on':'')+'">'+l+'</button>').join('')+'</span></div>'
-  +'<div class="mit mseg"><span>🧮 Zahlen</span><span class="mseg2">'+[['1,2aa',false],['1,2e15',true]].map(([l,v])=>'<button data-sci="'+(v?1:0)+'" class="'+(!!o.sci===v?'on':'')+'">'+l+'</button>').join('')+'</span></div></div>';}
+  +'<div class="mit mseg"><span>👁️ Farbsehen</span><span class="mseg2">'+[['','Normal'],['rg','Rot-Grün'],['by','Blau-Gelb']].map(([v,l])=>'<button data-cb="'+v+'" class="'+((o.cb||'')===v?'on':'')+'">'+l+'</button>').join('')+'</span></div>'+'<div class="mit mseg"><span>🧮 Zahlen</span><span class="mseg2">'+[['1,2aa',false],['1,2e15',true]].map(([l,v])=>'<button data-sci="'+(v?1:0)+'" class="'+(!!o.sci===v?'on':'')+'">'+l+'</button>').join('')+'</span></div></div>';}
 function sndBind(root){const o=SND();
   root.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o,v=!opt(k,true);o[k]=v;if(k==='shake'&&!v){shakeT=0;shakeM=0;}b.querySelector('.msw').classList.toggle('on',v);save();sfx('click');if(k==='vib'&&v)vib('lvl');});
   root.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{o.dmgN=+b.dataset.dn;root.querySelectorAll('[data-dn]').forEach(x=>x.classList.toggle('on',x===b));save();sfx('click');});
+  root.querySelectorAll('[data-cb]').forEach(b=>b.onclick=()=>{o.cb=b.dataset.cb;cbApply();root.querySelectorAll('[data-cb]').forEach(x=>x.classList.toggle('on',x===b));save();sfx('click');try{ui(true);}catch(e){}});
   root.querySelectorAll('[data-sci]').forEach(b=>b.onclick=()=>{o.sci=b.dataset.sci==='1';root.querySelectorAll('[data-sci]').forEach(x=>x.classList.toggle('on',x===b));save();sfx('click');try{ui(true);}catch(e){}});
   root.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const k=b.dataset.sw;let v;if(k==='wake'){v=S.wake===false;S.wake=v;wakeTick();}else{v=!o[k];o[k]=v;sndApply();updMusBtn();const vr=root.querySelector('[data-v="'+k+'"]');if(vr)vr.classList.toggle('hid',!v);}b.querySelector('.msw').classList.toggle('on',v);save();sfx('click');});
   root.querySelectorAll('[data-r]').forEach(r=>r.oninput=()=>{o[r.dataset.r]=+r.value;sndApply();sfx('click');});
@@ -3055,9 +3066,9 @@ function addLoot(it,quiet){
   S.inv.push(it);S.newLoot++;S.st.loot[it.r]=(S.st.loot[it.r]||0)+1;
   if(S.inv.length>12){let w=null;for(const q of S.inv)if(!w||score(q)<score(w))w=q;S.inv=S.inv.filter(q=>q!==w);S.coins+=sellVal(w);}
   if(it.leg&&!S.inv.includes(it))S.inv.push(it);
-  if(kon('equip')&&S.inv.includes(it)&&score(it)>score(S.eq[it.k])){equip(it.id);S.newLoot=Math.max(0,S.newLoot-1);if(!quiet&&!it.leg)toast('Angelegt: <span style="color:'+R.c+'">'+it.name+'</span><br><small>'+R.n+' · Stufe '+it.lvl+'</small>',2200);save();ui(true);return;}
+  if(kon('equip')&&S.inv.includes(it)&&score(it)>score(S.eq[it.k])){equip(it.id);S.newLoot=Math.max(0,S.newLoot-1);if(!quiet&&!it.leg)toast('Angelegt: <span style="color:'+R.c+'">'+it.name+'</span><br><small>'+R.sym+' '+R.n+' · Stufe '+it.lvl+'</small>',2200);save();ui(true);return;}
   if(kon('equip')&&it.k==='w'&&xSlots()){autoX();autoSweep();if(!S.inv.includes(it)){S.newLoot=Math.max(0,S.newLoot-1);if(!quiet&&!it.leg)toast('🦑 Tentakel greift zu: <span style="color:'+R.c+'">'+it.name+'</span>',2200);save();ui(true);return;}}
-  if(!quiet&&!it.leg)toast('<span style="color:'+R.c+'">'+it.name+'</span><br><small>'+R.n+' · Stufe '+it.lvl+'</small>',2200);
+  if(!quiet&&!it.leg)toast('<span style="color:'+R.c+'">'+it.name+'</span><br><small>'+R.sym+' '+R.n+' · Stufe '+it.lvl+'</small>',2200);
   save();ui(true);
 }
 let xT=[.15,.3],xRec=[0,0],xTg=[],xN=[0,0];
@@ -3349,7 +3360,7 @@ function draw(){
         if(k==='kippe'){for(let i=0;i<3;i++){const t=(time*.5+i/3)%1;c.fillStyle='rgba(70,64,70,'+(.5*(1-t))+')';c.beginPath();EL(c,-6+Math.sin(t*6+i)*4,-38-t*24,4+t*6,3+t*4);c.fill();}}}
       else{const fl=e.kind==='hai'?((e.vx||0)>0?-1:1):1;
         if(e.kind==='hai')c.rotate(Math.sin(time*5)*.06);if(e.kind==='tuete')c.transform(1,0,Math.sin(time*5)*.08,1+Math.sin(time*7)*.03,0,0);if(e.kind==='krabbe')c.rotate(Math.sin(time*3)*.05);if(e.kind==='krake')c.transform(1,0,Math.sin(time*2.2)*.06,1+Math.sin(time*4)*.03,0,0);if(e.kind==='ente')c.rotate(Math.sin(time*2.6)*.12);if(e.kind==='klo'&&e.laugh>0)c.translate(0,-Math.abs(Math.sin(time*30))*2);if(e.kind==='kuehl'&&e.tel)c.rotate(Math.sin(time*40)*.03);
-        c.scale(fl,1);c.drawImage(lit(Z.boss[e.kind]),-26,-26,52,52);if(rage){c.globalAlpha=.22+Math.sin(time*8)*.08;c.drawImage(Z.bossR[e.kind],-26,-26,52,52);}if(e.flash>0){c.globalAlpha=.55;c.drawImage(Z.bossW[e.kind],-26,-26,52,52);}if(e.inv>0){c.globalAlpha=.55+.25*Math.sin(time*30);const bars=['#ffffff','#ffd23f','#3ac8e8','#3fcf62','#c86aff','#ff4a5a','#3a6ad0'];for(let i=0;i<7;i++){c.fillStyle=bars[i];c.fillRect(-19+i*31/7,-12,31/7+.1,27);}}c.globalAlpha=1;}
+        c.scale(fl,1);c.drawImage(lit(Z.boss[e.kind]),-26,-26,52,52);if(CBM()&&(rage||e.tel)&&Math.sin(time*(e.tel?14:7))>-.2){c.save();c.globalAlpha=.9;c.setLineDash([4,3]);c.lineDashOffset=-time*20;c.lineWidth=2;c.strokeStyle='#ffffff';c.beginPath();c.arc(0,0,30,0,7);c.stroke();c.strokeStyle=OL;c.lineWidth=.8;c.beginPath();c.arc(0,0,31.6,0,7);c.stroke();c.restore();}if(rage){c.globalAlpha=.22+Math.sin(time*8)*.08;c.drawImage(Z.bossR[e.kind],-26,-26,52,52);}if(e.flash>0){c.globalAlpha=.55;c.drawImage(Z.bossW[e.kind],-26,-26,52,52);}if(e.inv>0){c.globalAlpha=.55+.25*Math.sin(time*30);const bars=['#ffffff','#ffd23f','#3ac8e8','#3fcf62','#c86aff','#ff4a5a','#3a6ad0'];for(let i=0;i<7;i++){c.fillStyle=bars[i];c.fillRect(-19+i*31/7,-12,31/7+.1,27);}}c.globalAlpha=1;}
       c.restore();
       if(e.sh>0){c.save();for(let k=0;k<2;k++){const ph=(time*1.5+k*.5)%1;c.globalAlpha=(1-ph)*.45;c.lineWidth=1.2;c.strokeStyle='#d8fbff';c.beginPath();EL(c,cx,cy,26+ph*8,26+ph*8);c.stroke();}c.globalAlpha=.28+Math.sin(time*10)*.08;c.fillStyle='#7fe3f5';c.beginPath();EL(c,cx,cy,30,30);c.fill();c.restore();}
       bossFxFront(e);
@@ -3771,7 +3782,7 @@ function statsModal(tab){
     h+=grp('allg','Allgemein',row('Bosse besiegt',fmt(st.bosses))+row('Spielzeit',tm)+row('Münzen verdient',fmt(st.coins))+row('Höchster Treffer',fmt(st.maxHit))+row('Tipps',fmt(S.taps||0))+row('Fähigkeiten eingesetzt',fmt(st.abil))+row('K.o.s',fmt(st.deaths))+row('Vermächtnisse',fmt(S.runs)));
     {const bs=S.bstat||{},ks=Object.keys(bs).map(Number).sort((a,b)=>a-b);const tr=S.tries||{};
       h+=grp('bs','Bosskämpfe ('+ks.length+')',row('Ohne Treffer besiegt',fmt(S.st.noHit||0))+row('Perfekte Ausweicher',fmt(S.st.perfect||0))+row('Beim ersten Versuch',fmt(S.st.firstTry||0))+(ks.length?ks.map(k=>{const b=bs[k];return row('<small>Stufe '+k+'</small><br>'+(b.n||'Boss'),(b.w?'✔ '+b.w+'×':'✘')+' · '+(tr[k]||0)+' † · '+(b.best?b.best+' s':'–'));}).join(''):'<p class="lnote">Noch keine Bosskämpfe.</p>'));}
-    h+=grp('pf','Pfandbons & Beute',row('Pfandbons gesammelt',fmt(st.bons))+row('Pfandbons verfallen',fmt(st.bonsW))+RAR.map((R,i)=>row('<span style="color:'+R.c+'">'+R.n+'</span> gefunden',fmt(st.loot[i]||0))).join(''));
+    h+=grp('pf','Pfandbons & Beute',row('Pfandbons gesammelt',fmt(st.bons))+row('Pfandbons verfallen',fmt(st.bonsW))+RAR.map((R,i)=>row('<span style="color:'+R.c+'">'+R.sym+' '+R.n+'</span> gefunden',fmt(st.loot[i]||0))).join(''));
   }
   h+='</div><div class="row2"><button class="pillbtn" id="stClose">Schließen</button></div>';
   box.innerHTML=h;$('modal').classList.remove('sheet');$('modal').classList.add('show');
@@ -3788,7 +3799,7 @@ function itemRow(it,es){
   const R=RAR[it.r];let right='';
   if(es!=null){const pc=Math.round((score(it)/es-1)*100);
     right='<div class="ib"><span class="cmp '+(it.leg?'up':pc>0?'up':pc<0?'dn':'')+'">'+(it.leg?'★ Legendär':(pc>0?'▲ +'+pc:pc<0?'▼ '+pc:'=')+(pc?' %':''))+'</span><button class="pillbtn eqb" data-id="'+it.id+'">Anlegen</button><button class="pillbtn sellb" data-id="'+it.id+'"><img src="'+COINICON+'" alt="">'+fmt(sellVal(it))+'</button></div>';}
-  return '<div class="item" style="--rc:'+R.c+'"><img src="'+itemIcon(it)+'" alt=""><div class="it"><b style="color:'+R.c+'">'+it.name+'</b><small>'+R.n+' · Stufe '+it.lvl+(it.el?' · <span style="color:'+ELS[it.el].c+'">'+ELS[it.el].n+'</span>':'')+(it.el2?' + <span style="color:'+ELS[it.el2].c+'">'+ELS[it.el2].n+'</span>':'')+'</small><small>'+itemStats(it)+'</small>'+(es==null||it.leg?'<small class="info">'+itemInfo(it)+'</small>':'')+'</div>'+right+'</div>';
+  return '<div class="item" style="--rc:'+R.c+'"><img src="'+itemIcon(it)+'" alt=""><div class="it"><b style="color:'+R.c+'">'+it.name+'</b><small>'+R.sym+' '+R.n+' · Stufe '+it.lvl+(it.el?' · <span style="color:'+ELS[it.el].c+'">'+ELS[it.el].n+'</span>':'')+(it.el2?' + <span style="color:'+ELS[it.el2].c+'">'+ELS[it.el2].n+'</span>':'')+'</small><small>'+itemStats(it)+'</small>'+(es==null||it.leg?'<small class="info">'+itemInfo(it)+'</small>':'')+'</div>'+right+'</div>';
 }
 function lootModal(tab){
   if(tab)lootTab=tab;if(autoSweep())save();S.newLoot=0;ui(true);
@@ -3826,7 +3837,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.49</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.50</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
@@ -3852,7 +3863,7 @@ function fitApp(){let h=window.innerHeight;const vv=window.visualViewport;if(vv&
   const de=document.documentElement;de.style.setProperty('--appH',Math.round(h)+'px');
   const w=Math.min(window.innerWidth,480),mn=Math.min(window.innerWidth,h),cls=mn>=600?'sz-t':(w<=360||h<=690)?'sz-s':(w>=390&&h>=840)?'sz-l':'sz-m';
   if(!de.classList.contains(cls)){de.classList.remove('sz-s','sz-m','sz-l','sz-t');de.classList.add(cls);}}
-fitApp();window.addEventListener('resize',fitApp);window.addEventListener('orientationchange',()=>setTimeout(fitApp,250));if(window.visualViewport)visualViewport.addEventListener('resize',fitApp);
+fitApp();try{cbApply();}catch(e){}window.addEventListener('resize',fitApp);window.addEventListener('orientationchange',()=>setTimeout(fitApp,250));if(window.visualViewport)visualViewport.addEventListener('resize',fitApp);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fitApp,120);});
 function resize(){
   const st=$('stage').getBoundingClientRect();if(!st.width)return;
