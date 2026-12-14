@@ -637,13 +637,18 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 /* v0.47 türkise Hinweise */
 .badge,.side.l .badge,.side.l .badge.o{background:#2ec4b6!important;color:#04201e!important}
 .badge:not(.dot):not(.abn){min-width:22px;height:22px;font:900 14px/18px system-ui,sans-serif;padding:0 4px;border-color:#08182a;color:#fff!important;-webkit-text-stroke:3px #08182a;paint-order:stroke fill;letter-spacing:.5px}
-.ab .abno{position:absolute;left:-3px;top:-3px;width:19px;height:19px;border-radius:50%;background:#0f1c2b;border:2px solid #7fd4c1;color:#fff;font:900 11px/15px system-ui,sans-serif;text-align:center;text-decoration:none;pointer-events:none}
+.badge.abn,.ab .abn{color:#fff!important;-webkit-text-stroke:3px #08182a;paint-order:stroke fill;font-weight:900}
+.ab .abno{position:absolute;left:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:#2ec4b6;border:2px solid #08182a;color:#fff;-webkit-text-stroke:3px #08182a;paint-order:stroke fill;font:900 12px/16px system-ui,sans-serif;text-align:center;text-decoration:none;pointer-events:none}
 .slotpick{display:flex;gap:4px}.slotpick .pillbtn{padding-left:9px;padding-right:9px}
 .acard.aw{border-color:#f0b400!important;box-shadow:0 0 0 2px #ffe58a inset,0 0 12px rgba(255,190,40,.75)!important;background:linear-gradient(#fff7e0,#ffeab0)}
 .acard .awst{color:#e0a000;font-size:15px;letter-spacing:1px;-webkit-text-stroke:.5px #7a5a10}
 .acard small.awp{color:#8a6420;font-weight:700}
 .acard .awBtn{min-height:34px;font-size:13px!important;margin-top:3px;display:flex;align-items:center;gap:3px;white-space:nowrap;padding:6px 8px!important;background:#ffc93c!important;color:#3a2410!important}.acard .awBtn img{width:13px;height:13px}
 .aws{color:#ffc93c}
+.skh{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 6px;padding:11px 14px;border:0;border-radius:12px;background:#22303f;color:#e6edf5;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.skh span{flex:1}.skh em{font-style:normal;color:#2ec4b6}.skh small{color:#9fb0c4;font:700 12px system-ui,sans-serif}
+.skh i{font-style:normal;font-size:20px;line-height:1;color:#9fb0c4;transition:transform .15s}.skh.open i{transform:rotate(90deg)}
+.agrid[hidden]{display:none}
 .side.l .badge.dot{min-width:0;width:14px;height:14px;padding:0;top:2px;right:2px;box-shadow:0 0 6px rgba(46,196,182,.7)}
 .mit.mseg{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:default}.mseg2{display:flex;gap:2px;background:rgba(255,255,255,.07);border-radius:9px;padding:2px;flex:none}.mseg2 button{font:700 11.5px system-ui,sans-serif;color:#9fb6c9;background:none;border:0;border-radius:7px;padding:5px 8px}.mseg2 button.on{background:#2ec4b6;color:#062a28}
 html.cb .cmp.up{color:var(--cbup)!important}html.cb .cmp.dn{color:var(--cbdn)!important}
@@ -3827,12 +3832,15 @@ function albumModal(tab){
   if(albTab==='k'){const tsk=Object.keys(TS().skins||{}),RCOL={'selten':'#4cb8ff','episch':'#a46ad8','legendär':'#ff9a2a','mythisch':'#ff3a5a'};
     const card=(id,n,r,q,own,tag)=>'<button class="acard skc got'+(S.skin===id?' on':'')+(own?'':' lock')+'" data-skin="'+id+'" style="--r:'+(RCOL[r]||'#7fd4c1')+'"><div class="aimg"><img src="'+skinPrev(id)+'" alt=""></div><b>'+n+'</b><small class="skr">'+(tag||r.toUpperCase())+'</small><small>'+(S.skin===id?'✓ Angelegt – nochmal tippen zum Ablegen':own?'„'+q+'“':'🔒 Noch nicht freigeschaltet')+'</small></button>';
     h+='<p class="lnote">'+(SKIN_FREE?'<b>Testphase:</b> alle Skins freigeschaltet. ':'')+'Antippen zum Anlegen. Skins sind reine Optik.</p><div class="lscroll">';
-    for(const [cat,title] of [['neon','Neon'],['glitzer','Glitzer'],['metall','Metall'],['mehr','Weitere']]){h+='<div class="eqlabel" style="margin:10px 2px 6px">'+title+'</div><div class="agrid">';for(const id in SKN){const d=SKN[id];if(d.cat!==cat)continue;h+=card(id,d.n,d.r,d.q,skinOwned(id));}h+='</div>';}
-    h+='<div class="eqlabel" style="margin:14px 2px 6px">Geschosse</div><div class="agrid">';for(const id in PSK){const d=PSK[id];h+='<button class="acard skc got'+(S.pskin===id?' on':'')+'" data-psk="'+id+'" style="--r:'+(RCOL[d.r]||'#7fd4c1')+'"><div class="aimg"><img src="'+pskPv(id)+'" alt=""></div><b>'+d.n+'</b><small class="skr">'+d.r.toUpperCase()+'</small><small>'+(S.pskin===id?'✓ Angelegt – nochmal tippen zum Ablegen':'„'+d.q+'“')+'</small></button>';}h+='</div>';
+    const curSec=S.skin&&SKN[S.skin]?SKN[S.skin].cat:S.skin?'pruef':null,isOpen=k=>S.skOpen&&k in S.skOpen?S.skOpen[k]:k===curSec||(k==='geschosse'&&!!S.pskin)||(!curSec&&!S.pskin&&k==='neon');
+    const sech=(k,title,own,tot,on)=>{const o=isOpen(k);return '<button class="skh'+(o?' open':'')+'" data-sec="'+k+'"><span>'+title+(on?' <em>✓</em>':'')+'</span><small>'+own+'/'+tot+'</small><i>›</i></button>'+(o?'<div class="agrid">':'<div class="agrid" hidden>');};
+    for(const [cat,title] of [['neon','Neon'],['glitzer','Glitzer'],['metall','Metall'],['mehr','Weitere']]){const ids=Object.keys(SKN).filter(id=>SKN[id].cat===cat);h+=sech(cat,title,ids.filter(skinOwned).length,ids.length,ids.includes(S.skin));for(const id of ids){const d=SKN[id];h+=card(id,d.n,d.r,d.q,skinOwned(id));}h+='</div>';}
+    h+=sech('geschosse','Geschosse',Object.keys(PSK).length,Object.keys(PSK).length,!!S.pskin);for(const id in PSK){const d=PSK[id];h+='<button class="acard skc got'+(S.pskin===id?' on':'')+'" data-psk="'+id+'" style="--r:'+(RCOL[d.r]||'#7fd4c1')+'"><div class="aimg"><img src="'+pskPv(id)+'" alt=""></div><b>'+d.n+'</b><small class="skr">'+d.r.toUpperCase()+'</small><small>'+(S.pskin===id?'✓ Angelegt – nochmal tippen zum Ablegen':'„'+d.q+'“')+'</small></button>';}h+='</div>';
     const trn={kippe:'Glimmstängel',tsunami:'Tsunami',tanker:'Ölpest',qualle:'Danke-Qualle',teppich:'Müllteppich'};
-    h+='<div class="eqlabel" style="margin:10px 2px 6px">Prüfungen</div><div class="agrid">';for(const T of TRIALS){if(!T.skin)continue;const own=tsk.includes(T.skin);h+=card(T.skin,trn[T.skin]||T.n,'',own?'Durch Prüfung '+T.id+' verdient':'',own,'PRÜFUNG '+T.id);}h+='</div></div>';
+    {const tt=TRIALS.filter(T=>T.skin);h+=sech('pruef','Prüfungen',tt.filter(T=>tsk.includes(T.skin)).length,tt.length,tt.some(T=>T.skin===S.skin));}for(const T of TRIALS){if(!T.skin)continue;const own=tsk.includes(T.skin);h+=card(T.skin,trn[T.skin]||T.n,'',own?'Durch Prüfung '+T.id+' verdient':'',own,'PRÜFUNG '+T.id);}h+='</div></div>';
     const bx=$('box'),el0=bx.querySelector('.lscroll'),sc0=el0&&box.dataset.tab==='k'?el0.scrollTop:0;box.innerHTML=h;box.dataset.tab='k';$('modal').classList.add('show');const el1=box.querySelector('.lscroll');if(el1)el1.scrollTop=sc0;
     $('albClose').onclick=closeSheet;box.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{albTab=b.dataset.pg;box.dataset.tab='';albumModal();});
+    box.querySelectorAll('.skh').forEach(b=>b.onclick=()=>{const k=b.dataset.sec;S.skOpen=S.skOpen||{};S.skOpen[k]=!isOpen(k);save();sfx('click');albumModal();});
     box.querySelectorAll('[data-psk]').forEach(b=>b.onclick=()=>{const id=b.dataset.psk;S.pskin=S.pskin===id?null:id;save();sfx('click');albumModal();});
     box.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{const id=b.dataset.skin;if(!skinOwned(id)){toast('Noch nicht freigeschaltet',1200);return;}S.skin=S.skin===id?null:id;SDECO={};ADECO=null;save();sfx('click');albumModal();});return;}
   box.dataset.tab='';
@@ -3941,7 +3949,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.53</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.54</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
