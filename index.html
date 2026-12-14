@@ -1990,7 +1990,7 @@ const DAILY=[['🪙','Münzen',()=>{const g=Math.ceil(Math.max(100,income()*300)
  ['🧾','Pfandbons',()=>{S.power=Math.min(3,(S.power||0)+1);const g=Math.ceil(Math.max(150,income()*300));S.coins+=g;return '+1 Fähigkeits-Ladung & '+fmt(g)+' Münzen';}],
  ['💰','Münzsack',()=>{const g=Math.ceil(Math.max(300,income()*900));S.coins+=g;return fmt(g)+' Münzen';}],
  ['🫧','Perlen',()=>{const g=Math.max(5,Math.ceil(pearlsFor(Math.max(10,S.best))*.04));S.pearls+=g;return fmt(g)+' Perlen';}],
- ['🎁','Beute',()=>{const it=makeItem(Math.random()<.5?'w':'s',S.stage,[0,0,60,40]);S.inv.push(it);S.newLoot++;return it.name;}],
+ ['🎁','Beute',()=>{const it=makeItem(Math.random()<.5?'w':'s',S.stage,[0,0,60,40]);addLoot(it,true);return it.name+(S.inv.includes(it)||S.eq[it.k]===it?'':' (verkauft)');}],
  ['💎','Großer Münzsack',()=>{const g=Math.ceil(Math.max(800,income()*1800));S.coins+=g;return fmt(g)+' Münzen';}],
  ['👑','Schatztruhe',()=>{const it=makeLegend(legPick(),S.stage);S.inv.push(it);S.newLoot++;const p=Math.max(10,Math.ceil(pearlsFor(Math.max(10,S.best))*.08));S.pearls+=p;return it.name+' & '+fmt(p)+' Perlen';}]];
 function dailyDue(){S.daily=S.daily||{last:'',n:0};return S.daily.last!==ymd(new Date());}
@@ -3056,7 +3056,7 @@ function addLoot(it,quiet){
   if(S.inv.length>12){let w=null;for(const q of S.inv)if(!w||score(q)<score(w))w=q;S.inv=S.inv.filter(q=>q!==w);S.coins+=sellVal(w);}
   if(it.leg&&!S.inv.includes(it))S.inv.push(it);
   if(kon('equip')&&S.inv.includes(it)&&score(it)>score(S.eq[it.k])){equip(it.id);S.newLoot=Math.max(0,S.newLoot-1);if(!quiet&&!it.leg)toast('Angelegt: <span style="color:'+R.c+'">'+it.name+'</span><br><small>'+R.n+' · Stufe '+it.lvl+'</small>',2200);save();ui(true);return;}
-  if(kon('equip')&&it.k==='w'&&xSlots()){autoX();if(!S.inv.includes(it)){S.newLoot=Math.max(0,S.newLoot-1);if(!quiet&&!it.leg)toast('🦑 Tentakel greift zu: <span style="color:'+R.c+'">'+it.name+'</span>',2200);save();ui(true);return;}}
+  if(kon('equip')&&it.k==='w'&&xSlots()){autoX();autoSweep();if(!S.inv.includes(it)){S.newLoot=Math.max(0,S.newLoot-1);if(!quiet&&!it.leg)toast('🦑 Tentakel greift zu: <span style="color:'+R.c+'">'+it.name+'</span>',2200);save();ui(true);return;}}
   if(!quiet&&!it.leg)toast('<span style="color:'+R.c+'">'+it.name+'</span><br><small>'+R.n+' · Stufe '+it.lvl+'</small>',2200);
   save();ui(true);
 }
@@ -3074,7 +3074,13 @@ function equipX(id){const it=S.inv.find(q=>q.id===id);if(!it||it.k!=='w'||!xSlot
   if(X.length<xSlots())X.push(it);else{let wi=0;for(let i=1;i<X.length;i++)if(score(X[i])<score(X[wi]))wi=i;S.inv.push(X[wi]);X[wi]=it;}save();ui(true);}
 function unequipX(i){const X=xw();if(!X[i])return;S.inv.push(X[i]);X.splice(i,1);save();ui(true);}
 const tipPos=i=>{if(typeof TTIP!=='undefined'&&TTIP[i])return TTIP[i];const bob=Math.round(Math.sin(time*2.2)),sw=Math.sin(time*2.6+i*1.7)*1.4;return i===0?{x:TX+21-face*22+sw,y:TY-7+bob}:{x:TX+21-face*7+sw,y:TY-24+bob};};
-function equip(id){const it=S.inv.find(q=>q.id===id);if(!it)return;const r=S.hp/maxHP(),old=S.eq[it.k];S.eq[it.k]=it;S.inv=S.inv.filter(q=>q!==it);S.inv.push(old);S.hp=Math.max(1,Math.round(r*maxHP()));save();ui(true);;if(it.k==='s'){fixX();autoX();save();ui(true);}}
+function equip(id){const it=S.inv.find(q=>q.id===id);if(!it)return;const r=S.hp/maxHP(),old=S.eq[it.k];S.eq[it.k]=it;S.inv=S.inv.filter(q=>q!==it);S.inv.push(old);autoSweep();S.hp=Math.max(1,Math.round(r*maxHP()));save();ui(true);;if(it.k==='s'){fixX();autoX();save();ui(true);}}
+
+/* v0.49 Rucksack aufräumen: schlechtere Beute automatisch verkaufen */
+function sellThr(k){if(k==='w'&&xSlots())return xAct().length<xSlots()?0:Math.min(score(S.eq.w),...xAct().map(score));return score(S.eq[k]);}
+function autoSweep(){if(!S.autoSell||!S.inv||!S.inv.length)return 0;let g=0,n=0;const tw=sellThr('w'),ts=sellThr('s');
+  S.inv=S.inv.filter(it=>{if(it.leg)return true;if(score(it)<=(it.k==='w'?tw:ts)){g+=sellVal(it);n++;return false;}return true;});
+  if(n){S.coins+=g;S.st.coins+=g;S.newLoot=Math.min(S.newLoot||0,S.inv.length);}return n;}
 function sellItem(id){const it=S.inv.find(q=>q.id===id);if(!it)return;S.coins+=sellVal(it);S.st.coins+=sellVal(it);S.inv=S.inv.filter(q=>q!==it);save();ui(true);}
 
 /* ================= Pfandbons & Fähigkeiten ================= */
@@ -3785,7 +3791,7 @@ function itemRow(it,es){
   return '<div class="item" style="--rc:'+R.c+'"><img src="'+itemIcon(it)+'" alt=""><div class="it"><b style="color:'+R.c+'">'+it.name+'</b><small>'+R.n+' · Stufe '+it.lvl+(it.el?' · <span style="color:'+ELS[it.el].c+'">'+ELS[it.el].n+'</span>':'')+(it.el2?' + <span style="color:'+ELS[it.el2].c+'">'+ELS[it.el2].n+'</span>':'')+'</small><small>'+itemStats(it)+'</small>'+(es==null||it.leg?'<small class="info">'+itemInfo(it)+'</small>':'')+'</div>'+right+'</div>';
 }
 function lootModal(tab){
-  if(tab)lootTab=tab;S.newLoot=0;ui(true);
+  if(tab)lootTab=tab;if(autoSweep())save();S.newLoot=0;ui(true);
   const box=$('box'),eq=S.eq[lootTab],es=score(eq),list=S.inv.filter(i=>i.k===lootTab).sort((a,b)=>score(b)-score(a));
   const n=k=>S.inv.filter(i=>i.k===k).length;
   let h='<h2 class="o">Beute</h2><div class="tabs"><button class="pillbtn'+(lootTab==='w'?' sel':'')+'" data-tab="w">Waffen ('+n('w')+')</button><button class="pillbtn'+(lootTab==='s'?' sel':'')+'" data-tab="s">Panzer ('+n('s')+')</button></div>';
@@ -3800,7 +3806,7 @@ function lootModal(tab){
   if(lootTab==='w'&&xSlots())box.querySelectorAll('.ilist .eqb').forEach(b=>{const t=document.createElement('button');t.className='pillbtn tkb';t.textContent='🦑 Tentakel';t.title='An den Tentakel';t.onclick=()=>{equipX(+b.dataset.id);lootModal();};b.after(t);});
   box.querySelectorAll('.xoff').forEach(b=>b.onclick=()=>{unequipX(+b.dataset.i);lootModal();});
   box.querySelectorAll('.sellb').forEach(b=>b.onclick=()=>{sellItem(+b.dataset.id);lootModal();});
-  $('autoSell').onchange=e=>{S.autoSell=e.target.checked;save();};
+  $('autoSell').onchange=e=>{S.autoSell=e.target.checked;if(S.autoSell){const n=autoSweep();if(n){toast(n+' schlechtere Teile verkauft',1600);save();ui(true);lootModal();return;}}save();};
   $('lootClose').onclick=()=>$('modal').classList.remove('show');
 }
 const dur=s=>s>=3600?Math.floor(s/3600)+' Std. '+Math.floor(s%3600/60)+' Min.':Math.max(1,Math.floor(s/60))+' Min.';
@@ -3816,11 +3822,11 @@ function checkOffline(){
    +(items>0?'<div class="ocell"><span>🎁</span><b>'+items+'</b><small>Beute gefunden</small></div>':'')
    +'</div><div class="otip">'+(t<offMax?'Bis zu '+(offMax/3600)+' Stunden sammelt sie für dich.':'Maximum erreicht – schau öfter vorbei!')+'</div><div class="mbtns" style="margin-top:12px"><button class="pillbtn pri" id="oGet">Einsammeln</button></div>';
   box.innerHTML=h;m.classList.add('show','mnu');
-  $('oGet').onclick=()=>{S.coins+=g;S.st.coins+=g;S.power=Math.min(3,(S.power||0)+bons);for(let i=0;i<items;i++){S.inv.push(makeItem(Math.random()<.5?'w':'s',S.stage,[30,45,20,5]));S.newLoot++;}save();ui(true);sfx('daily');m.classList.remove('show','mnu');for(let i=0;i<20;i++)coins.push&&0;burst(W/2,H/2,['#ffd23f','#fff0a0'],24,60,-10);if(items)toast(items+'× Beute im Rucksack',2000);};
+  $('oGet').onclick=()=>{S.coins+=g;S.st.coins+=g;S.power=Math.min(3,(S.power||0)+bons);for(let i=0;i<items;i++){addLoot(makeItem(Math.random()<.5?'w':'s',S.stage,[30,45,20,5]),true);}save();ui(true);sfx('daily');m.classList.remove('show','mnu');for(let i=0;i<20;i++)coins.push&&0;burst(W/2,H/2,['#ffd23f','#fff0a0'],24,60,-10);if(items)toast(items+'× Beute im Rucksack',2000);};
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.48</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.49</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
