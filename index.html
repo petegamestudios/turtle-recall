@@ -2753,7 +2753,7 @@ const ABS={
   selfie:{n:'Influencer-Selfie',cost:18,d:'Blendet alles 6 s lang: doppelter Schaden, Müll sinkt halb so schnell.',q:'„Link in der Bio. Müll im Ozean.“'},
   abfuhr:{n:'Müllabfuhr',cost:8,d:'Ein Müllabfuhr-U-Boot saugt den Meeresboden sauber: Verschmutzung −35 % (+5 % je Stufe, max. 60 %) und frisst tief sinkenden Müll (30× Schussschaden).',q:'„Montags, mittwochs, freitags. Und jetzt.“'},
   wal:{n:'Wal-Pups-Tsunami',cost:25,d:'Eine Blasenwelle drückt allen Müll nach oben (12× Schussschaden).',q:'„Pardon. War der Krill von gestern.“'},
-  panzer:{n:'Meister Panzerbart',cost:30,d:'Der alte Meister erscheint: 5 s Goldpanzer (doppelter Schaden, +50 % Tempo, +0,5 s je Stufe). Danach lädt die Schildkröte die Panzer-Welle und feuert sie senkrecht durch allen Müll über ihr (60× Schussschaden).',q:'„Konzentrier dich, Kleine! Die Kraft kommt aus dem Panzer.“'}};
+  panzer:{n:'Meister Panzerbart',cost:30,d:'Der alte Meister erscheint: 5 s Goldpanzer (doppelter Schaden, +50 % Tempo, +0,5 s je Stufe). Danach lädt die Schildkröte die Panzer-Welle und feuert sie senkrecht durch allen Müll über ihr (60× Schussschaden).',q:'„Konzentrier dich! Die Kraft kommt aus dem Panzer.“'}};
 var pz=null;let abR=[],abH=[],discoBeat=0,selfieF=0;const LQn=n=>LQ()?Math.ceil(n/2):n;const abRing=(x,y,m,c,w,d)=>{if(abR.length<40)abR.push({x,y,r:3,m,l:1,d:d||2.2,c,w:w||3});};const AB_MIN={panzer:180};const pzGold=()=>!!(pz&&pz.t<pz.au);
 const abLv=id=>S.ab[id]||0;
 const slotCost=()=>Math.max(30,pearlsFor(120));const AB_RS={disco:50,abfuhr:60,krake:80,moewe:100,selfie:120,wal:150,panzer:180};const abCost=id=>AB_RS[id]?Math.max(ABS[id].cost,pearlsFor(AB_RS[id])):ABS[id].cost;
@@ -2779,7 +2779,7 @@ function spawn(){
 }
 let lifeR=1,fieseStage=-1,hearts=[],lurk=null,lurkT=60,lurkSayT=0,lurkLast=[];
 const LURKQ=['Wir sehen uns noch, Panzerplätzchen. Früher, als dir lieb ist.','Oh, ein Schildkrötchen. Wie niedlich. Wie … recycelbar.','Tipp mich ruhig an. Ich tippe später zurück. Mit einer Tonne Plastik.','Du putzt den Ozean? Ich BIN der Ozean. Zu 40 Prozent.',
- 'Sammel ruhig deine Pfandbons. Für einen Grabstein reicht\'s trotzdem nicht.','Ich hab schon Containerschiffe verdaut. Du bist ein Snack. Ein kleiner.','Niedlicher Panzer. Den nehm ich später als Aschenbecher.','Stufe 1000, Kleiner. Ich warte. Ich zerfalle eh erst in 450 Jahren.',
+ 'Sammel ruhig deine Pfandbons. Für einen Grabstein reicht\'s trotzdem nicht.','Ich hab schon Containerschiffe verdaut. Du bist ein Snack. Ein kleiner.','Niedlicher Panzer. Den nehm ich später als Aschenbecher.','Stufe 1000, Panzerchen. Ich warte. Ich zerfalle eh erst in 450 Jahren.',
  'Hast du mich gerade ANGESTUPST? Mutig. Dumm, aber mutig.','Jeder Boss, den du besiegst, ist bloß mein Praktikant.','Ich bin nicht böse. Ich bin nur biologisch nicht abbaubar.','Deine Bläschen kitzeln. Bring was Größeres mit. Viel Größeres.',
  'Grüß deinen Ahnen von mir. Der hat\'s auch schon versucht.','Ich hab mehr Strohhalme in mir als du Gehirnzellen.','Du bist so langsam wie eine Schildkröte. Oh, warte …','Ich würd dich ernst nehmen, aber ich nehm nicht mal Mülltrennung ernst.',
  'Hübsche Flossen. Die wickel ich später in Frischhaltefolie.','Komm ruhig näher. Ich bin flexibel. Und klebrig.','Du hast eine Gummiente besiegt? Soll ich klatschen? Ich hab keine Hände.','Ich bin die Endgegner-Edition. Du bist die Probierpackung.',
@@ -3226,7 +3226,7 @@ function activate(slot){
   if(id==='selfie'){selfieT=6+L*.5;abFlash=.5;selfieF=.5;abRing(TX+21,TY+4,90,'255,255,255',4,1.8);texts.push({x:TX+21,y:TY-16,s:'#OceanCleanup',quip:true,l:2,a:0});}
   if(id==='abfuhr'){const dir=Math.random()<.5?1:-1;sub={x:dir>0?-30:W+30,dir,hit:new Set()};texts.push({x:W/2,y:H*.4+22,s:'TÜÜÜT!',sfx:true,col:'#ffb020',rot:.06,l:1.1,a:0});if(!bossOn()&&!trial){const red=Math.min(.6,.35+.05*(L-1));pol=Math.max(0,pol-red);texts.push({x:W/2,y:SAND-30,s:'−'+Math.round(red*100)+' % Verschmutzung',col:'#9affc8',sfx:true,rot:0,l:1.6,a:0});}sfx('stinger');}
   if(id==='wal'){wave={y:SAND+8,hit:new Set(),t:0};shake(.9,3.5);abFlash=Math.max(abFlash,.12);texts.push({x:W/2,y:SAND-24,s:'Pardon.',quip:true,l:1.6,a:0});}
-  if(id==='panzer'){const sd=TX+21<W/2?-1:1;pz={t:0,au:5+.5*(L-1),hit:new Set(),sd,ph:0};texts.push({x:W/2,y:SAND-52,s:'Konzentrier dich, Kleine!',quip:true,l:2.2,a:0});sfx('pzAura');}
+  if(id==='panzer'){const sd=TX+21<W/2?-1:1;pz={t:0,au:5+.5*(L-1),hit:new Set(),sd,ph:0};texts.push({x:W/2,y:SAND-52,s:'Konzentrier dich!',quip:true,l:2.2,a:0});sfx('pzAura');}
   ui(true);
 }
 function updateAbilities(dt){
@@ -4033,7 +4033,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.61</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.62</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
