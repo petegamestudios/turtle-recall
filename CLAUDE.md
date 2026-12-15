@@ -16,7 +16,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.58</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.59</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -26,7 +26,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen. Level-Schwelle `riffGate()` = Freischaltstufe + `RGATE`(120) × Level.
-- Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`.
+- Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`. Sprüche-Schalter `S.snd.quip` / `quipOn()`. PC: E/F = Fähigkeit 1/2.
 - Fähigkeiten `ABS` (Perlen-Shop), Preis über `AB_RS`, Mindeststufe `AB_MIN`. Max-Level `ABMAX`=25 (Preis ab Lv 10 nach Perlen-Ertrag, Dauer/Anzahl-Effekte gedeckelt bei Lv 10). Meister Panzerbart: `pz` / `pzGold()` / `drawMaster`.
 - Erwachen legendärer Waffen: `S.aw[leg]` (0–3 Sterne, dauerhaft, übersteht Sintflut), `AW()/AWM()/awDup()/awCost()/awaken()`, Duplikate = `S.album[leg]-1` (Nachbauen zählt nicht), ab Stufe `AWMIN=250`. Perlenpreis `awCost()` = max(alt, Perlen-Ertrag × 0,5/1,5/5).
 - Werkstatt (Reiter Waffen/Panzer, `wsTab`): `S.ws={lv:{hersteller},scrap}`, Panzer `wsH/wsRg/wsRed/wsCo`, `sRed()` (bleibt bei Sintflut), `wsL/wsD/wsR/wsJam/wsCost`, Schrott von Bossen (`addScrap`) und Waffenverkauf (`sellGain`, `scrapOf`), Fenster `wsModal()`, Knopf `wsBtn` ab Stufe 30.

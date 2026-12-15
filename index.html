@@ -1827,7 +1827,7 @@ function sndRows(){const o=SND(),w=S.wake!==false;return '<div class="mgr">'
   +'<button class="mit" data-sw="musOn">🎵 Musik<span class="msw'+(o.musOn?' on':'')+'"></span></button><div class="mvol'+(o.musOn?'':' hid')+'" data-v="musOn"><input type="range" min="0" max="1" step="0.05" value="'+o.mus+'" data-r="mus" aria-label="Musik-Lautstärke"></div>'
   +'<button class="mit" data-sw="sfxOn">💥 Effekte<span class="msw'+(o.sfxOn?' on':'')+'"></span></button><div class="mvol'+(o.sfxOn?'':' hid')+'" data-v="sfxOn"><input type="range" min="0" max="1" step="0.05" value="'+o.sfx+'" data-r="sfx" aria-label="Effekt-Lautstärke"></div>'
   +'<button class="mit" data-sw="wake">☀️ Bildschirm anlassen<span class="msw'+(w?' on':'')+'"></span></button>'
-  +'<button class="mit" data-o="shake">📳 Bildschirm-Wackeln<span class="msw'+(opt('shake',true)?' on':'')+'"></span></button>'
+  +'<button class="mit" data-o="quip">💬 Sprüche & Sprechblasen<span class="msw'+(opt('quip',true)?' on':'')+'"></span></button>'   +'<button class="mit" data-o="shake">📳 Bildschirm-Wackeln<span class="msw'+(opt('shake',true)?' on':'')+'"></span></button>'
   +(CAN_VIB?'<button class="mit" data-o="vib">📲 Vibration<span class="msw'+(opt('vib',true)?' on':'')+'"></span></button>':'')
   +'<div class="mit mseg"><span>🔢 Schadenszahlen</span><span class="mseg2">'+['Normal','Wenig','Aus'].map((l,i)=>'<button data-dn="'+i+'" class="'+((o.dmgN||0)===i?'on':'')+'">'+l+'</button>').join('')+'</span></div>'
   +'<div class="mit mseg"><span>👁️ Farbsehen</span><span class="mseg2">'+[['','Normal'],['rg','Rot-Grün'],['by','Blau-Gelb']].map(([v,l])=>'<button data-cb="'+v+'" class="'+((o.cb||'')===v?'on':'')+'">'+l+'</button>').join('')+'</span></div>'+'<div class="mit mseg"><span>🧮 Zahlen</span><span class="mseg2">'+[['1,2aa',false],['1,2e15',true]].map(([l,v])=>'<button data-sci="'+(v?1:0)+'" class="'+(!!o.sci===v?'on':'')+'">'+l+'</button>').join('')+'</span></div></div>';}
@@ -2838,7 +2838,7 @@ function bossHit(x,w,frac,lbl){const cx=TX+21;if(Math.abs(cx-x)>w/2+12)return fa
   burst(cx,TY+10,['#ff4a5a','#8a9aaa','#ffffff'],16,40,20);if(S.hp<=0)die();return true;}
 let bossInfoShown=false;
 function bossHelp(then){pauseOn=true;const T=(ic,t,d)=>'<div class="ht"><span class="hi">'+ic+'</span><b>'+t+'</b><small>'+d+'</small></div>';
-  modal('BOSSKAMPF','<span class="hsub">Hier hilft kein Idlen – lerne die Angriffe.</span><div class="hgrid">'+(isPC?T('⌨️','Steuerung','A/D bewegen · Leertaste rollen'):T('◀ ▶','Rollen','Wischen oder ◀ ▶'))+T('🟥','Rote Zone','Sofort raus da')+T('🌊','Bodenwelle','Mitten durchrollen')+T('⚡','Perfekt','Kurz vorher rollen = 2× Schaden')+T('🟢','Ausdauer','Punkte = Rollen übrig')+T('❤️','Heilung','Herzen von Boss-Müll')+'</div><span class="hfoot">3 Phasen · feste Muster · Treffer tun weh</span>',[['Los geht\'s!',()=>{pauseOn=false;then&&then();}]]);}
+  modal('BOSSKAMPF','<span class="hsub">Hier hilft kein Idlen – lerne die Angriffe.</span><div class="hgrid">'+(isPC?T('⌨️','Steuerung','A/D bewegen · Leertaste rollen · E/F Fähigkeiten'):T('◀ ▶','Rollen','Wischen oder ◀ ▶'))+T('🟥','Rote Zone','Sofort raus da')+T('🌊','Bodenwelle','Mitten durchrollen')+T('⚡','Perfekt','Kurz vorher rollen = 2× Schaden')+T('🟢','Ausdauer','Punkte = Rollen übrig')+T('❤️','Heilung','Herzen von Boss-Müll')+'</div><span class="hfoot">3 Phasen · feste Muster · Treffer tun weh</span>',[['Los geht\'s!',()=>{pauseOn=false;then&&then();}]]);}
 function bossHelpOld(then){pauseOn=true;modal('ACHTUNG: BOSSKAMPF!','<b>Hier hilft kein Idlen.</b> Lerne seine Angriffe und weiche aus!<br><br>👉 <b>Wischen</b> oder <b>◀ ▶</b> antippen = Panzer-Rolle<br>🟥 <b>Rote Zone</b> = sofort raus da<br>🌊 <b>Welle am Boden</b> = mitten durchrollen<br>📈 Jeder Boss hat <b>3 Phasen</b> – seine Angriffe folgen festen Mustern. Lerne sie!<br>⚡ Kurz vor dem Treffer rollen = <b>PERFEKT!</b> und 3 s doppelter Schaden<br>🔋 Die Punkte über der Schildkröte zeigen deine Rollen<br>💀 Boss-Treffer tun richtig weh – und im Kampf gibt es keine Heilung.',[['Verstanden – her mit ihm!',()=>{pauseOn=false;then&&then();}]]);}
 /* ===== Prüfungen ===== */
 const BIGB={teppich:1,kippe:1,schwarm:1,teufel:1,container:1,tanker:1,qualle:1};
@@ -3237,6 +3237,7 @@ let lastKD=1;const keyH={l:false,r:false},keyDir=()=>(keyH.r?1:0)-(keyH.l?1:0),i
 const keyOf=k=>(k==='ArrowLeft'||k==='a'||k==='A')?'l':(k==='ArrowRight'||k==='d'||k==='D')?'r':null;
 document.addEventListener('keydown',e=>{const mo=$('modal').classList.contains('show');const kk=keyOf(e.key);
   if(kk){if(!mo){e.preventDefault();keyH[kk]=true;lastKD=kk==='l'?-1:1;dragX=null;lastDrag=-9;}return;}
+  if((e.code==='KeyE'||e.code==='KeyF')&&!mo&&!e.repeat){const tn=e.target.tagName;if(tn==='INPUT'||tn==='TEXTAREA')return;activate(e.code==='KeyE'?0:1);return;}
   if(/^Digit[1-4]$/.test(e.code)||/^Numpad[1-4]$/.test(e.code)){if(mo)return;const u=UPS[+e.code.slice(-1)-1];if(u){buy(u);const el=cardEls[u.id].b;el.classList.add('kp');setTimeout(()=>el.classList.remove('kp'),110);}return;}
   if(e.key===' '||e.code==='Space'){const tn=e.target.tagName;if(mo||tn==='INPUT'||tn==='SELECT'||tn==='TEXTAREA')return;e.preventDefault();if(tn==='BUTTON')e.target.blur();if(!e.repeat&&bossOn())doRoll(keyDir()||lastKD);}});
 document.addEventListener('keyup',e=>{if((e.key===' '||e.code==='Space')&&e.target.tagName==='BUTTON'&&!$('modal').classList.contains('show'))e.preventDefault();},true);
@@ -3583,7 +3584,8 @@ function draw(){
     for(let i=1;i<5;i++){const t=i/5;f.lineTo((z.x1+(z.x2-z.x1)*t+rnd(-3,3))*K,(z.y1+(z.y2-z.y1)*t+rnd(-3,3))*K);}f.lineTo(z.x2*K,z.y2*K);f.stroke();}
   for(const r of rings){const t=1-r.l/.3;f.strokeStyle='rgba(255,255,255,'+(1-t)+')';f.lineWidth=K*1.2;f.beginPath();f.arc(r.x*K,r.y*K,(3+t*9)*K,0,7);f.stroke();}
   f.textAlign='center';f.textBaseline='middle';f.lineJoin='round';
-  for(const t of texts){if(t.l<=0)continue;
+  if(!quipOn()){bubble=null;if(lurk)lurk.say=null;}
+  for(const t of texts){if(t.l<=0)continue;if(t.quip&&!quipOn())continue;
     const pop=t.a<.12?1+(.12-t.a)*5:1,base=(t.big?12:t.ex?5.8:t.weath?5.5:t.abil?8.5:t.quip?7:t.pfand?6:t.retour?7:t.jam?7:t.burn?5:t.hurt?10:t.crit?10:t.coin?7.5:t.tap?5.5:6.5)*K;
     const col=t.col?t.col:t.weath?'#d8cfa8':t.abil?'#7dff9c':t.quip?'#ff7070':t.pfand?'#7dff9c':t.retour?'#ffe066':t.jam?'#c9d2dc':t.burn?'#ff9a4a':t.hurt?'#ff3b4e':t.coin?'#ffe066':t.crit?'#ff5a4a':t.tap?'#bff3ff':'#ffffff';
     const spr=txtSpr(t.s,Math.round(base*2)/2,col,t.sfx?2:t.crit?1:0);
@@ -3751,7 +3753,8 @@ const BOSSZ={strudel:[['Tang-Strudel','Salatschleuder des Grauens.'],['Rost-Stru
 function bossName(k,z){if(!z||BIGB[k])return BOSSDEF[k];if(BOSSZ[k])return BOSSZ[k][z-1];return [ZPRE[z]+BOSSDEF[k][0],BOSSZSUB[k][z-1]];}
 const qBags={};
 function nextQuip(cat){if(cat==='zone')return pick(QUIPS.zone[zoneOf(S.stage)]);let b=qBags[cat];if(!b||!b.length){const last=b&&b.last;b=QUIPS[cat].slice().sort(()=>Math.random()-.5);if(b[b.length-1]===last)b.unshift(b.pop());qBags[cat]=b;}const q=b.pop();b.last=q;return q;}
-function say(cat,force){if(!force&&bubble&&bubble.t>1.2)return;bubble={s:nextQuip(cat),t:3.8};sfx('babble',bubble.s.length);bubbleT=rnd(28,45);}
+const quipOn=()=>!(typeof S!=='undefined'&&S&&S.snd&&S.snd.quip===false);
+function say(cat,force){if(!quipOn())return;if(!force&&bubble&&bubble.t>1.2)return;bubble={s:nextQuip(cat),t:3.8};sfx('babble',bubble.s.length);bubbleT=rnd(28,45);}
 let toastT;
 function toast(m,ms=1900){const t=$('toast');t.innerHTML=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
 function modal(title,html,btns){
@@ -3980,7 +3983,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.58</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.59</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
