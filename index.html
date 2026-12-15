@@ -645,6 +645,7 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 .acard small.awp{color:#8a6420;font-weight:700}
 .acard .awBtn{min-height:34px;font-size:13px!important;margin-top:3px;display:flex;align-items:center;gap:3px;white-space:nowrap;padding:6px 8px!important;background:#ffc93c!important;color:#3a2410!important}.acard .awBtn img{width:13px;height:13px}
 .aws{color:#ffc93c}
+.rdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ec4b6;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 2px rgba(8,24,42,.9)}.pillbtn.rall{display:block;width:100%;margin:0 0 8px;padding:10px!important;font-size:14px!important}
 .codebox{display:flex;gap:8px;margin:0 0 8px}.codebox input{flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:2px solid #3b4556;background:#16202c;color:#e6edf5;font:700 14px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}.codebox input::placeholder{text-transform:none;letter-spacing:0;color:#7d8ea3}
 .rgate{font:700 12px system-ui,sans-serif;color:#9fb0c4;white-space:nowrap;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06)}.pfeed{margin-top:6px;padding:4px 8px!important;font-size:12px!important}.pfl{margin-top:-4px}
 .rrow.won{border-color:#ffd23f!important}.wsc{font-style:normal;font-size:11px;color:#2ec4b6;font-weight:700}.ppill.wsp{margin:0 auto 6px;width:max-content}.ppill.wsp img{width:20px;height:20px}
@@ -2076,6 +2077,9 @@ const rIdx=z=>ZORDER.indexOf(z),rPrev=z=>rIdx(z)>0?ZORDER[rIdx(z)-1]:-1,riffTot=
 const riffZOpen=z=>riffBest()>=zFirst(z)&&(rPrev(z)<0||riffTot(rPrev(z))>=RNEED());
 const riffUn=(z,un)=>Math.max(un,zFirst(z));const RGATE=80,riffGate=(z,un0,l)=>riffUn(z,un0)+RGATE*(l+1);
 function riffSet(z,k,v){if(!z){S.riff=S.riff||{};S.riff[k]=v;}else{S.riffB=S.riffB||{};S.riffB[z]=S.riffB[z]||{};S.riffB[z][k]=v;}}
+function riffPlan(z){if(!riffZOpen(z))return {n:0,c:0,list:[]};const lv={};for(const r of RIFF)lv[r[0]]=RFz(z,r[0]);let left=S.coins,n=0,c=0;const list=[];
+  for(let it=0;it<RIFF.length*RMAX;it++){let best=null,bc=Infinity;for(const r of RIFF){const l=lv[r[0]];if(l>=RMAX||riffBest()<riffGate(z,r[4],l))continue;const cc=riffCost(r[0],l,z);if(cc<bc){bc=cc;best=r[0];}}if(!best||bc>left)break;left-=bc;c+=bc;n++;lv[best]++;list.push(best);}return {n,c,list};}
+const riffZCan=z=>riffZOpen(z)&&RIFF.some(r=>{const l=RFz(z,r[0]);return l<RMAX&&riffBest()>=riffGate(z,r[4],l)&&S.coins>=riffCost(r[0],l,z);});
 function riffCanBuy(){for(let z=0;z<RZN;z++){if(!riffZOpen(z))continue;for(const r of RIFF){const l=RFz(z,r[0]);if(l<RMAX&&riffBest()>=riffGate(z,r[4],l)&&S.coins>=riffCost(r[0],l,z))return true;}}return false;}
 const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.floor(n/(RIFF.length*RMAX*RZN)*100);};
 const riffCost=(k,l,z=riffZ)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(riffUn(z,r[4]),S.stage))*400*Math.pow(3.4,l)*Math.pow(1.6,Math.max(0,rIdx(z)))*(1-.05*labL('riff')));};
@@ -2211,14 +2215,14 @@ function labHtml(){labTick();const q=labQ(),free=q.length<labSlots();
   return h;}
 setInterval(()=>{try{if(typeof S!=='undefined'&&S)labTick();}catch(e){}},5000);
 let riffTab='riff',riffTick=0;
-function rseg(){const rd=expReady();return '<div class="rseg">'+[['riff','🪸 Riff'],['exp','⛵ Expedition'+(rd?' •':'')],['pets','🐬 Tiere']].map(([k,l])=>'<button class="'+(riffTab===k?'on':'')+'" data-rt="'+k+'">'+l+'</button>').join('')+'</div>';}
+function rseg(){const rd=expReady();return '<div class="rseg">'+[['riff','🪸 Riff'],['exp','⛵ Expedition'+(rd?' •':'')],['pets','🐬 Tiere']].map(([k,l])=>'<button class="'+(riffTab===k?'on':'')+'" data-rt="'+k+'">'+l+(k==='riff'&&riffTab!=='riff'&&riffCanBuy()?'<i class="rdot"></i>':'')+'</button>').join('')+'</div>';}
 
 function riffModal(tab){if(tab)riffTab=tab;S.riff=S.riff||{};const box=$('box'),m=$('modal');m.classList.add('sheet');const pc=riffPct(),b=Math.max(S.best||1,S.stage);
   const z=riffZ,scene=RIFF.some(r=>RFz(z,r[0])>0),zl=!riffZOpen(z);let zlock='';
   if(zl){const pv=rPrev(z),have=pv>=0?riffTot(pv):0,need=RNEED(),bio=riffBest()>=zFirst(z);zlock='<div class="rzlock"><b>🔒 '+ZONES[z].n+'-Riff</b>'+(pv>=0&&have<need?'<span>Baue das <em>'+ZONES[pv].n+'-Riff</em> zu 50 % aus</span><div class="apct"><div class="abar"><i style="width:'+Math.min(100,have/need*100)+'%"></i></div><b class="o">'+have+' / '+need+'</b></div>':'')+(bio?'':'<span>Erreiche das Biom (ab Stufe '+zFirst(z)+')</span>')+'</div>';}
-  let tabs='<div class="rztabs">';for(const i of ZORDER){const op=riffZOpen(i),done=RIFF.every(r=>RFz(i,r[0])>=RMAX);tabs+='<button class="rzt'+(i===z?' on':'')+(op?'':' lk')+'" data-rz="'+i+'">'+(op?ZONES[i].n+(done?' ✓':''):'🔒 '+ZONES[i].n)+'</button>';}tabs+='</div>';
+  let tabs='<div class="rztabs">';for(const i of ZORDER){const op=riffZOpen(i),done=RIFF.every(r=>RFz(i,r[0])>=RMAX);tabs+='<button class="rzt'+(i===z?' on':'')+(op?'':' lk')+'" data-rz="'+i+'">'+(op?ZONES[i].n+(done?' ✓':''):'🔒 '+ZONES[i].n)+(op&&riffZCan(i)?'<i class="rdot"></i>':'')+'</button>';}tabs+='</div>';
   let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2>'+rseg()+tabs+'<div class="rscene'+(zl?' zl':'')+'"><canvas id="riffCv"></canvas>'+(zl?zlock:scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
-   +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet: alle 10 Riffe zusammen. Jedes Biom hat sein eigenes Riff – die Boni zählen zusammen und bleiben auch nach einem Vermächtnis.</p><div class="lscroll"><div class="rlist">';
+   +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet: alle 10 Riffe zusammen. Jedes Biom hat sein eigenes Riff – die Boni zählen zusammen und bleiben auch nach einem Vermächtnis.</p>'+(zl?'':(()=>{const pl=riffPlan(z);return '<button class="pillbtn rall'+(pl.n?' pri':'')+'" id="rfAll"'+(pl.n?'':' disabled')+'>Alles kaufen'+(pl.n?' · '+pl.n+' Level · 🪙 '+fmt(pl.c):'')+'</button>';})())+'<div class="lscroll"><div class="rlist">';
   for(const [k,ic,n,fx,un0] of RIFF){const un=riffUn(z,un0),l=RFz(z,k),lock=b<un||zl,mx=l>=RMAX,c=riffCost(k,l,z),gt=riffGate(z,un0,l),gl=!mx&&b<gt;
     h+='<div class="rrow'+(lock?' lock':'')+'" data-rk="'+k+'"><span class="ric">'+(lock&&!zl?'🔒':ic)+'</span><div class="rtx"><b>'+n+'</b><small>'+(lock&&!zl?'Ab Stufe '+un:fx+' je Stufe')+'</small><div class="rdots">'+Array.from({length:RMAX},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div>'
      +(zl?'<span class="rzl">🔒</span>':lock?'':mx?'<span class="rmax">MAX</span>':gl?'<span class="rgate">🔒 Stufe '+gt+'</span>':'<button class="pillbtn'+(S.coins>=c?' pri':'')+'" data-rf="'+k+'"'+(S.coins>=c?'':' disabled')+'>🪙 '+fmt(c)+'</button>')+'</div>';}
@@ -2231,6 +2235,7 @@ function riffModal(tab){if(tab)riffTab=tab;S.riff=S.riff||{};const box=$('box'),
   clearInterval(riffTick);if(riffTab==='exp')riffTick=setInterval(()=>{if(!$('modal').classList.contains('show')||riffTab!=='exp'||box.dataset.tab!=='riff'){clearInterval(riffTick);return;}riffModal('exp');},15000);
   box.querySelectorAll('[data-rz]').forEach(bt=>bt.onclick=()=>{riffZ=+bt.dataset.rz;riffNew=null;riffModal();});
   {const on=box.querySelector('.rzt.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});}
+  {const ab=$('rfAll');if(ab)ab.onclick=()=>{const pl=riffPlan(z);if(!pl.n)return;let n=0;for(const k of pl.list){const l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX)break;S.coins-=c;riffSet(z,k,l+1);n++;}riffNew=null;save();ui(true);sfx('lvl');toast('🪸 '+n+' Riff-Level gekauft',1600);riffModal();};}
   box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX||!riffZOpen(z)||riffBest()<riffGate(z,RIFF.find(x=>x[0]===k)[4],l))return;S.coins-=c;riffSet(z,k,l+1);riffNew={k,i:Math.min(4,l),t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+(l+1)+'<br><small>'+ZONES[z].n+' · Ozean gerettet: '+riffPct()+' %</small>',1800);});}
 /* ===== Skin-Sammlung (v3.45) ===== */
 const SKIN_FREE=true; // Testphase: alle Skins frei. Später false = nur gekaufte Skins.
@@ -4035,7 +4040,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.63</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.64</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
