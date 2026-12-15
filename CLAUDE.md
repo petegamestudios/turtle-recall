@@ -16,7 +16,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.56</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.57</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -29,7 +29,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`.
 - Fähigkeiten `ABS` (Perlen-Shop), Preis über `AB_RS`, Mindeststufe `AB_MIN`. Meister Panzerbart: `pz` / `pzGold()` / `drawMaster`.
 - Erwachen legendärer Waffen: `S.aw[leg]` (0–3 Sterne, dauerhaft, übersteht Sintflut), `AW()/AWM()/awDup()/awCost()/awaken()`, Duplikate = `S.album[leg]-1` (Nachbauen zählt nicht), ab Stufe `AWMIN=250`.
-- Werkstatt: `S.ws={lv:{hersteller},scrap}` (bleibt bei Sintflut), `wsL/wsD/wsR/wsJam/wsCost`, Schrott von Bossen (`addScrap`) und Waffenverkauf (`sellGain`, `scrapOf`), Fenster `wsModal()`, Knopf `wsBtn` ab Stufe 30.
+- Werkstatt (Reiter Waffen/Panzer, `wsTab`): `S.ws={lv:{hersteller},scrap}`, Panzer `wsH/wsRg/wsRed/wsCo`, `sRed()` (bleibt bei Sintflut), `wsL/wsD/wsR/wsJam/wsCost`, Schrott von Bossen (`addScrap`) und Waffenverkauf (`sellGain`, `scrapOf`), Fenster `wsModal()`, Knopf `wsBtn` ab Stufe 30.
 - Meerestiere `PETS` / `S.pets`, Expeditionen `S.exp`, Labor `LAB` / `S.lab`.
 - iOS 26 zeichnet bei Home-Bildschirm-Web-Apps einen Streifen unten nicht. **Keine eigene Höhenberechnung** (`#app` bleibt `position:fixed; top:0; bottom:0`), sonst wird die Upgrade-Leiste abgeschnitten.
 - Vor dem Push testen: Syntax (`node --check`), Bildschirmbreiten 375 und 393 px, keine JS-Fehler.
