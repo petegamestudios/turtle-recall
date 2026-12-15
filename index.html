@@ -2660,7 +2660,7 @@ const SLN=3,SLK=n=>KEY+'_slot'+n,SMK=KEY+'_meta';let SMETA={act:1,names:{}};
 try{const m=JSON.parse(localStorage.getItem(SMK)||'null');if(m&&m.act)SMETA=Object.assign({names:{}},m);else{const cur=localStorage.getItem(KEY);if(cur)localStorage.setItem(SLK(1),cur);localStorage.setItem(SMK,JSON.stringify(SMETA));}}catch(e){}
 const slotData=n=>{try{return JSON.parse(localStorage.getItem(SLK(n))||'null');}catch(e){return null;}};
 function slotSwitch(n,data){try{SMETA.act=n;localStorage.setItem(SMK,JSON.stringify(SMETA));if(data){const raw=JSON.stringify(data);localStorage.setItem(SLK(n),raw);localStorage.setItem(KEY,raw);}else{const d=localStorage.getItem(SLK(n));if(d)localStorage.setItem(KEY,d);else localStorage.removeItem(KEY);}}catch(e){}window.__devExit=true;location.reload();}
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S=Object.assign(def(),d);const l=d.lv||{};S.lv={dmg:l.dmg||0,rate:Math.min(40,l.rate||0),coin:l.coin||0,armor:l.armor||0};S.L=Object.assign(def().L,d.L||{});if(!d.m67){for(const k of ['dmg','hp']){const v=S.L[k]||0;if(v)S.L[k]=Math.round(v*Math.log(1.15)/Math.log(1.12));}}S.m67=1;if(!d.runBest)S.runBest=S.stage;S.eq=Object.assign(def().eq,d.eq||{});S.inv=Array.isArray(d.inv)?d.inv:[];S.st=Object.assign(def().st,d.st||{});S.ach=d.ach||{};S.sk=d.sk||{};}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S=Object.assign(def(),d);const l=d.lv||{};S.lv={dmg:l.dmg||0,rate:Math.min(40,l.rate||0),coin:l.coin||0,armor:l.armor||0};S.L=Object.assign(def().L,d.L||{});if(!d.m68&&S.trial&&S.trial.res){S.trial.res={};}S.m68=1;if(!d.m67){for(const k of ['dmg','hp']){const v=S.L[k]||0;if(v)S.L[k]=Math.round(v*Math.log(1.15)/Math.log(1.12));}}S.m67=1;if(!d.runBest)S.runBest=S.stage;S.eq=Object.assign(def().eq,d.eq||{});S.inv=Array.isArray(d.inv)?d.inv:[];S.st=Object.assign(def().st,d.st||{});S.ach=d.ach||{};S.sk=d.sk||{};}}catch(e){}
 function save(){if(window.__devExit)return;S.last=Date.now();try{const raw=JSON.stringify(S);localStorage.setItem(KEY,raw);if(!(typeof DEV!=='undefined'&&DEV&&DEV.on))localStorage.setItem(SLK(SMETA.act),raw);}catch(e){}}
 const SUF=['','K','M','B','T'];const sufOf=e=>e<5?SUF[e]:String.fromCharCode(97+Math.floor((e-5)/26)%26)+String.fromCharCode(97+(e-5)%26);
 const fmt=n=>{if(!isFinite(n))return '∞';if(n<0)return '-'+fmt(-n);if(n<10&&n%1)return (Math.floor(n*10)/10).toFixed(1).replace('.',',');if(n<1000)return String(Math.floor(n));if(n>=1e6&&typeof S!=='undefined'&&S&&S.snd&&S.snd.sci){const ex=Math.floor(Math.log10(n));let m=n/Math.pow(10,ex);if(m>=9.995){m=1;}return (Math.floor(m*100)/100).toFixed(2).replace('.',',')+'e'+ex;}let e=Math.floor(Math.log10(n)/3);let v=n/Math.pow(1000,e);if(v>=999.5){v/=1000;e++;}return (v<10?(Math.floor(v*100)/100).toFixed(2):v<100?(Math.floor(v*10)/10).toFixed(1):Math.floor(v)).toString().replace('.',',')+sufOf(e);};
@@ -2869,8 +2869,8 @@ function bossHit(x,w,frac,lbl){const cx=TX+21;if(Math.abs(cx-x)>w/2+12)return fa
   if(time<invUntil){texts.push({x:cx,y:TY-14,s:'AUSGEWICHEN!',sfx:true,col:'#3fcf62',rot:-.1,l:.7,a:0});
     if(time-rollT<perfWin()+.12){S.st.perfect=(S.st.perfect||0)+1;perfUntil=time+3;slowT=Math.max(slowT,.45);texts.push({x:cx,y:TY-28,s:'PERFEKT!',sfx:true,big:true,col:'#ffd23f',rot:.1,l:1,a:0});flashes.push({x:cx,y:TY+12,r:34,l:.3,m:.3,col:'255,230,120'});sfx('leg');}
     return false;}
-  const bo=enemies.find(e=>e.boss),weak=bo&&bo.weak?.8:1,hits=1/frac+(S.L.tough||0);if(bo)bo.hitTaken=1;if(trial){trial.hits++;if(trial.T.nohit&&!trial.done){texts.push({x:cx,y:TY-20,s:'GETROFFEN!',sfx:true,big:true,col:'#ff4a5a',rot:-.1,l:1,a:0});trialFail();return true;}}
-  const d=Math.ceil(maxHP()/hits*weak*(1-sRed()*.5));S.hp-=d;hurtT=.4;lastHurtT=time;shake(.4,3);sfx('hurt');
+  const bo=enemies.find(e=>e.boss),weak=bo&&bo.weak?.8:1,hits=1/frac+(S.L.tough||0)*(trial?.5:1);if(bo)bo.hitTaken=1;if(trial){trial.hits++;if(trial.T.nohit&&!trial.done){texts.push({x:cx,y:TY-20,s:'GETROFFEN!',sfx:true,big:true,col:'#ff4a5a',rot:-.1,l:1,a:0});trialFail();return true;}}
+  const d=Math.ceil(maxHP()/hits*weak*(1-sRed()*(trial?.25:.5)));S.hp-=d;hurtT=.4;lastHurtT=time;shake(.4,3);sfx('hurt');
   texts.push({x:cx,y:TY-4,s:'-'+fmt(d),hurt:true,l:1,a:0});if(lbl)texts.push({x:cx,y:TY-18,s:lbl,sfx:true,col:'#ff4a5a',rot:-.2,l:.8,a:0});
   burst(cx,TY+10,['#ff4a5a','#8a9aaa','#ffffff'],16,40,20);if(S.hp<=0)die();return true;}
 let bossInfoShown=false;
@@ -2891,11 +2891,12 @@ const TS=()=>{S.trial=S.trial||{day:'',wins:0,res:{},troph:{},skins:{}};if(S.tri
 const trialOpen=()=>trialBest()>=200;
 const trialLeft=()=>trialOpen()?Math.max(0,2-TS().wins):0;
 const trialReward=T=>Math.ceil(pearlsFor(T.st)*.12);
-function trialDps(){return shotDmg()*rate()*(1+xAct().length)*1.15;}
+function trialDps(boss){const w=S.eq.w,cc=Math.min(1,CRIT+(w.cr||0)+(legOf('s')==='bling'?.15:0)),cx=w.leg==='hammer'?[7,9,10.5,12][AW('hammer')]:CRITX;
+  return shotDmg()*rate()*(1+xAct().length)*1.15*(1+cc*(cx-1))*(w.leg||xAct().some(q=>q.leg)?1.3:1)*((S.eqAb||[]).length?1.2:1)*(boss?Math.pow(1.25,S.L.nemesis||0):1);}
 function tsuTick(dt){if(!trial||trial.mode!=='tsu'||trial.done||dead)return;
   if(!trial.fin){trial.t+=dt;trial.sp-=dt;const t=trial.t;
     if(t>=trial.dur){trial.fin=1;texts.push({x:W/2,y:60,s:'GESCHAFFT? NOCH NICHT!',sfx:true,big:true,col:'#ff5a5a',rot:rnd(-.1,.1),l:1.6,a:0});shake(.5,3);sfx('stinger');setTimeout(()=>{if(trial&&trial.mode==='tsu'){trial.order=['container'];trial.idx=0;trialBoss();}},2600);return;}
-    if(trial.sp<=0){trial.sp=Math.max(.32,1.05-t*.012);const n=Math.min(MAXT-enemies.length,3+Math.floor(t/10));for(let i=0;i<n;i++)tsuSpawn(t);}}}
+    if(trial.sp<=0){trial.sp=Math.max(.26,(1.05-t*.012)*.8);const n=Math.min(MAXT-enemies.length,3+Math.floor(t/10));for(let i=0;i<n;i++)tsuSpawn(t);}}}
 function tsuSpawn(t,from){const tt=Math.random()<.7?pick(['akku','spray','birne','akku','spray','birne']):pick(pool(Math.max(30,S.stage)).filter(k=>k!=='wrack'&&k!=='wagen'&&k!=='reifen')),T=TYPES[tt],w=T.s.width,h=T.s.height,
   hp=Math.ceil(trialDps()*(.16+.004*t)*T.m),x=from?clamp(from.x+26+rnd(-20,20)-w/2,3,W-3-w):rnd(4,W-4-w),y=from?from.y+30:-h-2-rnd(0,14),v=(17+t*.22)*T.sp*rnd(.85,1.15);
   enemies.push({t:tt,m:T.m,x,x0:x,y,y0:y,w,h,hp,max:hp,v,flash:0,ph:rnd(0,6),born:time,ft:(TY+2-y)/Math.max(1,v),tsu:1});}
@@ -2903,7 +2904,7 @@ function trialStart(T){if(bossOn()||dead){toast('Erst den laufenden Kampf beende
   trial=T.id==='II'?{T,mode:'tsu',t:0,sp:2,dur:60,idx:0,order:[],hits:0,t0:time}:{T,idx:0,order:T.bosses.slice().sort(()=>Math.random()-.5),hits:0,t0:time};S.hp=maxHP();toast('<span style="color:#ff5a5a">PRÜFUNG '+T.id+'</span><br><small>'+T.n+'</small>',1800);if(T.curse){trial.curse=Object.keys(CURSES).sort(()=>Math.random()-.5).slice(0,T.curse);setTimeout(()=>toast('<span style="color:#c86aff">FLÜCHE</span><br><small>'+trial.curse.map(k=>CURSES[k][0]+' '+CURSES[k][1]+' – '+CURSES[k][2]).join('<br>')+'</small>',3400),300);}
   if(T.id==='V')trial.curse=['fast'];
   if(!trial.mode)setTimeout(trialBoss,T.curse?2600:900);}
-function trialBoss(){if(!trial)return;const k=trial.order[trial.idx],hp=Math.ceil(trialDps()*({container:30,tanker:34,qualle:36,teppich:50}[k]||36)*(1+trial.idx*.2)*(curse('tough')?1.5:1));
+function trialBoss(){if(!trial)return;const k=trial.order[trial.idx],hp=Math.ceil(trialDps(true)*({container:38,tanker:42,qualle:45,teppich:60}[k]||45)*(1+trial.idx*.2)*(curse('tough')?1.5:1));
   enemies=enemies.filter(e=>e.boss);shots=[];enemies.push({boss:true,trial:true,kind:k,zone:true,m:1.5,x:W/2-26,y:-60,ty:bossY,w:52,h:52,hp,max:hp,flash:0,ph:0,t1:3,t2:6,cd:6,sh:0,diving:false});stam=maxStam();bossIntro(k,true);ui(true);}
 function trialBossDown(e,cx,cy){const src=ART.boss[e.kind];for(let i=0;i<3;i++)for(let j=0;j<3;j++)debris.push({src,sx:i*src.width/3,sy:j*src.height/3,sw:src.width/3,sh:src.height/3,x:e.x+i*52/3+52/6,y:e.y+j*52/3+52/6,vx:rnd(-60,60),vy:rnd(-70,-20),r:0,vr:rnd(-6,6),l:1.6});
   shake(.6,4);hz=[];enemies=[];bossOutro();trial.idx++;
@@ -2946,7 +2947,7 @@ function spawnMinion(b,t='dose',o={}){const T=TYPES[t],w=T.s.width,h=T.s.height,
 function bossUpdate(e,dt){
   e.sq=Math.max(0,(e.sq||0)-dt);e.laugh=Math.max(0,(e.laugh||0)-dt);
   if(!e.landed){e.y=Math.min(e.ty,e.y+90*dt);if(e.y>=e.ty){e.landed=true;e.t0=time;shake(.35,3);sfx('land');if(cineWait)setTimeout(cineFreeze,120);burst(e.x+26,e.y+e.h,['#c9d0da','#ffffff','#9ab4cc'],20,45,15);texts.push({x:e.x+26,y:e.y+e.h+6,s:'WUMMS!',sfx:true,col:'#ffd23f',rot:rnd(-.2,.2),l:.8,a:0});}return;}
-  const rage=e.hp/e.max<.3,zf=(e.zone?.8:1),td=dt*(rage?1.25:1);
+  const rage=e.hp/e.max<.3,zf=(e.zone?.8:1)*(e.trial?.8:1),td=dt*(rage?1.25:1);
   if(e.kind==='container'){e.spit=(e.spit==null?2:e.spit)-dt;if(e.spit<=0){e.spit=Math.max(1.1,2.6-(e.phase||1)*.45);for(let i=0;i<2;i++)tsuSpawn(60,e);sfx('pop','dose');}}
   {e.pinv=Math.max(0,(e.pinv||0)-dt);const fr=e.hp/e.max,ph=e.kind==='teppich'?(fr>.75?1:fr>.5?2:fr>.25?3:4):(fr>.5?1:fr>.25?2:3);
     if(ph!==(e.phase||1)){e.phase=ph;e.pinv=.9;e.atk=1.4;shake(.45,3);sfx('stinger');texts.push({x:e.x+26,y:e.y-6,s:'PHASE '+ph+'!',sfx:true,big:true,col:'#ff4a5a',rot:rnd(-.15,.15),l:1.3,a:0});flashes.push({x:e.x+26,y:e.y+26,r:46,l:.4,m:.4,col:'255,80,90'});if(e.kind==='teppich'){const ks=Object.keys(ART.en);for(let i=0;i<10;i++){const src=ART.en[pick(ks)];debris.push({src,sx:0,sy:0,sw:src.width,sh:src.height,x:e.x+26+rnd(-40,40),y:e.y+30+rnd(-10,20),vx:rnd(-60,60),vy:rnd(-60,-10),r:0,vr:rnd(-8,8),l:1.8});}texts.push({x:W/2,y:e.y+70,s:'ER ZERFÄLLT!',sfx:true,col:'#8fe03a',rot:rnd(-.1,.1),l:1,a:0});}}
@@ -4041,7 +4042,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.67</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.68</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
