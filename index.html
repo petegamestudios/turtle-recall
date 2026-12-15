@@ -2074,7 +2074,7 @@ const ZFIRST=[];function zFirst(z){if(ZFIRST[z]==null){ZFIRST[z]=9999;for(let st
 const riffBest=()=>Math.max(S.bestEver||1,S.best||1,S.stage||1);
 const rIdx=z=>ZORDER.indexOf(z),rPrev=z=>rIdx(z)>0?ZORDER[rIdx(z)-1]:-1,riffTot=z=>RIFF.reduce((a,r)=>a+RFz(z,r[0]),0),RNEED=()=>Math.ceil(RIFF.length*RMAX*.5);
 const riffZOpen=z=>riffBest()>=zFirst(z)&&(rPrev(z)<0||riffTot(rPrev(z))>=RNEED());
-const riffUn=(z,un)=>Math.max(un,zFirst(z));const RGATE=120,riffGate=(z,un0,l)=>riffUn(z,un0)+RGATE*(l+1);
+const riffUn=(z,un)=>Math.max(un,zFirst(z));const RGATE=80,riffGate=(z,un0,l)=>riffUn(z,un0)+RGATE*(l+1);
 function riffSet(z,k,v){if(!z){S.riff=S.riff||{};S.riff[k]=v;}else{S.riffB=S.riffB||{};S.riffB[z]=S.riffB[z]||{};S.riffB[z][k]=v;}}
 function riffCanBuy(){for(let z=0;z<RZN;z++){if(!riffZOpen(z))continue;for(const r of RIFF){const l=RFz(z,r[0]);if(l<RMAX&&riffBest()>=riffGate(z,r[4],l)&&S.coins>=riffCost(r[0],l,z))return true;}}return false;}
 const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.floor(n/(RIFF.length*RMAX*RZN)*100);};
@@ -2414,16 +2414,16 @@ function drawASkin(g,id,S,t){
  const path=(pts)=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));};
  // Neon-Linie: mehrfach gestrichen mit Glow, pulsierend
  const neon=(fn,c,lw,pulse)=>{const p=pulse==null?1:pulse;g.save();g.lineCap='round';g.lineJoin='round';
-   g.shadowColor=c;g.shadowBlur=S*3.5*p;g.strokeStyle=c;g.globalAlpha=.55*p;g.lineWidth=lw*2.4;fn();g.stroke();
-   g.shadowBlur=S*1.6*p;g.globalAlpha=.9;g.lineWidth=lw*1.3;fn();g.stroke();
-   g.shadowBlur=0;g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=lw*.45;fn();g.stroke();g.restore();};
+   g.shadowColor=c;g.shadowBlur=S*3.2*p;g.strokeStyle=c;g.globalAlpha=.5+.35*p;g.lineWidth=lw*2.6;fn();g.stroke();
+   g.shadowBlur=S*1.4*p;g.globalAlpha=1;g.lineWidth=lw*1.55;fn();g.stroke();
+   g.shadowBlur=S*.6;g.shadowColor='#ffffff';g.globalAlpha=.75+.25*p;g.strokeStyle='#ffffff';g.lineWidth=lw*.62;fn();g.stroke();g.restore();};
  // Funkeln: 4-zackiger Stern, Größe/Helligkeit nach Phase
  const TW=[];const twinkle=(x,y,r,ph,c)=>TW.push([x,y,r*1.7,ph,c]);const twinkleD=(x,y,r,ph,c)=>{const v=Math.pow(Math.max(0,Math.sin(t*Math.PI*2*2+ph*6.283)),3);if(v<.02)return;const z=r*(.3+v);g.save();g.shadowColor=c;g.shadowBlur=S*2.2*v;g.globalAlpha=Math.min(1,.25+v);
    g.beginPath();g.moveTo(x,y-z*2.2);g.quadraticCurveTo(x,y,x+z*2.2,y);g.quadraticCurveTo(x,y,x,y+z*2.2);g.quadraticCurveTo(x,y,x-z*2.2,y);g.quadraticCurveTo(x,y,x,y-z*2.2);g.fillStyle='#ffffff';g.fill();
    g.globalAlpha=v*.6;g.beginPath();g.ellipse(x,y,z*.9,z*.9,0,0,7);g.fillStyle=c;g.fill();g.restore();};
  const glitter=(n,cols,size)=>{for(let i=0;i<n;i++){const x=3+R()*30,y=2.5+R()*17,ph=R(),c=cols[i%cols.length];const v=.5+.5*Math.sin(t*6.283*2+ph*20);g.fillStyle=c;g.globalAlpha=.35+.65*v;g.fillRect(x,y,size,size);}g.globalAlpha=1;};
  const sweep=(w,a)=>{const x=-14+((t*1.2)%1)*60;g.save();g.globalCompositeOperation='lighter';g.fillStyle=lin(x-w,0,x+w,0,['rgba(255,255,255,0)','rgba(255,255,255,'+a+')','rgba(255,255,255,0)']);g.beginPath();g.moveTo(x-w-6,22);g.lineTo(x+w-6,22);g.lineTo(x+w+6,0);g.lineTo(x-w+6,0);g.fill();g.restore();};
- const pulse=.75+.25*Math.sin(t*6.283*1.5);
+ const flick=Math.sin(t*6.283*5+1.3)>.93?.55:1,pulse=(.82+.18*Math.sin(t*6.283*1.5))*flick;
  g.save();g.beginPath();P();g.clip();
  switch(id){
  case 'lexy':{g.fillStyle=lin(8,2,26,20,['#3a3a42','#141418','#050507']);g.fillRect(0,0,36,22);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=.4;
@@ -2444,7 +2444,7 @@ function drawASkin(g,id,S,t){
   const off=(t*2)%1;for(let k=0;k<8;k++){const y=12.5+Math.pow(k+off,1.6)*.55;if(y>21)break;neon(()=>{g.beginPath();g.moveTo(0,y);g.lineTo(36,y);},'#2ef0ff',.22,pulse);}
   for(let x=-24;x<=60;x+=4)neon(()=>{g.beginPath();g.moveTo(17.5,12);g.lineTo(x,22);},'#ff2ec8',.2,pulse*.9);break;
  case 'neonring':g.fillStyle='#0a0a14';g.fillRect(0,0,36,22);
-  for(const [x,y,rx,ry] of SC6){const c=['#7aff4a','#2ef0ff','#ff2ec8','#ffe14a','#2ef0ff','#ff2ec8'][SC6.findIndex(s=>s[0]===x&&s[1]===y)];const ph=Math.sin(t*6.283*2+x)*.5+.5;neon(()=>{g.beginPath();g.ellipse(x,y,rx*.85,ry*.85,0,0,7);},c,.4,.55+.45*ph);}break;
+  for(const [x,y,rx,ry] of SC6){const c=['#7aff4a','#2ef0ff','#ff2ec8','#ffe14a','#2ef0ff','#ff2ec8'][SC6.findIndex(s=>s[0]===x&&s[1]===y)];const ph=Math.sin(t*6.283*2+x)*.5+.5,fl=Math.sin(t*6.283*3+x*7)>.9?.5:1;neon(()=>{g.beginPath();g.ellipse(x,y,rx*.82,ry*.82,0,0,7);},c,.52,(.78+.22*ph)*fl);}break;
  case 'diamantstaub':g.fillStyle=lin(0,2,36,20,['#cfe8ff','#7ab0e8','#e0d0ff','#a0c8f0']);g.fillRect(0,0,36,22);
   glitter(220,['#ffffff','#e0f4ff','#c8d8ff','#ffffff'],.35);for(let i=0;i<20;i++)twinkle(3+R()*30,2+R()*17,.55,R(),'#bfe8ff');sweep(2.5,.55);break;
  case 'roseglitter':g.fillStyle=lin(0,2,0,20,['#ffd0e0','#ff7aa8','#c03a7a']);g.fillRect(0,0,36,22);
@@ -2472,7 +2472,7 @@ function drawASkin(g,id,S,t){
 }
 // Neon strahlt nach außen: Lichthof um den Panzer
 function neonHalo(g,id,S,t){const c={neontiger:'255,46,200',neoncircuit:'46,240,255',neonwave:'255,46,200',neonring:'122,255,74'}[id];if(!c)return;const p=.75+.25*Math.sin(t*6.283*1.5);
- g.save();g.shadowColor='rgba('+c+','+p+')';g.shadowBlur=S*4*p;g.beginPath();g.moveTo(3,20);g.bezierCurveTo(2,6,12,2,18,2);g.bezierCurveTo(26,2,33,8,32,20);g.closePath();g.strokeStyle='rgba('+c+','+(.8*p)+')';g.lineWidth=1.6;g.stroke();g.stroke();g.restore();}
+ g.save();g.shadowColor='rgba('+c+',1)';g.shadowBlur=S*5*p;g.beginPath();g.moveTo(3,20);g.bezierCurveTo(2,6,12,2,18,2);g.bezierCurveTo(26,2,33,8,32,20);g.closePath();g.strokeStyle='rgba('+c+','+(.95*p)+')';g.lineWidth=2;g.stroke();g.stroke();g.shadowBlur=0;g.strokeStyle='rgba(255,255,255,'+(.6*p)+')';g.lineWidth=.5;g.stroke();g.restore();}
 
 const SKQ={"neontiger": "Leuchtet. Faucht. Blendet.", "neoncircuit": "Strom im Panzer, Strom im Herzen.", "neonwave": "Retro war nie so schnell.", "neonring": "Disco im Riff, jeden Abend.", "diamantstaub": "Funkelt lauter als jeder Bosskampf.", "roseglitter": "Pink ist auch eine Kampfansage.", "hologlitter": "Alle Farben. Alle Blicke.", "goldglitter": "Ein bisschen Protz muss sein.", "chrom": "Spieglein, Spieglein im Riff …", "titan": "Schillert wie Öl. Nur hübscher.", "damast": "Geschmiedet für die Ewigkeit.", "rosegold": "Elegant gegen Müll."};
 const SKN={};for(const [id,n,r,c] of ASKINS)SKN[id]={id,n,r,cat:c,q:SKQ[id]||'',anim:1};for(const [id,n,r,q] of SKA)SKN[id]={id,n,r,cat:'mehr',q,anim:0};
@@ -3560,6 +3560,8 @@ function draw(){
   for(const b of bons)glow(b.x,b.y-5,7,'125,255,156',.35);
   for(const st of streaks){const a=st.l/.45*.5;f.strokeStyle='rgba(220,250,255,'+a+')';f.lineWidth=1*K;f.beginPath();f.moveTo(st.x*K,st.y*K);f.lineTo((st.x-st.dir*10*(1.2-st.l))*K,st.y*K);f.stroke();}
   if(rocket)glow(TX+21,TY+rocketOff()+26,14,'255,160,60',.6);
+  if(S.skin&&SKN[S.skin]&&SKN[S.skin].cat==='neon'&&!rocket&&time-rollT>=.25){const NC={neontiger:['255,46,200','255,154,42'],neoncircuit:['46,240,255','46,240,255'],neonwave:['255,46,200','46,240,255'],neonring:['46,240,255','122,255,74','255,46,200','255,225,74']}[S.skin],by=TY+Math.round(Math.sin(time*2.2)),fl=Math.sin(time*6.283*1.7+1.3)>.93?.5:1,pu=(.8+.2*Math.sin(time*9.4))*fl,wx=x=>TX+21+face*(x-21);
+    glow(wx(17.5),by+11,24,NC[0],.32*pu);if(!LQ())for(const [x,y] of [[17.5,7.5],[10,11],[25,11],[17.5,14.5]])glow(wx(x),by+y,7,NC[(x*3+y)%NC.length|0],.38*pu);}
   if(AW(legOf('w'))>=3&&!rocket&&!dead){const pv=pivot();glow(pv.x+face*6,pv.y-2,11+Math.sin(time*6)*2,'255,200,60',.4);}
   if(pz&&!rocket){const t=pz.t,a=pz.au,bx=TX+21,bob=Math.sin(time*2.2);
     if(t<a+3.1){glow(bx,TY+14,34+Math.sin(time*9)*4,'255,205,60',t>a?.42:.32);glow(bx+face*15,TY+bob+12.8,5,'255,245,170',1);}
@@ -4033,7 +4035,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.62</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.63</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
