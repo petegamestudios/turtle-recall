@@ -645,6 +645,7 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 .acard small.awp{color:#8a6420;font-weight:700}
 .acard .awBtn{min-height:34px;font-size:13px!important;margin-top:3px;display:flex;align-items:center;gap:3px;white-space:nowrap;padding:6px 8px!important;background:#ffc93c!important;color:#3a2410!important}.acard .awBtn img{width:13px;height:13px}
 .aws{color:#ffc93c}
+.rgate{font:700 12px system-ui,sans-serif;color:#9fb0c4;white-space:nowrap;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06)}.pfeed{margin-top:6px;padding:4px 8px!important;font-size:12px!important}.pfl{margin-top:-4px}
 .rrow.won{border-color:#ffd23f!important}.wsc{font-style:normal;font-size:11px;color:#2ec4b6;font-weight:700}.ppill.wsp{margin:0 auto 6px;width:max-content}.ppill.wsp img{width:20px;height:20px}
 .rrow .ric img{width:34px;height:auto;image-rendering:auto}
 .rrow .pillbtn.wsb{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;white-space:nowrap;width:auto!important;height:auto!important;min-height:0!important;padding:7px 12px!important}.rrow .pillbtn.wsb img{width:15px!important;height:15px!important;margin:0!important;flex:none}
@@ -1612,7 +1613,7 @@ function makeLegend(id,lvl){const L=LEGENDS[id],it=makeItem(L.k,lvl,[0,0,0,0,1])
 const legOf=k=>S.eq[k].leg||null;
 let shotLeg=null;const wl=()=>shotLeg!==null?shotLeg:legOf('w');
 /* v0.53 Erwachen */
-const AW=id=>id&&S.aw?(S.aw[id]||0):0,AWM=id=>1+.25*AW(id),awv=(id,a,b)=>a+(b-a)*AW(id)/3,AWMIN=250,awCost=s=>Math.ceil(pearlsFor(180)*[1,3,10][s]),awDup=id=>Math.max(0,((S.album||{})[id]||0)-1)-AW(id)*(AW(id)+1)/2;let awShk=0;
+const AW=id=>id&&S.aw?(S.aw[id]||0):0,AWM=id=>1+.25*AW(id),awv=(id,a,b)=>a+(b-a)*AW(id)/3,AWMIN=250,awCost=s=>Math.ceil(Math.max(pearlsFor(180)*[1,3,10][s],pearlsFor(riffBest())*[.5,1.5,5][s])),awDup=id=>Math.max(0,((S.album||{})[id]||0)-1)-AW(id)*(AW(id)+1)/2;let awShk=0;
 const hasLeg=id=>legOf('w')===id||(typeof xAct==='function'&&xAct().some(w=>w&&w.leg===id));
 const KOMF=['fin','equip','auto','abauto'],kon=id=>(S.L[id]||0)>0&&!(S.koff||{})[id];
 const legPick=()=>pick(Object.keys(LEGENDS).filter(k=>k!=='kalamari'||S.stage>=200));
@@ -2072,9 +2073,9 @@ const ZFIRST=[];function zFirst(z){if(ZFIRST[z]==null){ZFIRST[z]=9999;for(let st
 const riffBest=()=>Math.max(S.bestEver||1,S.best||1,S.stage||1);
 const rIdx=z=>ZORDER.indexOf(z),rPrev=z=>rIdx(z)>0?ZORDER[rIdx(z)-1]:-1,riffTot=z=>RIFF.reduce((a,r)=>a+RFz(z,r[0]),0),RNEED=()=>Math.ceil(RIFF.length*RMAX*.5);
 const riffZOpen=z=>riffBest()>=zFirst(z)&&(rPrev(z)<0||riffTot(rPrev(z))>=RNEED());
-const riffUn=(z,un)=>Math.max(un,zFirst(z));
+const riffUn=(z,un)=>Math.max(un,zFirst(z));const RGATE=120,riffGate=(z,un0,l)=>riffUn(z,un0)+RGATE*(l+1);
 function riffSet(z,k,v){if(!z){S.riff=S.riff||{};S.riff[k]=v;}else{S.riffB=S.riffB||{};S.riffB[z]=S.riffB[z]||{};S.riffB[z][k]=v;}}
-function riffCanBuy(){for(let z=0;z<RZN;z++){if(!riffZOpen(z))continue;for(const r of RIFF){const l=RFz(z,r[0]);if(l<RMAX&&riffBest()>=riffUn(z,r[4])&&S.coins>=riffCost(r[0],l,z))return true;}}return false;}
+function riffCanBuy(){for(let z=0;z<RZN;z++){if(!riffZOpen(z))continue;for(const r of RIFF){const l=RFz(z,r[0]);if(l<RMAX&&riffBest()>=riffGate(z,r[4],l)&&S.coins>=riffCost(r[0],l,z))return true;}}return false;}
 const riffPct=()=>{let n=0;for(const r of RIFF)n+=RF(r[0]);return Math.floor(n/(RIFF.length*RMAX*RZN)*100);};
 const riffCost=(k,l,z=riffZ)=>{const r=RIFF.find(x=>x[0]===k);return Math.ceil(reward(Math.max(riffUn(z,r[4]),S.stage))*400*Math.pow(3.4,l)*Math.pow(1.6,Math.max(0,rIdx(z)))*(1-.05*labL('riff')));};
 /* v0.38 Riff-Szene: komponiertes Riff im Spielstil, Elemente wachsen an festen Plätzen */
@@ -2160,8 +2161,9 @@ const petL=id=>(typeof S!=='undefined'&&S&&S.pets&&S.pets[id]&&S.pets[id].l)||0;
 function petB(t){if(typeof S==='undefined'||!S||!S.pets)return 0;let v=0;for(const p of PETS)if(p[4]===t)v+=p[5]*petL(p[0]);return v;}
 const petPow=id=>{const p=PETS.find(x=>x[0]===id);return p?petL(id)*PRAR[p[3]][2]:0;};
 function petRoll(bonus=0){let w=0;const ws=PRAR.map((r,i)=>{const x=r[3]*(i?1+bonus:1);w+=x;return x;});let r=Math.random()*w,ra=0;for(;ra<3;ra++){if(r<ws[ra])break;r-=ws[ra];}const pool=PETS.filter(p=>p[3]===ra);return pool[Math.floor(Math.random()*pool.length)];}
-function petGive(p){S.pets=S.pets||{};const o=S.pets[p[0]]||(S.pets[p[0]]={l:0,n:0});let up=false;if(!o.l){o.l=1;o.n=0;up=true;}else if(o.l<PMAX){o.n++;if(o.n>=o.l){o.n-=o.l;o.l++;up=true;}}return {neu:o.l===1&&up,up,l:o.l};}
-function petBossDrop(){if(riffBest()<PET_UNL||Math.random()>.2+.03*labL('tier'))return;const p=petRoll();const r=petGive(p);save();toast((r.neu?'Neues Meerestier: ':'')+p[1]+' '+p[2]+(r.neu?'':r.up?' – Stufe '+r.l+'!':' +1')+'<br><small style="color:'+PRAR[p[3]][1]+'">'+PRAR[p[3]][0]+' · +'+Math.round(p[5]*100)+' % '+PBTXT[p[4]]+' je Stufe</small>',2200);}
+function petGive(p){S.pets=S.pets||{};const o=S.pets[p[0]]||(S.pets[p[0]]={l:0,n:0});let up=false;if(!o.l){o.l=1;o.n=0;up=true;}else if(o.l<PMAX){o.n++;if(o.n>=o.l){o.n-=o.l;o.l++;up=true;}}else{S.petF=S.petF||[0,0,0,0];S.petF[p[3]]++;return {neu:false,up:false,l:o.l,fu:true};}return {neu:o.l===1&&up,up,l:o.l};}
+function petFeed(id){const p=PETS.find(x=>x[0]===id),o=S.pets&&S.pets[id];S.petF=S.petF||[0,0,0,0];if(!p||!o||!o.l||o.l>=PMAX||!(S.petF[p[3]]>0))return;S.petF[p[3]]--;o.n++;if(o.n>=o.l){o.n-=o.l;o.l++;toast(p[1]+' '+p[2]+' – Stufe '+o.l+'!',1600);}save();}
+function petBossDrop(){if(riffBest()<PET_UNL)return;S.petP=(S.petP||0)+1;if(S.petP<40&&Math.random()>.2+.03*labL('tier'))return;S.petP=0;const p=petRoll();const r=petGive(p);save();toast((r.neu?'Neues Meerestier: ':'')+p[1]+' '+p[2]+(r.fu?' – MAX, +1 Futter':r.neu?'':r.up?' – Stufe '+r.l+'!':' +1')+'<br><small style="color:'+PRAR[p[3]][1]+'">'+PRAR[p[3]][0]+' · +'+Math.round(p[5]*100)+' % '+PBTXT[p[4]]+' je Stufe</small>',2200);}
 const expSlots=()=>{const b=riffBest();return (b>=150?3:b>=80?2:1)+labL('expslot');};
 function expBusy(){const s=new Set();for(const e of (S.exp||[]))if(e)for(const id of e.crew)s.add(id);return s;}
 function expCrew(){const busy=expBusy();return PETS.map(p=>p[0]).filter(id=>petL(id)>0&&!busy.has(id)).sort((a,b)=>petPow(b)-petPow(a)).slice(0,3);}
@@ -2182,9 +2184,9 @@ function expHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Expeditionen �
     else h+='<div class="rrow"><span class="ric">⛵</span><div class="rtx"><b>Expedition '+(i+1)+' frei</b><small>'+(crew.length?'Crew: '+crew.map(id=>PETS.find(p=>p[0]===id)[1]).join(' '):'Keine freien Tiere – Tiere bekommst du von Bossen.')+'</small></div>'+(crew.length?'<div class="expbt">'+EXPD.map(([hh,lb])=>'<button class="pillbtn" data-exs="'+i+'" data-h="'+hh+'">'+lb+'</button>').join('')+'</div>':'')+'</div>';}
   return h+'</div>';}
 function petsHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Meerestiere findest du ab Stufe '+PET_UNL+' bei Bossen und auf Expeditionen.</p>';
-  const n=PETS.filter(p=>petL(p[0])).length;let h='<p class="lnote">'+n+' / '+PETS.length+' gefunden. Bosse (20 %) und Expeditionen bringen Tiere. Doppelte heben die Stufe – jede Stufe verstärkt den Bonus.</p><div class="petgrid">';
+  const n=PETS.filter(p=>petL(p[0])).length;let h='<p class="lnote">'+n+' / '+PETS.length+' gefunden. Bosse (20 %, spätestens jeder 40.) und Expeditionen bringen Tiere. Doppelte heben die Stufe. Funde über MAX werden zu Futter für Tiere gleicher Seltenheit.</p>'+((S.petF||[]).some(x=>x>0)?'<p class="lnote pfl">🍤 Futter: '+PRAR.map((R,i)=>(S.petF[i]||0)?'<b style="color:'+R[1]+'">'+R[0]+' '+S.petF[i]+'</b>':'').filter(Boolean).join(' · ')+'</p>':'')+'<div class="petgrid">';
   for(const p of PETS){const l=petL(p[0]),o=S.pets&&S.pets[p[0]],R=PRAR[p[3]];
-    h+='<div class="petc'+(l?'':' lock')+'" style="--pc:'+R[1]+'"><span class="pi">'+(l?p[1]:'❔')+'</span><b>'+(l?p[2]:'???')+'</b><small style="color:'+R[1]+'">'+R[0]+'</small>'+(l?'<small>+'+Math.round(p[5]*l*1000)/10+' % '+PBTXT[p[4]]+'</small><div class="pl">Stufe '+l+(l<PMAX?' · '+(o.n||0)+'/'+l:' · MAX')+'</div>':'')+'</div>';}
+    h+='<div class="petc'+(l?'':' lock')+'" style="--pc:'+R[1]+'"><span class="pi">'+(l?p[1]:'❔')+'</span><b>'+(l?p[2]:'???')+'</b><small style="color:'+R[1]+'">'+R[0]+'</small>'+(l?'<small>+'+Math.round(p[5]*l*1000)/10+' % '+PBTXT[p[4]]+'</small><div class="pl">Stufe '+l+(l<PMAX?' · '+(o.n||0)+'/'+l:' · MAX')+'</div>'+(l<PMAX&&S.petF&&S.petF[p[3]]>0?'<button class="pillbtn pfeed" data-pf="'+p[0]+'">🍤 Füttern</button>':''):'')+'</div>';}
   return h+'</div>';}
 
 /* ===== v0.44 Forschungs-Labor ===== */
@@ -2216,18 +2218,19 @@ function riffModal(tab){if(tab)riffTab=tab;S.riff=S.riff||{};const box=$('box'),
   let tabs='<div class="rztabs">';for(const i of ZORDER){const op=riffZOpen(i),done=RIFF.every(r=>RFz(i,r[0])>=RMAX);tabs+='<button class="rzt'+(i===z?' on':'')+(op?'':' lk')+'" data-rz="'+i+'">'+(op?ZONES[i].n+(done?' ✓':''):'🔒 '+ZONES[i].n)+'</button>';}tabs+='</div>';
   let h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">Mein Riff</h2>'+rseg()+tabs+'<div class="rscene'+(zl?' zl':'')+'"><canvas id="riffCv"></canvas>'+(zl?zlock:scene?'':'<span class="rempty">Noch leer – bau dein erstes Riffteil!</span>')+'</div>'
    +'<div class="apct"><div class="abar"><i style="width:'+pc+'%"></i></div><b class="o">'+pc+' %</b></div><p class="lnote">Ozean gerettet: alle 10 Riffe zusammen. Jedes Biom hat sein eigenes Riff – die Boni zählen zusammen und bleiben auch nach einem Vermächtnis.</p><div class="lscroll"><div class="rlist">';
-  for(const [k,ic,n,fx,un0] of RIFF){const un=riffUn(z,un0),l=RFz(z,k),lock=b<un||zl,mx=l>=RMAX,c=riffCost(k,l,z);
+  for(const [k,ic,n,fx,un0] of RIFF){const un=riffUn(z,un0),l=RFz(z,k),lock=b<un||zl,mx=l>=RMAX,c=riffCost(k,l,z),gt=riffGate(z,un0,l),gl=!mx&&b<gt;
     h+='<div class="rrow'+(lock?' lock':'')+'" data-rk="'+k+'"><span class="ric">'+(lock&&!zl?'🔒':ic)+'</span><div class="rtx"><b>'+n+'</b><small>'+(lock&&!zl?'Ab Stufe '+un:fx+' je Stufe')+'</small><div class="rdots">'+Array.from({length:RMAX},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div>'
-     +(zl?'<span class="rzl">🔒</span>':lock?'':mx?'<span class="rmax">MAX</span>':'<button class="pillbtn'+(S.coins>=c?' pri':'')+'" data-rf="'+k+'"'+(S.coins>=c?'':' disabled')+'>🪙 '+fmt(c)+'</button>')+'</div>';}
+     +(zl?'<span class="rzl">🔒</span>':lock?'':mx?'<span class="rmax">MAX</span>':gl?'<span class="rgate">🔒 Stufe '+gt+'</span>':'<button class="pillbtn'+(S.coins>=c?' pri':'')+'" data-rf="'+k+'"'+(S.coins>=c?'':' disabled')+'>🪙 '+fmt(c)+'</button>')+'</div>';}
   h+='</div></div>';  if(riffTab!=='riff')h='<button class="xbtn" id="rfClose" aria-label="Schließen">✕</button><h2 class="o atitle">'+(riffTab==='exp'?'Expeditionen':'Meerestiere')+'</h2>'+rseg()+'<div class="lscroll">'+(riffTab==='exp'?expHtml():petsHtml())+'</div>';const sc=box.querySelector('.lscroll'),st=sc&&box.dataset.tab==='riff'?sc.scrollTop:0;box.innerHTML=h;box.dataset.tab='riff';m.classList.add('show');const sc2=box.querySelector('.lscroll');if(sc2)sc2.scrollTop=st;{const cv=$('riffCv');if(cv){riffDraw(cv,performance.now()/1000);riffLoop();}}
   $('rfClose').onclick=()=>{box.dataset.tab='';closeSheet();};
   box.querySelectorAll('[data-rt]').forEach(bt=>bt.onclick=()=>riffModal(bt.dataset.rt));
+  box.querySelectorAll('[data-pf]').forEach(bt=>bt.onclick=()=>{petFeed(bt.dataset.pf);sfx('lvl');riffModal('pets');});
   box.querySelectorAll('[data-exs]').forEach(bt=>bt.onclick=()=>{expStart(+bt.dataset.exs,+bt.dataset.h);sfx('lvl');riffModal('exp');});
   box.querySelectorAll('[data-exc]').forEach(bt=>bt.onclick=()=>expClaim(+bt.dataset.exc));
   clearInterval(riffTick);if(riffTab==='exp')riffTick=setInterval(()=>{if(!$('modal').classList.contains('show')||riffTab!=='exp'||box.dataset.tab!=='riff'){clearInterval(riffTick);return;}riffModal('exp');},15000);
   box.querySelectorAll('[data-rz]').forEach(bt=>bt.onclick=()=>{riffZ=+bt.dataset.rz;riffNew=null;riffModal();});
   {const on=box.querySelector('.rzt.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});}
-  box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX||!riffZOpen(z))return;S.coins-=c;riffSet(z,k,l+1);riffNew={k,i:Math.min(4,l),t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+(l+1)+'<br><small>'+ZONES[z].n+' · Ozean gerettet: '+riffPct()+' %</small>',1800);});}
+  box.querySelectorAll('[data-rf]').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.rf,l=RFz(z,k),c=riffCost(k,l,z);if(S.coins<c||l>=RMAX||!riffZOpen(z)||riffBest()<riffGate(z,RIFF.find(x=>x[0]===k)[4],l))return;S.coins-=c;riffSet(z,k,l+1);riffNew={k,i:Math.min(4,l),t:performance.now()/1000};save();ui(true);sfx('lvl');riffModal();buyFlash('.rrow[data-rk="'+k+'"]');toast(RIFF.find(r=>r[0]===k)[2]+' Stufe '+(l+1)+'<br><small>'+ZONES[z].n+' · Ozean gerettet: '+riffPct()+' %</small>',1800);});}
 /* ===== Skin-Sammlung (v3.45) ===== */
 const SKIN_FREE=true; // Testphase: alle Skins frei. Später false = nur gekaufte Skins.
 // 30 epische Panzer-Skins – Zeichenroutinen (Einheiten wie turtleArtG, Panzer ca. x3..32, y2..20)
@@ -2722,7 +2725,7 @@ const ABS={
 var pz=null;const AB_MIN={panzer:180};const pzGold=()=>!!(pz&&pz.t<pz.au);
 const abLv=id=>S.ab[id]||0;
 const slotCost=()=>Math.max(30,pearlsFor(120));const AB_RS={disco:50,abfuhr:60,krake:80,moewe:100,selfie:120,wal:150,panzer:180};const abCost=id=>AB_RS[id]?Math.max(ABS[id].cost,pearlsFor(AB_RS[id])):ABS[id].cost;
-const abUp=l=>Math.max(5,Math.ceil(pearlsFor(25*(l+1))*.5));
+const ABMAX=25,abUp=l=>{const b=Math.max(5,Math.ceil(pearlsFor(25*(Math.min(l,9)+1))*.5));return l<9?b:Math.max(b,Math.ceil(pearlsFor(riffBest())*.02*Math.pow(1.35,l-9)));};
 const abDmg=(id,m)=>shotDmg()*m*(1+.35*(abLv(id)-1))*(1+.04*RF('kraken'));
 
 /* ================= Welt ================= */
@@ -3180,7 +3183,7 @@ function jumpTo(){const st=startStage();if(S.stage>=st)return;clearField();S.sta
 const rocketOff=()=>rocket?-(TY+20)*Math.sin(Math.min(1,rocket.t/1.4)*Math.PI):0;
 function activate(slot){
   const id=S.eqAb[slot];if(!id||(S.power||0)<1||dead||rocket||abCD>0||(id==='panzer'&&pz))return;
-  S.power=Math.max(0,S.power-1);abCD=5;S.st.abil++;sfx('ability');const L=abLv(id),A=ABS[id];
+  S.power=Math.max(0,S.power-1);abCD=5;S.st.abil++;sfx('ability');const L=Math.min(10,abLv(id)),A=ABS[id];
   texts.push({x:W/2,y:H*.4,s:A.n+'!',abil:true,l:1.4,a:0});shake(.3,2);
   if(id==='rocket')rocket={t:0,hit:new Set()};
   if(id==='disco')discoT=5+L*.5;
@@ -3816,7 +3819,7 @@ function legacyModal(tab){
       let btns='';
       if(!l&&(S.best||0)<(AB_MIN[id]||0))btns='<button class="ubtn" disabled><span>🔒</span><em>Stufe '+AB_MIN[id]+'</em></button>';
       else if(!l)btns='<button class="ubtn abBuy" data-ab="'+id+'"'+(S.pearls>=abCost(id)?'':' disabled')+'><span>Kaufen</span><em>'+P+fmt(abCost(id))+'</em></button>';
-      else{const full=S.eqAb.length>=S.slots&&S.slots>1;btns='<div class="bcol">'+(eq?'<button class="pillbtn abEq on" data-ab="'+id+'">✓ Platz '+(S.eqAb.indexOf(id)+1)+'</button>':full?'<div class="slotpick"><button class="pillbtn abEq" data-ab="'+id+'" data-sl="0">→ 1</button><button class="pillbtn abEq" data-ab="'+id+'" data-sl="1">→ 2</button></div>':'<button class="pillbtn abEq" data-ab="'+id+'">Ausrüsten</button>')+(l<10?'<button class="pillbtn abUp" data-ab="'+id+'"'+(S.pearls>=abUp(l)?'':' disabled')+'>Lv+ '+P+fmt(abUp(l))+'</button>':'<span class="maxl">Max</span>')+'</div>';}
+      else{const full=S.eqAb.length>=S.slots&&S.slots>1;btns='<div class="bcol">'+(eq?'<button class="pillbtn abEq on" data-ab="'+id+'">✓ Platz '+(S.eqAb.indexOf(id)+1)+'</button>':full?'<div class="slotpick"><button class="pillbtn abEq" data-ab="'+id+'" data-sl="0">→ 1</button><button class="pillbtn abEq" data-ab="'+id+'" data-sl="1">→ 2</button></div>':'<button class="pillbtn abEq" data-ab="'+id+'">Ausrüsten</button>')+(l<ABMAX?'<button class="pillbtn abUp" data-ab="'+id+'"'+(S.pearls>=abUp(l)?'':' disabled')+'>Lv+ '+P+fmt(abUp(l))+'</button>':'<span class="maxl">Max</span>')+'</div>';}
       h+='<div class="bcard ab2'+(eq?' eq':'')+'"><div class="bic"><img src="'+AB_URL[id]+'" alt="">'+(l?'<span class="lvb">Lv '+l+'</span>':'')+'</div><div class="bt tog" data-a="'+id+'"><b>'+A.n+'</b><small>'+(op?A.d+(l>1?' Stärke +'+(l-1)*35+' %.':''):(l?'Tippen für Details':'Noch nicht freigeschaltet · Tippen für Details'))+'</small>'+(op?'<small class="quote">'+A.q+'</small>':'')+'</div>'+btns+'</div>';}
   }
   h+='</div>';
@@ -3831,7 +3834,7 @@ function legacyModal(tab){
   if($('jump'))$('jump').onclick=()=>{closeSheet();jumpTo();};
   if($('slotBuy'))$('slotBuy').onclick=()=>{const sc=slotCost();if(S.pearls<sc)return;S.pearls-=sc;S.slots=2;save();ui(true);legacyModal();sfx('buy');buyFlash(null,1);};
   box.querySelectorAll('.abBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,A=ABS[id];const ac=abCost(id);if(S.pearls<ac||(S.best||0)<(AB_MIN[id]||0))return;S.pearls-=ac;S.ab[id]=1;if(S.eqAb.length<S.slots)S.eqAb.push(id);save();ui(true);legacyModal();sfx('buy');buyFlash('[data-ab="'+id+'"]',1);});
-  box.querySelectorAll('.abUp').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,c=abUp(abLv(id));if(S.pearls<c)return;S.pearls-=c;S.ab[id]++;save();ui(true);legacyModal();sfx('buy');buyFlash('.abUp[data-ab="'+id+'"]',1);});
+  box.querySelectorAll('.abUp').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,c=abUp(abLv(id));if(S.pearls<c||abLv(id)>=ABMAX)return;S.pearls-=c;S.ab[id]++;save();ui(true);legacyModal();sfx('buy');buyFlash('.abUp[data-ab="'+id+'"]',1);});
   box.querySelectorAll('.abEq').forEach(b=>b.onclick=()=>{const id=b.dataset.ab;if(b.dataset.sl!=null&&!S.eqAb.includes(id))S.eqAb[+b.dataset.sl]=id;else if(S.eqAb.includes(id))S.eqAb=S.eqAb.filter(x=>x!==id);else if(S.eqAb.length<S.slots)S.eqAb.push(id);else S.eqAb[S.eqAb.length-1]=id;save();ui(true);legacyModal();});
   $('legClose').onclick=closeSheet;
   box.querySelectorAll('.skBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,c=skCost(id),k=SK[id];if((S.stars||0)<c||(k.max&&skL(id)>=k.max))return;S.stars-=c;S.sk[id]=skL(id)+1;save();ui(true);legacyModal();});
@@ -3977,7 +3980,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.57</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.58</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
