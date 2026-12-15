@@ -16,11 +16,12 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.66</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.67</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
 ## Technik-Hinweise
+- Tempo-Balancing v0.67: `LD/LH` = 1,12 je Level (Kosten 1,15), Müll-Leben `GK` ab 400 stärker (1000: 1,055). Einmalige Umrechnung alter L.dmg/L.hp (`S.m67`). Ziel: ca. 20 Std. bis Stufe 1000.
 - Spielzustand `S`, Speicher-Key `turtleRescue_v1`, Spielstand-Slots `KEY+'_slot'+n`.
 - `STORE=true`: Entwicklermodus ist aus.
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.

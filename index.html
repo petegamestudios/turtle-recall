@@ -2660,12 +2660,12 @@ const SLN=3,SLK=n=>KEY+'_slot'+n,SMK=KEY+'_meta';let SMETA={act:1,names:{}};
 try{const m=JSON.parse(localStorage.getItem(SMK)||'null');if(m&&m.act)SMETA=Object.assign({names:{}},m);else{const cur=localStorage.getItem(KEY);if(cur)localStorage.setItem(SLK(1),cur);localStorage.setItem(SMK,JSON.stringify(SMETA));}}catch(e){}
 const slotData=n=>{try{return JSON.parse(localStorage.getItem(SLK(n))||'null');}catch(e){return null;}};
 function slotSwitch(n,data){try{SMETA.act=n;localStorage.setItem(SMK,JSON.stringify(SMETA));if(data){const raw=JSON.stringify(data);localStorage.setItem(SLK(n),raw);localStorage.setItem(KEY,raw);}else{const d=localStorage.getItem(SLK(n));if(d)localStorage.setItem(KEY,d);else localStorage.removeItem(KEY);}}catch(e){}window.__devExit=true;location.reload();}
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S=Object.assign(def(),d);const l=d.lv||{};S.lv={dmg:l.dmg||0,rate:Math.min(40,l.rate||0),coin:l.coin||0,armor:l.armor||0};S.L=Object.assign(def().L,d.L||{});if(!d.runBest)S.runBest=S.stage;S.eq=Object.assign(def().eq,d.eq||{});S.inv=Array.isArray(d.inv)?d.inv:[];S.st=Object.assign(def().st,d.st||{});S.ach=d.ach||{};S.sk=d.sk||{};}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S=Object.assign(def(),d);const l=d.lv||{};S.lv={dmg:l.dmg||0,rate:Math.min(40,l.rate||0),coin:l.coin||0,armor:l.armor||0};S.L=Object.assign(def().L,d.L||{});if(!d.m67){for(const k of ['dmg','hp']){const v=S.L[k]||0;if(v)S.L[k]=Math.round(v*Math.log(1.15)/Math.log(1.12));}}S.m67=1;if(!d.runBest)S.runBest=S.stage;S.eq=Object.assign(def().eq,d.eq||{});S.inv=Array.isArray(d.inv)?d.inv:[];S.st=Object.assign(def().st,d.st||{});S.ach=d.ach||{};S.sk=d.sk||{};}}catch(e){}
 function save(){if(window.__devExit)return;S.last=Date.now();try{const raw=JSON.stringify(S);localStorage.setItem(KEY,raw);if(!(typeof DEV!=='undefined'&&DEV&&DEV.on))localStorage.setItem(SLK(SMETA.act),raw);}catch(e){}}
 const SUF=['','K','M','B','T'];const sufOf=e=>e<5?SUF[e]:String.fromCharCode(97+Math.floor((e-5)/26)%26)+String.fromCharCode(97+(e-5)%26);
 const fmt=n=>{if(!isFinite(n))return '∞';if(n<0)return '-'+fmt(-n);if(n<10&&n%1)return (Math.floor(n*10)/10).toFixed(1).replace('.',',');if(n<1000)return String(Math.floor(n));if(n>=1e6&&typeof S!=='undefined'&&S&&S.snd&&S.snd.sci){const ex=Math.floor(Math.log10(n));let m=n/Math.pow(10,ex);if(m>=9.995){m=1;}return (Math.floor(m*100)/100).toFixed(2).replace('.',',')+'e'+ex;}let e=Math.floor(Math.log10(n)/3);let v=n/Math.pow(1000,e);if(v>=999.5){v/=1000;e++;}return (v<10?(Math.floor(v*100)/100).toFixed(2):v<100?(Math.floor(v*10)/10).toFixed(1):Math.floor(v)).toString().replace('.',',')+sufOf(e);};
 const dec=(v,d=2)=>v.toFixed(d).replace('.',',');
-const GK=[[1,1.2],[40,1.2],[100,1.12],[200,1.09],[400,1.065],[1000,1.05]];
+const GK=[[1,1.2],[40,1.2],[100,1.12],[200,1.09],[400,1.068],[1000,1.055]];
 const LNG=(()=>{const a=new Float64Array(5002);let acc=0;for(let st=2;st<=5001;st++){let f=GK[GK.length-1][1];for(let i=1;i<GK.length;i++)if(st<=GK[i][0]){const [x0,f0]=GK[i-1],[x1,f1]=GK[i],t=(st-x0)/(x1-x0);f=Math.exp(Math.log(f0)+(Math.log(f1)-Math.log(f0))*t);break;}acc+=Math.log(f);a[st]=acc;}return a;})();
 const lnG=st=>st<=1?0:st<=5001?LNG[st]:LNG[5001]+(st-5001)*Math.log(1.05);
 const KPS=45,TRASHM=.2,TRASHR=.25;
@@ -2674,7 +2674,7 @@ const LOWEND=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.har
 let blindT=0,combo=0,comboT=0,comboShow=0,comboPop=0,chainB=0;
 const hpFor=st=>Math.ceil(3*Math.exp(lnG(st))+st*2);
 const reward=st=>Math.ceil(hpFor(st)*.22);
-const LD=(l=S.L.dmg)=>Math.pow(1.15,l)*(1+.04*RF('koralle'))*(1+.02*RF('nest'))*(1+petB('dmg')+petB('all'))*(1+.05*labL('dmg')),LH=(l=S.L.hp)=>Math.pow(1.15,l)*(1+.04*RF('muschel'))*(1+.02*RF('nest'))*(1+petB('hp')+petB('all'))*(1+.05*labL('hp')),LC=(l=S.L.coin)=>Math.pow(1.12,l)*(1+.04*RF('seegras'))*(1+.02*RF('nest'))*(1+petB('coin')+petB('all'))*(1+.05*labL('coin'));
+const LD=(l=S.L.dmg)=>Math.pow(1.12,l)*(1+.04*RF('koralle'))*(1+.02*RF('nest'))*(1+petB('dmg')+petB('all'))*(1+.05*labL('dmg')),LH=(l=S.L.hp)=>Math.pow(1.12,l)*(1+.04*RF('muschel'))*(1+.02*RF('nest'))*(1+petB('hp')+petB('all'))*(1+.05*labL('hp')),LC=(l=S.L.coin)=>Math.pow(1.12,l)*(1+.04*RF('seegras'))*(1+.02*RF('nest'))*(1+petB('coin')+petB('all'))*(1+.05*labL('coin'));
 const shotDmg=(l=S.lv.dmg)=>.44*(1+.6*l)*Math.pow(2,Math.floor(l/25))*LD()*S.eq.w.dm*AWM(S.eq.w.leg)*wsD(S.eq.w.man)*(albumDone('w')?1.05:1)*(legOf('s')==='wikinger'&&S.hp<maxHP()*.3?2:1)*Math.pow(1.25,skL('kraft'))*(1+.01*achN());
 const tapDmg=()=>shotDmg()*.25+1;
 const rate=(l=S.lv.rate)=>(1+.072*l)*S.eq.w.rm*wsR(S.eq.w.man)*Math.pow(1.05,S.L.rate||0)*(hasLeg('kaffee')&&time-cafT<6?1+(.06+.02*AW('kaffee'))*caf:1)*(pzGold()?1.5:1);
@@ -4041,7 +4041,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.66</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.67</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
