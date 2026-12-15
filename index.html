@@ -3007,10 +3007,11 @@ function theEnd(){pauseOn=true;const d=document.createElement('div');d.id='theen
 function cineStop(){const c=$('cine');c.className='';cineT=0;cineWait=false;if(cineEnd){const f=cineEnd;cineEnd=null;f();}}
 for(const [id,d] of [['rollL',-1],['rollR',1]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();doRoll(d);});
 $('cine').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();cineStop();});
-function bossIntro(k,zone){sfx('stinger');musStart();const c=$('cine'),nm=bossName(k,zoneOf(S.stage));c.querySelector('.kind').textContent=trial?(trial.mode==='tsu'?'PRÜFUNG II · FINALE':'PRÜFUNG '+trial.T.id+(trial.order.length>1?' · '+(trial.idx+1)+'/'+trial.order.length:'')):k==='teppich'?'ENDBOSS':zone?'ZONEN-BOSS':'BOSS';const n=c.querySelector('.nm');n.textContent=nm[0].toUpperCase();n.style.fontSize=Math.min(50,Math.floor(560/nm[0].length))+'px';c.querySelector('.sub').textContent=nm[1];
+const fastRun=()=>!trial&&!!S.prevBest&&S.stage<S.prevBest;
+function bossIntro(k,zone){sfx('stinger');musStart();if(fastRun()){bossIntroOld(k,zone);return;}const c=$('cine'),nm=bossName(k,zoneOf(S.stage));c.querySelector('.kind').textContent=trial?(trial.mode==='tsu'?'PRÜFUNG II · FINALE':'PRÜFUNG '+trial.T.id+(trial.order.length>1?' · '+(trial.idx+1)+'/'+trial.order.length:'')):k==='teppich'?'ENDBOSS':zone?'ZONEN-BOSS':'BOSS';const n=c.querySelector('.nm');n.textContent=nm[0].toUpperCase();n.style.fontSize=Math.min(50,Math.floor(560/nm[0].length))+'px';c.querySelector('.sub').textContent=nm[1];
   c.className='on';cineWait=true;cineEnd=null;setTimeout(()=>{if(cineWait)cineFreeze();},2500);}
 let cineWait=false;function cineFreeze(){cineWait=false;const c=$('cine');if(!c.classList.contains('on'))return;c.classList.add('fz');cineT=1.6;shake(.25,2);}
-function bossOutro(){const c=$('cine');c.querySelector('.stamp').textContent=pick(['ENTSORGT!','AB IN DIE TONNE!','RECYCELT!','PFAND EINGELÖST!','SPERRMÜLL!','MÜLL RAUS!','FACHGERECHT ENTSORGT!']);
+function bossOutro(){if(fastRun()){musStop(true);return;}const c=$('cine');c.querySelector('.stamp').textContent=pick(['ENTSORGT!','AB IN DIE TONNE!','RECYCELT!','PFAND EINGELÖST!','SPERRMÜLL!','MÜLL RAUS!','FACHGERECHT ENTSORGT!']);
   slowT=.7;musStop(true);setTimeout(()=>{c.className='on st';cineT=1.1;shake(.3,3);sfx('stamp');},500);}
 function bossIntroOld(k,zone){const b=$('zoneBanner'),nm=bossName(k,zoneOf(S.stage));b.className='boss';b.innerHTML='<b>'+(zone?'Zonen-Boss':'Boss')+'</b><span style="font-size:'+(nm[0].length>22?28:nm[0].length>15?34:44)+'px">'+nm[0].toUpperCase()+'</span><i>'+nm[1]+'</i>';void b.offsetWidth;b.classList.add('show');}
 function target(){let low=null,boss=null;
@@ -3413,7 +3414,7 @@ function update(dt){
     const tp=tipPos(i),a=aim(tg,tp),mx=tp.x+face*Math.cos(a)*10,my=tp.y+Math.sin(a)*10;xRec[i]=.07;const lw=w.leg||'',xn=(xN[i]=(xN[i]||0)+1),bd=shotDmg()*w.dm/S.eq.w.dm*AWM(w.leg)/AWM(S.eq.w.leg)*wsD(w.man)/wsD(S.eq.w.man);
     if(lw==='shotgun'){const ts=[tg,...enemies.filter(q=>q!==tg&&!q.dead&&q.y>-q.h/2).sort((a,b)=>b.y-a.y)].slice(0,3);while(ts.length<3)ts.push(tg);for(const t2 of ts)shots.push({x:mx,y:my,tg:t2,d:bd*(.6+.1*AW('shotgun')),el:w.el||null,man:w.man,lg:lw});}
     else{let el=w.el||null,el2=w.el2||null;if(lw==='regen'){const ks=Object.keys(ELS);el=pick(ks);el2=Math.random()<.3+.2*AW('regen')?pick(ks.filter(x=>x!==el)):null;}
-      const rk=lw==='rudi'&&xn%(8-AW('rudi'))===0;shots.push({x:mx,y:my,tg,d:bd*(rk?8+2*AW('rudi'):1)*(lw==='schnecke'?3+AW('schnecke'):1),el,el2,man:w.man,nadel:lw==='nadel'&&xn%5===0,rk,bn:lw==='bumerang'?2+AW('bumerang'):Wm.bounce?1:0,bm:lw==='bumerang'?.6+.1*AW('bumerang'):.35,lg:lw});
+      const rk=lw==='rudi'&&xn%(8-AW('rudi'))===0;shots.push({x:mx,y:my,tg,d:bd*(rk?8+2*AW('rudi'):1)*(lw==='schnecke'?3+AW('schnecke'):1),el,el2,man:w.man,nadel:lw==='nadel'&&xn%5===0,rk,bn:lw==='bumerang'?2+AW('bumerang'):(WMAN[w.man]||{}).bounce?1:0,bm:lw==='bumerang'?.6+.1*AW('bumerang'):.35,lg:lw});
       if(rk)texts.push({x:mx,y:my-6,s:'RAKETE!',sfx:true,col:'#ff7a3a',rot:rnd(-.2,.2),l:.6,a:0});
       if(lw==='dj'&&xn%4===0){shotLeg='dj';for(const o of enemies.slice())if(!o.dead&&o.y>-o.h/2){zaps.push({x1:mx,y1:my,x2:o.x+o.w/2,y2:o.y+o.h/2,l:.2});hit(o,bd*(.3+.15*AW('dj')),false,null,false,'strom');}shotLeg=null;texts.push({x:mx,y:my-10,s:'BEAT-DROP!',sfx:true,col:'#ffe14a',rot:rnd(-.2,.2),l:.7,a:0});}}flashes.push({x:mx,y:my,r:6,l:.08,m:.08,col:w.el?ELS[w.el].glow:'180,240,255'});}}}
   for(const b of shots){shotLeg=b.lg===undefined?null:b.lg;
@@ -4040,7 +4041,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.65</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.66</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'

@@ -16,7 +16,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.65</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.66</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -26,7 +26,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen. Punkte `riffZCan()`, „Alles kaufen“ `riffPlan(z)` (nur offenes Biom, günstigstes zuerst). Level-Schwelle `riffGate()` = Freischaltstufe + `RGATE`(80, Riff komplett vor Stufe 1000 = Endboss, danach Endlos-Modus) × Level.
-- Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`. Tester-Skins: Serie `tester` in `ASKINS`, nur per Code (`SKCODES` = FNV-Hash → Skin-ID, `skRedeem()`, `S.codes`), Code-Feld in Album > Skins. Skin-Flags: `bw` (Schildkröte schwarz-weiß, `tbw()/grayOf()`), `rc` (Glanzfarbe), Text-Skins in `SKTXT` werden beim Blick nach links gespiegelt gerendert (`SKFLIP`). Lexy-Code: LEXY-W7K3. Sprüche-Schalter `S.snd.quip` / `quipOn()`. PC: E/F = Fähigkeit 1/2.
+- Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`. Tester-Skins: Serie `tester` in `ASKINS`, nur per Code (`SKCODES` = FNV-Hash → Skin-ID, `skRedeem()`, `S.codes`), Code-Feld in Album > Skins. Skin-Flags: `bw` (Schildkröte schwarz-weiß, `tbw()/grayOf()`), `rc` (Glanzfarbe), Text-Skins in `SKTXT` werden beim Blick nach links gespiegelt gerendert (`SKFLIP`). Lexy-Code: LEXY-W7K3. Zeitraffer ⏩×3 nach Vermächtnis bis `S.prevBest` (`fastRun()`): ohne Boss-Bildschirme. Sprüche-Schalter `S.snd.quip` / `quipOn()`. PC: E/F = Fähigkeit 1/2.
 - Fähigkeiten `ABS` (Perlen-Shop), Preis über `AB_RS`, Mindeststufe `AB_MIN`. Max-Level `ABMAX`=25 (Preis ab Lv 10 nach Perlen-Ertrag, Dauer/Anzahl-Effekte gedeckelt bei Lv 10). Effekte: Ringe `abR`/`abRing()`, Herzen `abH`, `LQn()` halbiert Partikel bei schwachen Geräten. Meister Panzerbart: `pz` / `pzGold()` / `drawMaster`.
 - Erwachen legendärer Waffen: `S.aw[leg]` (0–3 Sterne, dauerhaft, übersteht Sintflut), `AW()/AWM()/awDup()/awCost()/awaken()`, Duplikate = `S.album[leg]-1` (Nachbauen zählt nicht), ab Stufe `AWMIN=250`. Perlenpreis `awCost()` = max(alt, Perlen-Ertrag × 0,5/1,5/5).
 - Werkstatt (Reiter Waffen/Panzer, `wsTab`): `S.ws={lv:{hersteller},scrap}`, Panzer `wsH/wsRg/wsRed/wsCo`, `sRed()` (bleibt bei Sintflut), `wsL/wsD/wsR/wsJam/wsCost`, Schrott von Bossen (`addScrap`) und Waffenverkauf (`sellGain`, `scrapOf`), Fenster `wsModal()`, Knopf `wsBtn` ab Stufe 30.
