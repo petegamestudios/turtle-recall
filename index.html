@@ -3845,7 +3845,7 @@ function legacyModal(tab){
   const box=$('box'),p=legPearls(),P='<img src="'+PEARLICON+'" alt="">';
   $('modal').classList.add('sheet');
   let h='<img class="ancestor" src="'+ancestorURL()+'" alt=""><button class="xbtn" id="legClose" aria-label="Schließen">✕</button>';
-  h+='<div class="rcard"><img src="'+PEARLICON+'" alt=""><div class="rt"><span>Vermächtnis-Belohnung</span><b class="o">+'+fmt(p)+'</b><small>'+(p>0?'erreicht: Stufe '+S.runBest+' · Start war '+runStart():'Perlen gibt es für Fortschritt über deine Startstufe '+runStart()+' hinaus')+'</small></div>'+
+  h+='<div class="rcard"><img src="'+PEARLICON+'" alt=""><div class="rt"><span>Vermächtnis-Belohnung</span><b class="o">+'+fmt(p)+'</b><small>'+(p>0?'Rekord: Stufe '+Math.max(S.bestEver||0,S.runBest||0,S.best||0):'Perlen gibt es für Fortschritt über deine Startstufe '+runStart()+' hinaus')+'</small></div>'+
     '<button class="bigbtn gold" id="legGo"'+(p>0?'':' disabled')+'>Neustart</button></div>';
   h+='<div class="sbar"><div class="seg"><button class="'+(legTab==='boni'?'sel':'')+'" data-lt="boni">Boni</button><button class="'+(legTab==='ab'?'sel':'')+'" data-lt="ab">Fähigkeiten</button><button class="'+(legTab==='flut'?'sel':'')+'" data-lt="flut">Flut</button><button class="'+(legTab==='lab'?'sel':'')+'" data-lt="lab">Labor</button></div><div class="ppill">'+P+'<b>'+fmt(S.pearls)+'</b></div></div><div class="lscroll">';
   if(legTab==='boni'){
@@ -3982,7 +3982,7 @@ function statsModal(tab){
     const tm=st.time>=3600?Math.floor(st.time/3600)+' Std. '+Math.floor(st.time%3600/60)+' Min.':Math.floor(st.time/60)+' Min.';
     h+='<p class="lnote">Gezählt seit Spielbeginn.</p>';
     h+=grp('mull','Müll zerstört: '+fmt(tot),Object.keys(names).map(k=>row(names[k],fmt(st.kills[k]||0))).join('')+row('Boss-Dosen',fmt(st.minions)));
-    h+=grp('allg','Allgemein',row('Bosse besiegt',fmt(st.bosses))+row('Spielzeit',tm)+row('Münzen verdient',fmt(st.coins))+row('Höchster Treffer',fmt(st.maxHit))+row('Tipps',fmt(S.taps||0))+row('Fähigkeiten eingesetzt',fmt(st.abil))+row('K.o.s',fmt(st.deaths))+row('Vermächtnisse',fmt(S.runs)));
+    h+=grp('allg','Allgemein',row('Höchste Stufe (Rekord)',String(Math.max(S.bestEver||0,S.runBest||0,S.best||0)))+row('Bosse besiegt',fmt(st.bosses))+row('Spielzeit',tm)+row('Münzen verdient',fmt(st.coins))+row('Höchster Treffer',fmt(st.maxHit))+row('Tipps',fmt(S.taps||0))+row('Fähigkeiten eingesetzt',fmt(st.abil))+row('K.o.s',fmt(st.deaths))+row('Vermächtnisse',fmt(S.runs)));
     {const bs=S.bstat||{},ks=Object.keys(bs).map(Number).sort((a,b)=>a-b);const tr=S.tries||{};
       h+=grp('bs','Bosskämpfe ('+ks.length+')',row('Ohne Treffer besiegt',fmt(S.st.noHit||0))+row('Perfekte Ausweicher',fmt(S.st.perfect||0))+row('Beim ersten Versuch',fmt(S.st.firstTry||0))+(ks.length?ks.map(k=>{const b=bs[k];return row('<small>Stufe '+k+'</small><br>'+(b.n||'Boss'),(b.w?'✔ '+b.w+'×':'✘')+' · '+(tr[k]||0)+' † · '+(b.best?b.best+' s':'–'));}).join(''):'<p class="lnote">Noch keine Bosskämpfe.</p>'));}
     h+=grp('pf','Pfandbons & Beute',row('Pfandbons gesammelt',fmt(st.bons))+row('Pfandbons verfallen',fmt(st.bonsW))+RAR.map((R,i)=>row('<span style="color:'+R.c+'">'+R.sym+' '+R.n+'</span> gefunden',fmt(st.loot[i]||0))).join(''));
@@ -4040,7 +4040,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.64</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.65</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
