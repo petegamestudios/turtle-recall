@@ -16,7 +16,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.69</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.70</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -24,6 +24,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Tempo-Balancing v0.67: `LD/LH` = 1,12 je Level (Kosten 1,15), Müll-Leben `GK` ab 400 stärker (1000: 1,055). Einmalige Umrechnung alter L.dmg/L.hp (`S.m67`). Ziel: ca. 20 Std. bis Stufe 1000.
 - Prüfungen v0.68: `trialDps(boss)` mit Nemesis, Krits, Legendär (×1,3), Fähigkeiten (×1,2); Boss-Sekunden 38–60; in Prüfungen Zäh und Panzer-Schutz halb, Bosse 20 % schneller, Tsunami 25 % dichter. Bestzeiten einmalig zurückgesetzt (`S.m68`).
 - Pause v0.69: `pauseSet(on)` mit Banner `#pbar` statt Fenster (Kaufen geht weiter), automatisch nach Neustart und Flut. Sterne `starsFor` ×2, nach Flut ⏩×3 bis halber alter Rekord (`S.prevBest`).
+- Kauf-Multiplikator: `MULTS`=[1,5,10,25,100,MAX], Auswahl-Knopf mit Aufklapp-Menü in `#mult`, Wahl in localStorage `trMult`.
 - Spielzustand `S`, Speicher-Key `turtleRescue_v1`, Spielstand-Slots `KEY+'_slot'+n`.
 - `STORE=true`: Entwicklermodus ist aus.
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.

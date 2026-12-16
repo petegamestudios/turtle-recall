@@ -645,6 +645,7 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 .acard small.awp{color:#8a6420;font-weight:700}
 .acard .awBtn{min-height:34px;font-size:13px!important;margin-top:3px;display:flex;align-items:center;gap:3px;white-space:nowrap;padding:6px 8px!important;background:#ffc93c!important;color:#3a2410!important}.acard .awBtn img{width:13px;height:13px}
 .aws{color:#ffc93c}
+#mult{position:relative}#mult .mbtn i{font-style:normal;font-size:10px;opacity:.8}#mult .mpop{position:absolute;bottom:calc(100% + 8px);right:0;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:14px;background:rgba(14,26,40,.97);border:2px solid #3b4556;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:8;min-width:64px}#mult .mpop[hidden]{display:none}#mult .mpop .pillbtn{width:100%;justify-content:center}
 #pbar{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:14px;background:rgba(10,22,36,.92);border:2px solid #2ec4b6;box-shadow:0 4px 16px rgba(0,0,0,.4);white-space:nowrap}#pbar b{color:#fff;font:15px 'Lilita One',sans-serif;letter-spacing:.5px}#pbar small{color:#9fb0c4;font:600 11px system-ui,sans-serif}#pbar button{border:0;border-radius:10px;background:#ffd23f;color:#1b1b1b;font:700 14px system-ui,sans-serif;padding:7px 12px;cursor:pointer}.ftip{display:block;color:#ffd23f!important;margin-top:2px}
 @media (max-width:380px){#pbar small{display:none}}
 .rdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ec4b6;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 2px rgba(8,24,42,.9)}.pillbtn.rall{display:block;width:100%;margin:0 0 8px;padding:10px!important;font-size:14px!important}
@@ -2721,7 +2722,7 @@ const UPS=[
 ];
 for(const u of UPS)u.val=()=>u.nv(S.lv[u.id]);
 const cost=(u,l)=>Math.ceil(u.base*.9*Math.pow(u.g,l));
-const MULTS=[1,'MAX'];let multSel=0;
+const MULTS=[1,5,10,25,100,'MAX'];let multSel=0;
 function buyInfo(u){const l=S.lv[u.id],want=MULTS[multSel];let n=0,tot=0;
   while(l+n<u.max&&n<1000){const cc=cost(u,l+n);if(want==='MAX'){if(tot+cc>S.coins)break;}else if(n>=want)break;tot+=cc;n++;}
   if(want==='MAX'&&n===0&&l<u.max)tot=cost(u,l);
@@ -3675,8 +3676,12 @@ if(curse('fog')&&bossOn()){const fx0=(TX+21)*K,fy0=(TY+10)*K,fg=f.createRadialGr
 /* ================= Oberfläche ================= */
 const dots=$('dots');
 const multBox=$('mult');
-MULTS.forEach((m,i)=>{const b=document.createElement('button');b.className='pillbtn'+(i===0?' sel':'');b.textContent=m==='MAX'?'Max':'x'+m;
-  b.onclick=()=>{multSel=i;[...multBox.children].forEach((x,j)=>x.classList.toggle('sel',j===i));ui(true);};multBox.appendChild(b);});
+{const ml=m=>m==='MAX'?'Max':'x'+m;try{const v=+(localStorage.getItem('trMult')||0);if(v>=0&&v<MULTS.length)multSel=v;}catch(e){}
+  const mb=document.createElement('button');mb.className='pillbtn sel mbtn';mb.innerHTML=ml(MULTS[multSel])+' <i>▴</i>';multBox.appendChild(mb);
+  const pop=document.createElement('div');pop.className='mpop';pop.hidden=true;
+  MULTS.forEach((m,i)=>{const b=document.createElement('button');b.className='pillbtn'+(i===multSel?' sel':'');b.textContent=ml(m);b.onclick=e=>{e.stopPropagation();multSel=i;try{localStorage.setItem('trMult',i);}catch(e2){}[...pop.children].forEach((x,j)=>x.classList.toggle('sel',j===i));mb.innerHTML=ml(m)+' <i>▴</i>';pop.hidden=true;sfx('click');ui(true);};pop.appendChild(b);});
+  multBox.appendChild(pop);mb.onclick=e=>{e.stopPropagation();pop.hidden=!pop.hidden;sfx('click');};
+  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!multBox.contains(e.target))pop.hidden=true;},true);}
 const autoBtn=document.createElement('button');autoBtn.className='pillbtn autob';autoBtn.textContent='Auto';autoBtn.onclick=()=>{S.autoBuy=S.autoBuy===false;save();ui(true);toast(S.autoBuy?'Autopilot an<br><small>Upgrades werden automatisch gekauft</small>':'Autopilot aus<br><small>Du kaufst wieder selbst</small>',1500);};multBox.parentNode.insertBefore(autoBtn,multBox);
 const cardEls={};
 for(const u of UPS){
@@ -4046,7 +4051,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.69</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.70</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
