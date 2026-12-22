@@ -13,11 +13,11 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 ## Dateien
 - `index.html` – das komplette Spiel (eine Datei, Canvas + HTML/CSS/JS, alle Grafiken im Code gezeichnet).
 - `sw.js` – Service Worker, **bei jedem Update `CACHE='turtle-recall-vX.XX'` erhöhen**.
-- `vo/` – Stimme von Meister Panzerbart (MP3, im Service Worker gespeichert).
+- `vo/` – Stimme und Musik für Intro/Endszene (MP3, im Service Worker gespeichert).
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.73</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.74</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -30,7 +30,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `STORE=true`: Entwicklermodus ist aus.
 - Grafik v0.71: `farScene(z,Z)` (ferne Kulissen, in `BGF` eingebacken), `softBlur()` statt `ctx.filter` (Safari), `drawLight()` (Strahlen, Leuchten, Teilchen in einem 1/6-Canvas), `shellLight()`. Nichts davon zusätzlich pro Bild zeichnen (Leistung).
 - Album > Skins: Karten nur für offene Serien, Bilder werden nach und nach gezeichnet (`data-pv`). Titel passen sich mit `bnFit()` an. Zeitraffer gilt nicht in Prüfungen. `window.__save` für den Service-Worker-Block.
-- Intro/Endszene v0.73: `story('intro'|'end',nochmal)`, Texte und Zeiten in `STX` (Sekunden der Aufnahme), Szenen in `SC`, Musik `STM`. Stimme „Reinhardt Ego“ (ElevenLabs, eleven_v4) als `vo/intro.mp3` und `vo/end.mp3`, Lautstärke 0.46 in `speak()`. Intro nur bei neuem Spielstand (`S.si`), Ende über `theEnd()` nach Boss 1000, beides in Menü > Hilfe. `stRun()` wartet am iPhone auf die Tonfreigabe. CSS-Klasse `.stbar` (nicht `.sbar`, die gehört dem Album).
+- Intro/Endszene v0.74 (Anime-Stil): `story('intro'|'end',nochmal)`, Texte und Zeiten in `STX` (Sekunden der Aufnahme), Szenen in `SC`, Anime-Mittel `slam/focus/streak/burst2/aura/panel/eyes/still`. Dateien `STV`: Stimme „Reinhardt Ego“ `vo/intro.mp3`, `vo/end.mp3` (Lautstärke 0.46 in `speak()`), Musik `vo/m-intro.mp3`, `vo/m-end.mp3` (Eleven Music, 70 bpm, auf die Szenenzeit geschnitten; `mplay()` senkt sie beim Sprechen). **Szenenzeiten `d` nie ohne neuen Musikschnitt ändern.** Tondateien liegen im Service Worker in einem eigenen Speicher `turtle-recall-ton`, der Updates überlebt: **geänderte Datei = neuer Dateiname** (in `STV` und `sw.js`). Intro nur bei neuem Spielstand (`S.si`), Ende über `theEnd()` nach Boss 1000, beides in Menü > Hilfe. `stRun()` wartet am iPhone auf die Tonfreigabe. CSS-Klasse `.stbar` (nicht `.sbar`, die gehört dem Album). Keine schnellen Blitze (max. 3 je Sekunde).
 - Tutorial v0.72: `TUT` (Bereich, Stufe `st`, Bedingung `c`, Text `t`, Schritte `s` = [Öffnen, Selektor, Hinweis]), gesehen in `S.tut`. `tutTick()` zeigt Karten nur in ruhigen Momenten (kein Boss, Prüfung, Zeitraffer, Fenster), mind. 45 s Abstand. Schalter `S.snd.tut`, Nachlesen in `helpModal()`. **Neue Spielbereiche immer auch in `TUT` eintragen.**
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
