@@ -662,6 +662,16 @@ html.sz-t #app{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(0,0,0,.5
 .mit.mseg{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:default}.mseg2{display:flex;gap:2px;background:rgba(255,255,255,.07);border-radius:9px;padding:2px;flex:none}.mseg2 button{font:700 11.5px system-ui,sans-serif;color:#9fb6c9;background:none;border:0;border-radius:7px;padding:5px 8px}.mseg2 button.on{background:#2ec4b6;color:#062a28}
 html.cb .cmp.up{color:var(--cbup)!important}html.cb .cmp.dn{color:var(--cbdn)!important}
 .mit.mseg .mseg2 button{padding:5px 6px}
+#tut{position:fixed;inset:0;z-index:60;display:none;font-family:system-ui,sans-serif}#tut.on{display:block}#tut.tcd{background:rgba(2,10,20,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.tbx{background:#0f1c2b;border:2px solid #2ec4b6;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.55);color:#e8eef4;text-align:left}
+#tut.tcd .tbx{width:100%;max-width:350px;padding:16px;animation:tutin .22s ease-out}
+@keyframes tutin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.tth{display:flex;align-items:center;gap:12px;margin-bottom:10px}.tth>img{width:84px;flex:none}.tth small{display:block;color:#2ec4b6;font:800 12px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}.tth b{display:block;font:400 25px/1.1 "Bangers","Lilita One",sans-serif;letter-spacing:1px;color:#ffd23f}
+.tbx p{margin:0 0 12px;font:500 15px/1.45 system-ui,sans-serif}.tbx .tn{display:block;margin-top:10px;color:#8aa3ba;font:600 12px system-ui,sans-serif;text-align:center}
+.tbr{display:flex;gap:8px}.tbr button{flex:1;min-height:46px;border:0;border-radius:12px;font:700 15px system-ui,sans-serif;cursor:pointer;background:rgba(255,255,255,.09);color:#e8eef4}.tbr button.pri{background:#ffd23f;color:#14161c;flex:1.5}#tut.arm button{pointer-events:none}
+.thole{position:absolute;border-radius:16px;border:3px solid #2ec4b6;box-shadow:0 0 0 9999px rgba(2,10,20,.76);animation:tuth 1.1s ease-in-out infinite;cursor:pointer}@keyframes tuth{50%{border-color:#c8fff8}}
+#tut.tour .tbx{position:absolute;width:min(340px,calc(100vw - 24px));padding:12px 14px}#tut.tour .tbx p{margin-bottom:10px}#tut.tour .tbr button{min-height:42px}#tut.tour .tbr i{flex:1;align-self:center;font:700 12px system-ui,sans-serif;color:#8aa3ba}
+.hph em{transition:transform .15s}.hph.op em{transform:rotate(90deg)}.hph.lk{opacity:.55;cursor:default}.hph.lk em{font-size:13px}.hpb{padding:0 12px 12px;border-bottom:1px solid rgba(255,255,255,.06);font:500 14px/1.45 system-ui,sans-serif;color:#c6d3df}.hpb[hidden]{display:none}.hpb p{margin:0 0 10px!important;font:inherit!important;color:inherit!important;text-align:left}.hpb .pillbtn{width:100%;margin:0!important;min-height:42px}
 </style>
 </head>
 <body>
@@ -1879,7 +1889,8 @@ function sndRows(){const o=SND(),w=S.wake!==false;return '<div class="mgr">'
   +'<button class="mit" data-sw="musOn">🎵 Musik<span class="msw'+(o.musOn?' on':'')+'"></span></button><div class="mvol'+(o.musOn?'':' hid')+'" data-v="musOn"><input type="range" min="0" max="1" step="0.05" value="'+o.mus+'" data-r="mus" aria-label="Musik-Lautstärke"></div>'
   +'<button class="mit" data-sw="sfxOn">💥 Effekte<span class="msw'+(o.sfxOn?' on':'')+'"></span></button><div class="mvol'+(o.sfxOn?'':' hid')+'" data-v="sfxOn"><input type="range" min="0" max="1" step="0.05" value="'+o.sfx+'" data-r="sfx" aria-label="Effekt-Lautstärke"></div>'
   +'<button class="mit" data-sw="wake">☀️ Bildschirm anlassen<span class="msw'+(w?' on':'')+'"></span></button>'
-  +'<button class="mit" data-o="quip">💬 Sprüche & Sprechblasen<span class="msw'+(opt('quip',true)?' on':'')+'"></span></button>'   +'<button class="mit" data-o="shake">📳 Bildschirm-Wackeln<span class="msw'+(opt('shake',true)?' on':'')+'"></span></button>'
+  +'<button class="mit" data-o="quip">💬 Sprüche & Sprechblasen<span class="msw'+(opt('quip',true)?' on':'')+'"></span></button>'   +'<button class="mit" data-o="tut">🎓 Tutorial-Hinweise<span class="msw'+(opt('tut',true)?' on':'')+'"></span></button>'
+  +'<button class="mit" data-o="shake">📳 Bildschirm-Wackeln<span class="msw'+(opt('shake',true)?' on':'')+'"></span></button>'
   +(CAN_VIB?'<button class="mit" data-o="vib">📲 Vibration<span class="msw'+(opt('vib',true)?' on':'')+'"></span></button>':'')
   +'<div class="mit mseg"><span>🔢 Schadenszahlen</span><span class="mseg2">'+['Normal','Wenig','Aus'].map((l,i)=>'<button data-dn="'+i+'" class="'+((o.dmgN||0)===i?'on':'')+'">'+l+'</button>').join('')+'</span></div>'
   +'<div class="mit mseg"><span>👁️ Farbsehen</span><span class="mseg2">'+[['','Normal'],['rg','Rot-Grün'],['by','Blau-Gelb']].map(([v,l])=>'<button data-cb="'+v+'" class="'+((o.cb||'')===v?'on':'')+'">'+l+'</button>').join('')+'</span></div>'+'<div class="mit mseg"><span>🧮 Zahlen</span><span class="mseg2">'+[['1,2aa',false],['1,2e15',true]].map(([l,v])=>'<button data-sci="'+(v?1:0)+'" class="'+(!!o.sci===v?'on':'')+'">'+l+'</button>').join('')+'</span></div></div>';}
@@ -2089,7 +2100,7 @@ const A0=()=>ART;
 const UNL=[['riff',15,'riffBtn','Mein Riff','Baue dein Riff aus – dauerhafte Boni und das große Ziel: den Ozean retten.'],['goal',3,'goalBtn','Ziele','Erfülle kleine Aufgaben für Belohnungen.'],['loot',5,'lootBtn','Beute','Bosse lassen Waffen und Panzer fallen – leg sie hier an.'],['alb',10,'albBtn','Album','Sammle jede legendäre Waffe und jeden Boss.'],['ws',30,'wsBtn','Werkstatt','Bosse lassen Schrott fallen. Werte damit die Waffen-Hersteller auf.'],['leg',20,'legBtn','Perlen-Shop','Hier kaufst du dauerhafte Boni, Fähigkeiten und startest dein Vermächtnis.']];
 function unlCheck(silent){S.unl=S.unl||{};const b=Math.max(S.best||1,S.stage||1);let first=!S.unlInit;
   for(const [k,st,id,n,d] of UNL){const got=S.unl[k]||b>=st||(k==='loot'&&S.inv&&S.inv.length>0)||(k==='ab'&&S.eqAb&&S.eqAb.length>0);
-    if(got&&!S.unl[k]){S.unl[k]=1;if(!first&&!silent)setTimeout(()=>toast('🔓 Neu: '+n+'<br><small>'+d+'</small>',3600),600);}
+    if(got&&!S.unl[k]){S.unl[k]=1;if(!first&&!silent&&!tutWant())setTimeout(()=>toast('🔓 Neu: '+n+'<br><small>'+d+'</small>',3600),600);}
     const el=$(id);if(el){const on=!!S.unl[k];if(el._u!==on){el._u=on;el.style.display=on?'':'none';if(on&&!first&&!silent){el.classList.add('unlpop');setTimeout(()=>el.classList.remove('unlpop'),2600);}}}}
   if(first){S.unlInit=1;}}
 
@@ -2110,7 +2121,7 @@ function dailyModal(){S.daily=S.daily||{last:'',n:0};const y=new Date();y.setDat
   h+='</div><div class="mbtns" style="margin-top:12px"><button class="pillbtn pri" id="dGet">Abholen</button></div>';
   box.innerHTML=h;m.classList.add('show','mnu');
   $('dGet').onclick=()=>{const txt=DAILY[day-1][2]();S.daily={last:ymd(new Date()),n:day};save();ui(true);sfx('daily');m.classList.remove('show','mnu');shake(.2,1.5);for(let i=0;i<3;i++)burst(W/2,H/2,['#ffd23f','#fff0a0','#ffffff'],14,55,-10);toast('Tag '+day+' abgeholt!<br><small>'+txt+'</small>',2800);};}
-setInterval(()=>{try{if(splashOn||dead||$('modal').classList.contains('show')||document.getElementById('intro'))return;if((S.best||1)<3)return;if(dailyDue())dailyModal();}catch(e){}},1500);
+setInterval(()=>{try{if(splashOn||dead||tutOn||$('modal').classList.contains('show')||document.getElementById('intro'))return;if((S.best||1)<3)return;if(dailyDue())dailyModal();}catch(e){}},1500);
 
 /* v3.59 Kauf-Feedback */
 function buyFlash(sel,pearl){requestAnimationFrame(()=>{const box=$('box');let el=sel&&box.querySelector(sel);if(el){el.classList.remove('bflash');void el.offsetWidth;el.classList.add('bflash');for(let i=0;i<10;i++){const sp=document.createElement('i');sp.className='bspark';sp.style.left=(Math.random()*100)+'%';sp.style.top=(Math.random()*100)+'%';sp.style.animationDelay=(Math.random()*.25)+'s';el.appendChild(sp);setTimeout(()=>sp.remove(),900);}}
@@ -4100,7 +4111,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.71</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.72</b></div></div>'
   +'<div class="mgl">Ton &amp; Anzeige</div>'+sndRows()
   +'<div class="mgl">Spiel</div><div class="mgr"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSaver">🔋 Akku sparen<span class="msw'+(S.saver?' on':'')+'"></span></button></div>'
   +'<div class="mgl">Daten</div><div class="mgr"><button class="mit" id="mSave">💾 Spielstände<em>›</em></button><button class="mit red" id="mDel">🗑 Spielstand löschen<em>›</em></button></div>'
@@ -4109,11 +4120,80 @@ function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$(
   const close=()=>{m.classList.remove('show','mnu');};
   $('mClose').onclick=close;
   $('mStat').onclick=()=>{m.classList.remove('mnu');statsModal();};
-  $('mHelp').onclick=()=>{m.classList.remove('mnu');bossHelp();};
+  $('mHelp').onclick=()=>helpModal();
   $('mSaver').onclick=()=>{S.saver=!S.saver;ADECO=null;$('mSaver').querySelector('.msw').classList.toggle('on',S.saver);save();sfx('click');toast(S.saver?'Akku sparen an<br><small>30 Bilder/s, weniger Effekte</small>':'Akku sparen aus',1400);};
   $('mSave').onclick=()=>{slotsModal();};
   $('mDel').onclick=()=>{m.classList.remove('mnu');modal('Spielstand löschen?','Der aktive Spielstand startet neu – auch Perlen und Vermächtnis-Boni gehen verloren. Andere Speicherplätze bleiben erhalten.',[['Abbrechen'],['Ja, löschen',()=>{S=def();S.hp=maxHP();clearField();dead=false;try{localStorage.removeItem(KEY);}catch(e){}save();ui(true);}]]);};
   let vt=0,vl=0;$('verTap').onclick=()=>{const n=performance.now();vt=n-vl<700?vt+1:1;vl=n;if(STORE)return;if(vt>=5){vt=0;close();closeSheet();devEnter();}else if(vt>=3)toast((5-vt)+'× noch …',600);};}
+/* ================= v0.72 Tutorial für neue Bereiche ================= */
+const TUT=[
+ {k:'goal',ic:'✅',n:'Ziele',st:3,t:'Jeden Tag warten drei kleine Aufgaben auf dich. Dazu kommen Erfolge, die dauerhaft Schaden bringen. Beides gibt Perlen.',
+  s:[[0,'#goalBtn','Hier findest du deine Ziele.'],[()=>goalsModal('tag'),'#box .bcard','Ist ein Balken voll, tippe auf „Abholen“. Unter „Erfolge“ liegen die großen Ziele.']]},
+ {k:'loot',ic:'🎁',n:'Beute',st:5,c:()=>S.inv.length>0||riffBest()>=10,t:'Bosse und Truhen lassen Waffen und Panzer fallen. Leg das beste Teil an. Schlechtere werden auf Wunsch automatisch verkauft.',
+  s:[[0,'#lootBtn','Eine Zahl am Knopf heißt: Es gibt neue Beute.'],[()=>lootModal('w'),'#box .ilist','Hier liegt dein Rucksack. Bessere Teile legst du mit einem Tipp an.']]},
+ {k:'ab',ic:'🚀',n:'Fähigkeiten',st:6,c:()=>(S.power||0)>=1&&(S.eqAb||[]).length>0,t:'Pfandbons laden deine Power auf. Ist sie voll, zündest du deine Fähigkeit. Bis zu 3 Ladungen kannst du aufheben, am besten für Bosse.',
+  s:[[0,'#abBox .ab','Tippe hier, um deine Fähigkeit zu zünden. Neue Fähigkeiten gibt es ab Stufe 20 im Perlen-Shop.']]},
+ {k:'alb',ic:'📕',n:'Album',st:10,t:'Hier siehst du, welche legendären Waffen, Panzer und Bosse du schon hast. Eine volle Seite gibt einen dauerhaften Bonus. Auch deine Skins findest du hier.',
+  s:[[0,'#albBtn','Das ist dein Sammelalbum.'],[()=>albumModal('w'),'#box .seg','Oben wechselst du zwischen Waffen, Panzern, Bossen und Skins.']]},
+ {k:'riff',ic:'🪸',n:'Mein Riff',st:15,t:'Baue mit Münzen ein eigenes Riff. Jedes Teil gibt einen dauerhaften Bonus, der auch nach einem Neustart bleibt.',
+  s:[[0,'#riffBtn','Ein türkiser Punkt heißt: Du kannst etwas ausbauen.'],[()=>riffModal('riff'),'#rfAll,#box .rztabs','„Alles kaufen“ baut aus, was deine Münzen hergeben. Jedes Biom hat ein eigenes Riff.']]},
+ {k:'leg',ic:'🔮',n:'Perlen-Shop',st:20,t:'Perlen sind das Wertvollste im Ozean. Hier tauschst du sie gegen Boni, die für immer bleiben, und gegen neue Fähigkeiten.',
+  s:[[0,'#legBtn','Die Zahl zeigt deine Perlen.'],[()=>{legCat='kampf';legacyModal('boni');},'#box .lacc .bcard,#box .lacc','Hier gibst du deine Perlen aus. Mit Schaden und Leben machst du am Anfang nichts falsch.'],[()=>legacyModal('ab'),'#box .seg','Unter „Fähigkeiten“ kaufst du neue Spezialangriffe und rüstest sie aus.']]},
+ {k:'ws',ic:'🔧',n:'Werkstatt',st:30,t:'Bosse und verkaufte Waffen geben Schrott. Damit verbesserst du einen Hersteller, und alle seine Waffen oder Panzer werden stärker.',
+  s:[[0,'#wsBtn','Hier geht es zur Werkstatt.'],[()=>wsModal('w'),'#box .rrow','Ganz oben steht der Hersteller, dessen Waffe du gerade trägst. Fang mit ihm an.']]},
+ {k:'pets',ic:'🐬',n:'Meerestiere & Expeditionen',st:30,c:()=>PETS.some(p=>petL(p[0])>0),t:'Bosse lassen manchmal Meerestiere frei, die dir helfen. Schick sie auf Expeditionen, dann bringen sie Belohnungen mit, auch wenn das Spiel zu ist.',
+  s:[[0,'#riffBtn','Deine Tiere wohnen im Riff.'],[()=>riffModal('pets'),'#box .petc:not(.lock),#box .petgrid','Jedes gefundene Tier gibt einen Bonus. Findest du es noch einmal, steigt seine Stufe.'],[()=>riffModal('exp'),'#box .rlist .rrow,#box .lscroll','Wähle eine Dauer und schick deine Crew los. Je länger, desto mehr Beute.']]},
+ {k:'verm',ic:'🔁',n:'Vermächtnis',st:50,t:'Kommst du nicht mehr weiter, fang neu an. Münzen, Upgrades und Ausrüstung sind dann weg, dafür bekommst du Perlen. Mit denen geht es beim nächsten Mal deutlich weiter.',
+  s:[[0,'#legBtn','Das Vermächtnis startest du im Perlen-Shop.'],[()=>legacyModal('boni'),'#box .rcard','So viele Perlen bekommst du gerade. Lohnt es sich, tippe auf „Neustart“. Vorher ruhig noch ein paar Stufen schaffen.']]},
+ {k:'lab',ic:'🧪',n:'Labor',st:60,t:'Im Labor erforschst du dauerhafte Verbesserungen. Das kostet Perlen und Zeit, läuft aber weiter, wenn das Spiel zu ist.',
+  s:[[0,'#legBtn','Das Labor ist im Perlen-Shop.'],[()=>legacyModal('lab'),'#box .lscroll .bcard','Such dir eine Forschung aus. Am besten läuft immer eine.']]},
+ {k:'trial',ic:'⚔️',n:'Prüfungen',st:200,t:'Hier warten besonders harte Kämpfe. Die Gegner passen sich deiner Stärke an. Es gibt Perlen und Skins, die du nur hier bekommst.',
+  s:[[0,'#trlBtn','Hier geht es zu den Prüfungen.'],[()=>trialModal(),'#box .trc','Du darfst beliebig oft antreten. Belohnungen gibt es zweimal am Tag.']]},
+ {k:'flut',ic:'🌊',n:'Große Flut',st:200,t:'Die Große Flut ist der größte Neustart. Auch Perlen und Perlen-Boni gehen verloren, dafür bekommst du Seesterne für mächtige Boni, die immer bleiben.',
+  s:[[0,'#legBtn','Die Flut findest du im Perlen-Shop.'],[()=>legacyModal('flut'),'#box .rcard.flut','Hier steht, wie viele Seesterne du bekommst. Hab Geduld: Ab etwa 10 Sternen lohnt es sich.']]},
+ {k:'aw',ic:'⭐',n:'Erwachen',st:AWMIN,c:()=>Object.keys(S.album||{}).some(id=>LEGENDS[id]&&LEGENDS[id].k==='w'),t:'Legendäre Waffen können erwachen. Dafür brauchst du Duplikate und Perlen. Jeder Stern bringt mehr Schaden und stärkere Effekte, und er bleibt für immer.',
+  s:[[0,'#albBtn','Erweckt wird im Album.'],[()=>albumModal('w'),'#box .awBtn,#box .awp','Unter jeder Waffe siehst du, wie viele Duplikate noch fehlen.']]}];
+let tutOn=0,tutCalmN=0,tutNext=0,tutIv=0,tutWas=false,tutPV='';
+function tutWant(){return opt('tut',true);}
+const tutUn=T=>riffBest()>=T.st&&(!T.c||!!T.c()),tutImg=()=>tutPV||(tutPV=iconURL(29.5,27,drawMaster));
+function tutInit(){if(S.tut)return;S.tut={};if(riffBest()>=3||S.runs>0){for(const T of TUT)if(riffBest()>=T.st)S.tut[T.k]=1;S.tutN=1;}}
+function tutEl(){let t=$('tut');if(!t){t=document.createElement('div');t.id='tut';document.body.appendChild(t);}return t;}
+function tutHold(mode){const t=tutEl();if(!tutOn){tutWas=pauseOn;pauseOn=true;}tutOn=mode;t.className='on '+(mode===1?'tcd':'tour');return t;}
+function tutEnd(){clearInterval(tutIv);const t=$('tut');if(t){t.className='';t.innerHTML='';}if(tutOn){tutOn=0;pauseOn=tutWas;lt=performance.now();}tutNext=performance.now()+45000;tutCalmN=0;}
+function tutArm(t){t.classList.add('arm');setTimeout(()=>t.classList.remove('arm'),650);}
+function tutCard(T){const t=tutHold(1);sfx('daily');
+  t.innerHTML='<div class="tbx" role="dialog" aria-label="'+T.n+'"><div class="tth"><img src="'+tutImg()+'" alt=""><div><small>Neu freigeschaltet</small><b>'+T.n+'</b></div></div><p>'+T.t+'</p><div class="tbr"><button id="tutNo">Später</button><button id="tutYes" class="pri">Zeig mir</button></div><span class="tn">Nachlesen: Menü → Hilfe</span></div>';
+  tutArm(t);$('tutNo').onclick=()=>{S.tut[T.k]=1;save();tutEnd();};$('tutYes').onclick=()=>{S.tut[T.k]=1;save();tutTour(T);};}
+function tutTour(T){closeSheet();$('box').dataset.tab='';const t=tutHold(2);let i=-1;
+  const next=()=>{i++;if(i>=T.s.length){tutEnd();return;}const [op,sel,tx]=T.s[i],last=i===T.s.length-1;if(op)op();
+    t.innerHTML='<div class="thole"></div><div class="tbx"><p>'+tx+'</p><div class="tbr">'+(T.s.length>1?'<i>'+(i+1)+' / '+T.s.length+'</i>':'')+'<button class="pri" id="tutNx">'+(last?'Alles klar':'Weiter')+'</button></div></div>';
+    const ho=t.firstChild,bx=t.lastChild;let el=null,key='';for(const q of sel.split(',')){for(const e of document.querySelectorAll(q))if(e.offsetWidth){el=e;break;}if(el)break;}
+    if(el&&el.closest('.lscroll')&&!el.classList.contains('lscroll'))el.scrollIntoView({block:'nearest'});
+    const pos=()=>{const vw=innerWidth,vh=innerHeight;let r=el&&el.isConnected?el.getBoundingClientRect():null;
+      if(el&&!el.isConnected){for(const q of sel.split(',')){const e=document.querySelector(q);if(e&&e.offsetWidth){el=e;break;}}}
+      let x0=vw/2,y0=vh/2,x1=x0,y1=y0;if(r&&r.width){const sc=el.closest('.lscroll'),q=sc&&sc!==el?sc.getBoundingClientRect():{top:0,bottom:vh};x0=Math.max(4,r.left-5);x1=Math.min(vw-4,r.right+5);y0=Math.max(4,Math.max(r.top,q.top)-5);y1=Math.min(vh-4,Math.min(r.bottom,q.bottom)+5);}
+      const k=[x0,y0,x1,y1,vw,vh].map(Math.round).join();if(k===key)return;key=k;
+      const bh=bx.offsetHeight,bw=bx.offsetWidth;if(y1-y0>vh-bh-40)y1=Math.max(y0+60,vh-bh-32);
+      ho.style.cssText='left:'+x0+'px;top:'+y0+'px;width:'+(x1-x0)+'px;height:'+(y1-y0)+'px;border-width:'+(r&&r.width?3:0)+'px;border-radius:'+(el&&el.closest('.side,#abBox')?999:16)+'px';
+      let y=y1+12;if(y+bh>vh-10)y=y0-bh-12;if(y<10)y=vh-bh-14;bx.style.left=clamp((x0+x1)/2-bw/2,12,vw-bw-12)+'px';bx.style.top=y+'px';};
+    pos();clearInterval(tutIv);tutIv=setInterval(pos,90);tutArm(t);$('tutNx').onclick=next;ho.onclick=()=>{if(!t.classList.contains('arm')&&!last){sfx('click');next();}};};
+  next();}
+function tutTick(){if(splashOn||document.hidden||!S)return;tutInit();
+  if(!tutWant()){for(const T of TUT)if(!S.tut[T.k]&&tutUn(T))S.tut[T.k]=1;S.tutN=0;return;}
+  const pop=$('mult').querySelector('.mpop');
+  if(tutOn||pauseOn||dead||trial||((S.best||1)>=3&&dailyDue())||cineT>0||slowT>0||bossOn()||fastRun()||$('modal').classList.contains('show')||$('intro')||$('toast').classList.contains('show')||$('zoneBanner').classList.contains('boss')&&isBoss(S.stage)||(pop&&!pop.hidden)){tutCalmN=0;return;}
+  if(++tutCalmN<3)return;
+  if(S.tutN){S.tutN=0;save();toast('🎓 Neu: Erklärungen<br><small>Alles zum Nachlesen:<br>Menü → Hilfe</small>',4200);return;}
+  if(performance.now()<tutNext)return;const T=TUT.find(q=>!S.tut[q.k]&&tutUn(q));if(T)tutCard(T);}
+setInterval(tutTick,500);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tutOn)tutEnd();});
+addEventListener('keydown',e=>{if(!tutOn)return;e.stopPropagation();if(e.key==='Enter'||e.key===' '){e.preventDefault();const t=$('tut'),b=t&&t.querySelector('button.pri');if(b&&!t.classList.contains('arm')&&!e.repeat)b.click();}else if(e.key==='Escape')($('tutNo')||$('tutNx')).click();},true);
+function helpModal(){const m=$('modal'),box=$('box'),b=riffBest();m.classList.remove('sheet');
+  const row=(k,ic,n,t,lk,go)=>'<button class="mit hph'+(lk?' lk':'')+'" data-h="'+k+'">'+ic+' '+n+(lk?'<em>🔒 ab Stufe '+lk+'</em>':'<em>›</em>')+'</button>'+(lk?'':'<div class="hpb" hidden><p>'+t+'</p><button class="pillbtn" data-hg="'+k+'">'+go+'</button></div>');
+  box.innerHTML='<div class="mtop"><h2>HILFE</h2><button class="mx" id="hpClose" aria-label="Schließen">✕</button></div><div class="mgr">'+row('boss','👾','Bosskampf','Im Bosskampf musst du ausweichen: raus aus roten Zonen und durch Bodenwellen rollen. Knapp vor dem Treffer gerollt gibt es kurz doppelten Schaden.',0,'Alle Angriffe ansehen')+TUT.map(T=>row(T.k,T.ic,T.n,T.t,b>=T.st?0:T.st,'Zeig mir')).join('')+'</div>';
+  m.classList.add('show','mnu');box.scrollTop=0;$('hpClose').onclick=()=>m.classList.remove('show','mnu');
+  box.querySelectorAll('.hph:not(.lk)').forEach(h=>h.onclick=()=>{const o=h.nextElementSibling,was=o.hidden;box.querySelectorAll('.hpb').forEach(x=>x.hidden=true);box.querySelectorAll('.hph').forEach(x=>x.classList.remove('op'));if(was){o.hidden=false;h.classList.add('op');o.scrollIntoView({block:'nearest'});}});
+  box.querySelectorAll('[data-hg]').forEach(g=>g.onclick=()=>{const k=g.dataset.hg;if(k==='boss'){m.classList.remove('mnu');bossHelp();return;}if(trial||bossOn()||dead){toast('Erst den Kampf beenden',1400);return;}tutTour(TUT.find(T=>T.k===k));});}
 $('menuBtn').onclick=()=>menuModal();
 
 /* ================= Größe & Start ================= */

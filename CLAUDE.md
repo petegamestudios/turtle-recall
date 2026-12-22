@@ -16,7 +16,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.71</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.72</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -29,6 +29,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `STORE=true`: Entwicklermodus ist aus.
 - Grafik v0.71: `farScene(z,Z)` (ferne Kulissen, in `BGF` eingebacken), `softBlur()` statt `ctx.filter` (Safari), `drawLight()` (Strahlen, Leuchten, Teilchen in einem 1/6-Canvas), `shellLight()`. Nichts davon zusätzlich pro Bild zeichnen (Leistung).
 - Album > Skins: Karten nur für offene Serien, Bilder werden nach und nach gezeichnet (`data-pv`). Titel passen sich mit `bnFit()` an. Zeitraffer gilt nicht in Prüfungen. `window.__save` für den Service-Worker-Block.
+- Tutorial v0.72: `TUT` (Bereich, Stufe `st`, Bedingung `c`, Text `t`, Schritte `s` = [Öffnen, Selektor, Hinweis]), gesehen in `S.tut`. `tutTick()` zeigt Karten nur in ruhigen Momenten (kein Boss, Prüfung, Zeitraffer, Fenster), mind. 45 s Abstand. Schalter `S.snd.tut`, Nachlesen in `helpModal()`. **Neue Spielbereiche immer auch in `TUT` eintragen.**
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen. Punkte `riffZCan()`, „Alles kaufen“ `riffPlan(z)` (nur offenes Biom, günstigstes zuerst). Level-Schwelle `riffGate()` = Freischaltstufe + `RGATE`(80, Riff komplett vor Stufe 1000 = Endboss, danach Endlos-Modus) × Level.
