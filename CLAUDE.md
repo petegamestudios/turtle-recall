@@ -16,17 +16,19 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.70</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.71</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
 ## Technik-Hinweise
-- Tempo-Balancing v0.67: `LD/LH` = 1,12 je Level (Kosten 1,15), Müll-Leben `GK` ab 400 stärker (1000: 1,055). Einmalige Umrechnung alter L.dmg/L.hp (`S.m67`). Ziel: ca. 20 Std. bis Stufe 1000.
+- Tempo-Balancing v0.71: `LD/LH` = 1,14 je Level (v0.67 hatte 1,12, das staute sich bei Stufe 320; Umrechnung `S.m71`) (Kosten 1,15), Müll-Leben `GK` ab 400 stärker (1000: 1,055). Einmalige Umrechnung alter L.dmg/L.hp (`S.m67`). Ziel: ca. 20 Std. bis Stufe 1000.
 - Prüfungen v0.68: `trialDps(boss)` mit Nemesis, Krits, Legendär (×1,3), Fähigkeiten (×1,2); Boss-Sekunden 38–60; in Prüfungen Zäh und Panzer-Schutz halb, Bosse 20 % schneller, Tsunami 25 % dichter. Bestzeiten einmalig zurückgesetzt (`S.m68`).
 - Pause v0.69: `pauseSet(on)` mit Banner `#pbar` statt Fenster (Kaufen geht weiter), automatisch nach Neustart und Flut. Sterne `starsFor` ×2, nach Flut ⏩×3 bis halber alter Rekord (`S.prevBest`).
 - Kauf-Multiplikator: `MULTS`=[1,5,10,25,100,MAX], Auswahl-Knopf mit Aufklapp-Menü in `#mult`, Wahl in localStorage `trMult`.
 - Spielzustand `S`, Speicher-Key `turtleRescue_v1`, Spielstand-Slots `KEY+'_slot'+n`.
 - `STORE=true`: Entwicklermodus ist aus.
+- Grafik v0.71: `farScene(z,Z)` (ferne Kulissen, in `BGF` eingebacken), `softBlur()` statt `ctx.filter` (Safari), `drawLight()` (Strahlen, Leuchten, Teilchen in einem 1/6-Canvas), `shellLight()`. Nichts davon zusätzlich pro Bild zeichnen (Leistung).
+- Album > Skins: Karten nur für offene Serien, Bilder werden nach und nach gezeichnet (`data-pv`). Titel passen sich mit `bnFit()` an. Zeitraffer gilt nicht in Prüfungen. `window.__save` für den Service-Worker-Block.
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen. Punkte `riffZCan()`, „Alles kaufen“ `riffPlan(z)` (nur offenes Biom, günstigstes zuerst). Level-Schwelle `riffGate()` = Freischaltstufe + `RGATE`(80, Riff komplett vor Stufe 1000 = Endboss, danach Endlos-Modus) × Level.
