@@ -18,7 +18,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.86</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.87</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -37,6 +37,8 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Bildschirm-Bewegung v0.80: `camStep(dt)` läuft einmal je Bild in Echtzeit und glättet den Schwenk (`camV`, gelesen über `camX()`); Hintergrund-Animationen nutzen `bgT` statt `time`, damit sie bei ⏩×3 nicht schneller laufen. `calm()` = Schalter „Bildschirm-Bewegung“ (`S.snd.shake`) aus oder `fastRun()`: kein Wackeln, kein Schwenk. `shake(t,m)` klingt gleichmäßig ab, schwächere Stöße verlängern nichts.
 - Fähigkeiten-Grafik v0.79 (`ab2…`/`a2…`, Block vor `activate()`): Figuren als Vektor-Funktionen `a2opa/a2gull/a2phone/a2sub/a2whale/a2master/a2jelly`, zwischengespeichert über `a2spr()`; Symbole `a2ic` → `AB_URL` (32×32); Farbe je Fähigkeit `ABC`. Ablauf: `ab2Start(id)`, `ab2Upd(dt)`, `ab2Clear()`. Zeichnen: `ab2Back()` hinter, `ab2Front()` vor der Schildkröte, `ab2Fx()` auf der Leucht-Ebene, `ab2Rocket()` statt der Schildkröte. Teilchen: Comic-Wolken `a2puff()`, Einzelteile `a2bit()` (`A2BIT`: Feder, Pommes, Note, Herz …), Bodenrisse `abDe`. `ab2Dance()` lässt den Müll in der Disco tanzen. Nur Optik, Schaden/Dauer stehen weiter in `activate()`/`updateAbilities()`. `drawMaster()` nutzt dieselbe Figur (Geschichte, Tutorial).
 - **Zeichenstil ab v0.83 (von Patrick freigegeben, für alles Neue verbindlich):** flache Farben, zwei Schattenstufen, Licht von links oben, dicker Umriss außen und dünne Linien innen, keine Verläufe oder Fotostrukturen. Zubehör ist sichtbar befestigt und wirft Schatten, jeder Skin hat einen eigenen Gesichtsausdruck und ein Hauptmerkmal.
+- Gesten v0.87 (Block vor `TUT`): Fenster nach unten ziehen = `gzAll()` drückt ✕ bzw. „Abbrechen“, seitlich wischen = Reiter (`gzTabs()`) oder zurück (`.gback`), Kaufknopf halten = weiterkaufen (`gzKey()`, neue Kaufknöpfe dort und im Selektor eintragen), Beute doppelt tippen = anlegen, Beute halten = Schloss `it.lk` (`gwLk()`, max. `LKMAX` 12, in `keepIds()`). **Jede Geste braucht zusätzlich einen sichtbaren Knopf.** Kein Doppeltipp auf Kaufknöpfen, kein Verkaufen per Wischen.
+- Unterfenster v0.87: links `.mx.gback` (‹ zurück), rechts `.mx` (✕ alles zu). Der Kopf bleibt beim Scrollen stehen. **Neue Fenster immer mit nachgestellter iPhone-Statusleiste (59/34 px) testen**, `#modal`-Abstand nie ohne `env(safe-area-inset-*)` überschreiben.
 - Bilder v0.86 (Modul `NEU`, neuer Stil): Müll `MUL`, Bosse `BOS`, Strudel `VOR`/`VEY`, Marken-Waffen `GUN`, legendäre Waffen `LG[id](g,T)` (T = 0–2π, 24×18, 12 Bilder je Umlauf), legendäre Panzer `LSH`, Meister Panzerbart `MST` (56×50). `GGN` gibt es nicht mehr. `lg()/s2l()` liefern bei kleinen Formen harte Farbstufen statt Verläufe (Hintergründe behalten Verläufe). Neuer Müll/Boss/Waffe = Eintrag in der passenden Liste.
 - Symbole v0.85: `NEU.ICO` (24×24, Schlüssel = Emoji oder Name wie `coin`, `pearl`, `chest`), Bild über `NEU.ico('🔧')`. Emojis im Quelltext bleiben erlaubt: `emoFix()` ersetzt sie beim Einfügen in die Seite automatisch durch das gezeichnete Symbol (`<img class="emo">`). **Neues Emoji im Text = Eintrag in `ICO` nötig**, sonst erscheint das System-Emoji. Das Modul `NEU` steht deshalb ganz vorn, noch vor `IC`.
 - Zonen-Titel (`#zoneBanner.zn`) liegt zwischen den beiden Knopfspalten. App-Symbole in `icons/` zeigen die Schildkröte aus `baseTurtle()`.
@@ -56,7 +58,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Werkstatt (eine Liste je Marke): `S.ws={lv:{marke},scrap}`, Panzer `wsH/wsRg/wsRed/wsCo`, `sRed()` (bleibt bei Sintflut), `wsL/wsD/wsR/wsJam/wsCost`, Schrott von Bossen (`addScrap`) und Waffenverkauf (`sellGain`, `scrapOf`), Fenster `wsModal()`, Knopf `wsBtn` ab Stufe 30.
 - Meerestiere `PETS` / `S.pets`, Futter `S.petF[seltenheit]` (Funde über MAX, `petFeed()`), Pech-Sicherung `S.petP` (spätestens jeder 40. Boss), Expeditionen `S.exp`, Labor `LAB` / `S.lab`.
 - iOS 26 zeichnet bei Home-Bildschirm-Web-Apps einen Streifen unten nicht. **Keine eigene Höhenberechnung** (`#app` bleibt `position:fixed; top:0; bottom:0`), sonst wird die Upgrade-Leiste abgeschnitten.
-- Vor dem Push testen: Syntax (`node --check`), Bildschirmbreiten 375 und 393 px, keine JS-Fehler.
+- Vor dem Push testen: Syntax (`node --check`), Bildschirmbreiten 375 und 393 px, keine JS-Fehler, Statusleiste oben 59 px und unten 34 px nachgestellt.
 
 ## Offen / später
 - Play Store als TWA (PWABuilder), Paket-ID `com.petegamestudios.turtlerecall`, geschlossener Test mit 12+ Testern über 14 Tage.
