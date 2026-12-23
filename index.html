@@ -740,6 +740,7 @@ html{font-synthesis-weight:none;-webkit-font-synthesis-weight:none}
 .tip.mg{text-align:center}.mgh{display:block;color:#ff9a2a;font-size:19px;font-weight:400}.mgi{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 6px}.mgi span{width:70px;height:58px;border-radius:13px;background:#0a1828;border:2px solid #34475a;display:grid;place-items:center}.mgi span.r{border-color:#ff9a2a}.mgi img{width:56px;height:46px;object-fit:contain}.mgi i{font:700 20px system-ui,sans-serif;color:#8ea3b6}
 .mgs{font:700 20px system-ui,sans-serif;color:#8ea3b6}.mgs em{font-style:normal}.mgs b{color:#ffc93c}.gw .mg p{margin:6px 0 4px;font:500 14.5px/1.4 system-ui,sans-serif;color:#dbe6ef}.gw .mg p b{color:#fff}.mg small{font:500 12.5px system-ui,sans-serif;color:#a9c0d4}
 .gw .tcp{margin:8px 0 0;font:600 13.5px system-ui,sans-serif;color:#c4d4e2}.tcp b{color:#ffc93c;letter-spacing:1px}.tlk.mgb{border-color:#2ec4b6;color:#8af0e4}
+.gs.inset img{transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -2015,7 +2016,8 @@ const SCRAPICON=NEU.ico('scrap'),WSICON=NEU.ico('🔧');
 const gold=(g,y0,y1)=>lg(g,y0,y1,'#fff0a0','#d99a10');
 function drawGun(g,k){(NEU.GUN[k]||NEU.GUN.std)(g);}
 /* Panzer-Symbol 18×17: Marke, Legendär oder std */
-function drawShellIcon(g,k){g.save();g.scale(.5,.5);g.translate(0,10.4);g.beginPath();g.rect(-3,-12,44,36.6);g.clip();gpShell(g,k);g.restore();}
+const SHB={rucksack:[-8.2,35],airbag:[-3.6,36.8],igel:[-1.6,36.4],rente:[0,44.6],wikinger:[0,46.8],bling:[0,40.4]};
+function drawShellIcon(g,k){const [a,b]=SHB[k]||[0,36],f=36/(b-a);g.save();g.scale(.5*f,.5*f);g.translate(-a,34/f-23.6);g.beginPath();g.rect(a-1,-12,b-a+2,36.6);g.clip();gpShell(g,k);g.restore();}
 /* Meister Panzerbart: Figur in a2master */
 function drawMaster(g){g.save();g.scale(.52,.52);g.translate(1,.6);a2master(g);g.restore();}
 const IC={};for(const k of ['coin','pearl','heart','flag','arrow','fin','boss','tap','dmg','rate','armor','coins','chest'])IC[k]=NEU.ico(k);IC.gear=NEU.ico('⚙');IC.book=NEU.ico('📕');
@@ -2833,8 +2835,8 @@ function hbHead(g,b){g.save();g.clip(new Path2D(NEU.BH));g.fillStyle=b.c;g.fillR
 function hbIcon(g,k){const b=HB[k];V(g,'M19 8C22 7 24 3.4 25.2 4.4C24.6 7 23 9 20 10ZM19 9.6C22.4 10 24.6 13 24.4 15C22 14.6 20 13 18.6 11Z',[0,3,0,16,b.c,b.d],{lw:1});V(g,'M1.4 6.4C6 3.4 15 3.4 20 7V13C15 9.8 6 9.8 1.4 12.8Z',[0,4,0,13,b.c,b.c,b.d],{lw:1.2,in(){if(b.m){g.save();g.transform(1,0,0,1,0,0);b.m(g,0,21,5,11.6);g.restore();}g.fillStyle='rgba(255,255,255,.4)';g.fillRect(4,5.4,8,.8);}});s2e(g,19.6,9.6,1.7,2.2,b.c,OL,1);if(b.z){g.save();g.translate(10,7.6);g.scale(1.75,1.75);b.z(g);g.restore();}}
 /* Einzelteile der Schildkröte (wie turtleArtG, nur getrennt) */
 /* Panzer einzeln (k = Marke, Legendär oder std): Figur zeichnen, Kopf und Flossen außerhalb der Kuppel entfernen, Aufbauten drauf */
-function gpShell(g,k){const q=Math.min(14,Math.abs(g.getTransform().a)||8),cv=document.createElement('canvas');cv.width=Math.ceil(50*q);cv.height=Math.ceil(44*q);const x=cv.getContext('2d');x.scale(q,q);x.translate(3,12);x.lineJoin=x.lineCap='round';
- NEU.bShell(x,SHELLC[k]?k:(LEGENDS[k]||{}).man||'std');if(k!=='std')shellDeco(x,k);g.drawImage(cv,-3,-12,50,44);}
+function gpShell(g,k){const q=Math.min(14,Math.abs(g.getTransform().a)||8),cv=document.createElement('canvas');cv.width=Math.ceil(60*q);cv.height=Math.ceil(44*q);const x=cv.getContext('2d');x.scale(q,q);x.translate(11,12);x.lineJoin=x.lineCap='round';
+ NEU.bShell(x,SHELLC[k]?k:(LEGENDS[k]||{}).man||'std');if(k!=='std')shellDeco(x,k);g.drawImage(cv,-11,-12,60,44);}
 /* ================= Ausrüstung v0.81: Stirnbänder, Marken-Sets, Rucksack ================= */
 HB.std={c:'#d8322e',d:'#7a120e',z:null};
 const hbName={blubb:'Sprudel-Band',hydro:'Druckverband',bert:'Absperrband',korallo:'Harpunier-Tuch',turbo:'Rennband',luxus:'Marken-Stirnband',sepp:'Zündschnur-Band',quack:'Quietsch-Band',kroete:'Stahlband',algen:'Spa-Stirnband',bob:'Bunker-Binde',muschel:'Perlenband'};
@@ -2845,10 +2847,10 @@ const hb=k=>S.eq.h&&S.eq.h.b?(S.eq.h.b[k]||0)*(1+.05*wsL(S.eq.h.man)):0;
 /* Marke ziehen: die Wunsch-Marke zählt doppelt */
 function pickMan(keys){const w=S.wish&&keys.includes(S.wish)?S.wish:null,i=Math.floor(Math.random()*(keys.length+(w?1:0)));return i>=keys.length?w:keys[i];}
 function makeBand(r,lvl,id){const mk=pickMan(Object.keys(WMAN)),v=[.025,.04,.055,.07][r],m=HBM[mk],b={};b[m]=+(v*HBF[m]*rnd(.92,1.08)).toFixed(3);if(r>=2){const o=pick(Object.keys(HBF).filter(k=>k!==m));b[o]=+(v*.5*HBF[o]*rnd(.92,1.08)).toFixed(3);}return {id,k:'h',r,lvl,man:mk,b,name:hbName[mk]};}
-/* Set: gleiche Marke zählt, Legendäre sind Joker (mindestens ein echtes Teil der Marke) */
+/* Set: gleiche Marke zählt. Legendäre zählen seit v0.89 nur für ihre eigene Marke */
 const SETT={blubb:['+5 % Tempo','Jeder 10. Schuss sprudelt dreifach'],hydro:['+6 % Schaden','+12 % Schaden gegen Bosse'],bert:['+4 % Schaden · klemmt halb so oft','+8 % Schaden · klemmt nie'],korallo:['+3 % Krit-Chance','Kritische Treffer 15 % härter'],turbo:['+6 % Tempo','Alle 15 Abschüsse: 3 Sek. Turbo'],luxus:['+3 % Schaden · Elemente +15 %','Schüsse haben ein zweites Element'],sepp:['+4 % Schaden · größere Explosionen','Treffer explodieren 15 % stärker'],quack:['+4 % Tempo · Abpraller +10 %','Schüsse prallen einmal mehr ab'],kroete:['+8 % Leben','Schluckt alle 30 Sek. einen Treffer'],algen:['+15 % Heilung','Boss-Sieg heilt 15 % Leben extra'],bob:['4 % weniger Schaden','Der erste Boss-Treffer prallt ab'],muschel:['+6 % Münzen','+15 % mehr Pfandbons']};
 const SETC={blubb:'#58c4f0',hydro:'#6f9ee0',bert:'#ff9a4a',korallo:'#ff7a9a',turbo:'#ff6a58',luxus:'#b98aff',sepp:'#8fc45a',quack:'#ffd92e',kroete:'#b8c4d0',algen:'#7cc04a',bob:'#a8b0ba',muschel:'#ff9ec0'};
-function setOf(eq=S.eq){const A=[eq.w,eq.s,eq.h],j=A.filter(i=>i&&i.leg);let m=null,n=0,bb=0;for(const i of A){if(!i||!i.man)continue;const base=A.filter(q=>q&&q.man===i.man).length,t=base+j.filter(q=>q.man!==i.man).length;if(t>n||t===n&&base>bb){m=i.man;n=t;bb=base;}}return {m,n};}
+function setOf(eq=S.eq){const A=[eq.w,eq.s,eq.h];let m=null,n=0;for(const i of A){if(!i||!i.man)continue;const t=A.filter(q=>q&&q.man===i.man).length;if(t>n){m=i.man;n=t;}}return {m,n};}
 let setCa=[];const setN=m=>{const e=S.eq;if(setCa[0]!==e.w||setCa[1]!==e.s||setCa[2]!==e.h)setCa=[e.w,e.s,e.h,setOf(e)];return setCa[3].m===m?setCa[3].n:0;};
 let setBlk=-99,turboN=0,turboT=0;
 const setDmg=()=>(setN('hydro')>1?1.06:1)*(setN('bert')>1?1.04:1)*(setN('bert')>2?1.08:1)*(setN('sepp')>1?1.04:1)*(setN('luxus')>1?1.03:1)*(1+hb('dmg')),setRate=()=>(setN('blubb')>1?1.05:1)*(setN('turbo')>1?1.06:1)*(setN('quack')>1?1.04:1)*(turboT>0&&setN('turbo')>2?1.3:1)*(1+hb('rate'));
@@ -2857,12 +2859,12 @@ function setBlock(cx){if(setN('kroete')<3||time-setBlk<30)return false;setBlk=ti
 /* Vergleich: rel = nur das Teil, gain = mit Set-Bonus */
 const SETF=[1,1,1.05,1.13],swapEq=it=>Object.assign({},S.eq,{[it.k]:it}),rel=it=>score(it)/score(S.eq[it.k]),gain=it=>S.eq[it.k].leg?0:it.leg?9:rel(it)*SETF[setOf(swapEq(it)).n]/SETF[setOf().n];
 /* Geschützt: je Platz das beste Teil, das ein Set wachsen lässt, und das beste der Wunsch-Marke */
-/* bringt das Teil das Set voran? 2 = mit einem echten Teil derselben Marke, 1 = nur dank Legendärer und nur für das volle Set */
-function setGrow(it){const cur=setOf(),n=setOf(swapEq(it));if(n.n<=cur.n||!it.leg&&n.m!==it.man)return 0;if(it.leg)return n.n>1?2:0;return ['w','s','h'].some(k=>k!==it.k&&S.eq[k]&&!S.eq[k].leg&&S.eq[k].man===it.man)?2:n.n>2?1:0;}
-function keepIds(){const B={};for(const it of S.inv){if(it.leg)continue;const g=setGrow(it),wi=it.man===S.wish&&S.eq[it.k].man!==S.wish;if(!g&&!wi)continue;const k=it.k+(g===1&&!wi?'':it.man);if(!B[k]||score(it)>score(B[k]))B[k]=it;}return new Set([...Object.values(B),...S.inv.filter(i=>i.lk)].map(i=>i.id));}
+/* bringt das Teil das Set voran? */
+function setGrow(it){const cur=setOf(),n=setOf(swapEq(it));return n.n>cur.n&&n.m===it.man;}
+function keepIds(){const B={};for(const it of S.inv){if(it.leg)continue;const g=setGrow(it),wi=it.man===S.wish&&S.eq[it.k].man!==S.wish;if(!g&&!wi)continue;const k=it.k+it.man;if(!B[k]||score(it)>score(B[k]))B[k]=it;}return new Set([...Object.values(B),...S.inv.filter(i=>i.lk)].map(i=>i.id));}
 /* ===== Panzer-Details pro Hersteller / Legendär ===== */
 function shellDeco(g,k){const f=NEU.LSH[k]||GSH[k];if(f)f(g);}
-function decoOf(){if(s2on())return null;const k=S.eq.s.leg||S.eq.s.man||'std';if(k==='std')return null;if(SDECO.base!==ART)SDECO={base:ART};if(!(k in SDECO))SDECO[k]=vs(48,40,g=>{g.translate(0,10);shellDeco(g,k);});return SDECO[k];}
+function decoOf(){if(s2on())return null;const k=S.eq.s.leg||S.eq.s.man||'std';if(k==='std')return null;if(SDECO.base!==ART)SDECO={base:ART};if(!(k in SDECO))SDECO[k]=vs(60,40,g=>{g.translate(11,10);shellDeco(g,k);});return SDECO[k];}
 /* ===== Sterne (Große Flut) ===== */
 const SK={kraft:{n:'Sternenkraft',d:'Schaden ×1,25 je Stufe',ic:'💥'},perle:{n:'Perlenregen',d:'+20 % Perlen je Stufe',ic:'⚪'},gold:{n:'Goldader',d:'Münzen ×1,25 je Stufe',ic:'💰'},
   flut:{n:'Startflut',d:'+10 Startstufen je Stufe',ic:'🌊',max:20},zeit:{n:'Zeitkapsel',d:'+2 h Offline-Maximum je Stufe',ic:'⏳',max:4},glueck:{n:'Glückspilz',d:'+1 % Legendär-Chance bei Bossen je Stufe',ic:'🍀',max:5}};
@@ -4008,11 +4010,11 @@ function draw(){
   const bob=Math.sin(time*2.2),fr=Math.floor(animT)%2,man=tKey();
   tentFrame();tentDrawArm(0);
   const dco=decoOf(),s2=s2on(),s2N=LQ()?18:S2N;S2F=!!s2&&face<0;
-  if(rocket)ab2Rocket(()=>{c.translate(-21,-14);if(s2)s2draw(c,s2,0,time,K,s2N);else{c.drawImage(A.turtle[man][0],0,0,42,30);if(dco)c.drawImage(dco,0,-10,48,40);}});
+  if(rocket)ab2Rocket(()=>{c.translate(-21,-14);if(s2)s2draw(c,s2,0,time,K,s2N);else{c.drawImage(A.turtle[man][0],0,0,42,30);if(dco)c.drawImage(dco,-11,-10,60,40);}});
   else if(s2&&time-rollT<.25){c.save();c.translate(TX+21,TY+16);c.rotate((time-rollT)*26*rollDir);c.translate(-21,-15);s2draw(c,s2,0,time,K,s2N);c.restore();}
-  else if(time-rollT<.25){c.save();c.translate(TX+21,TY+16);c.rotate((time-rollT)*26*rollDir);c.drawImage(A.turtle[man][0],-21,-15,42,30);if(dco)c.drawImage(dco,-21,-25,48,40);c.restore();}
+  else if(time-rollT<.25){c.save();c.translate(TX+21,TY+16);c.rotate((time-rollT)*26*rollDir);c.drawImage(A.turtle[man][0],-21,-15,42,30);if(dco)c.drawImage(dco,-32,-25,60,40);c.restore();}
   else{
-  c.save();c.translate(TX+21,0);c.scale(face,1);if(dead)c.globalAlpha=.55;if(s2){c.translate(-21,TY+bob);if(dead){const z=s2cv(S2W*K,S2H*K),y=z.getContext('2d');y.scale(K,K);y.translate(S2X,S2Y);s2draw(y,s2,fr,time,K,s2N);c.drawImage(z,-S2X,-S2Y,S2W,S2H);}else s2draw(c,s2,fr,time,K,s2N);c.translate(21,-TY-bob);}else c.drawImage(lit(A.turtle[man][fr]),-21,TY+bob,42,30);if(dco)c.drawImage(dco,-21,TY+bob-10,48,40);c.globalAlpha=1;if(D25&&!dead&&!s2)shellLight(A.turtle[man][fr],-21,TY+bob,42,30);
+  c.save();c.translate(TX+21,0);c.scale(face,1);if(dead)c.globalAlpha=.55;if(s2){c.translate(-21,TY+bob);if(dead){const z=s2cv(S2W*K,S2H*K),y=z.getContext('2d');y.scale(K,K);y.translate(S2X,S2Y);s2draw(y,s2,fr,time,K,s2N);c.drawImage(z,-S2X,-S2Y,S2W,S2H);}else s2draw(c,s2,fr,time,K,s2N);c.translate(21,-TY-bob);}else c.drawImage(lit(A.turtle[man][fr]),-21,TY+bob,42,30);if(dco)c.drawImage(dco,-32,TY+bob-10,60,40);c.globalAlpha=1;if(D25&&!dead&&!s2)shellLight(A.turtle[man][fr],-21,TY+bob,42,30);
   if(hurtT>0){c.globalAlpha=Math.min(1,hurtT/.3)*.75;if(s2)c.drawImage(s2red(s2,fr,K,s2N),-21-S2X,TY+bob-S2Y,S2W,S2H);else c.drawImage(A.turtleR[man][fr],-21,TY+bob,42,30);c.globalAlpha=1;}
   if(blinkT<0){const D=s2&&S2[s2];if(!s2||D.e){c.save();c.translate(-21,TY+bob);c.lineJoin=c.lineCap='round';if(s2)NEU.eyeAt(c,D,1,0,0);else NEU.bEye(c,1,0,0);c.restore();}}
   c.restore();
@@ -4475,7 +4477,7 @@ function gwGLInit(){try{const cv=document.createElement('canvas'),g=cv.getContex
  cv.addEventListener('webglcontextlost',()=>{gwGL=null;});g.uniform4f(g.getUniformLocation(p,'e'),GWX,GWY,GWW,GWH);return {cv,g,h:g.getUniformLocation(p,'h'),w:g.getUniformLocation(p,'w'),n:I.length};}catch(e){return {no:1};}}
 function gwSkin(c,t,hr,hx,by,br,hop){const A=ART,s2=s2on(),q=K,W2=Math.round(GWW*q),H2=Math.round(GWH*q);S2F=false;if(!gwSrc||gwSrc.width!==W2||gwSrc.height!==H2){gwSrc=document.createElement('canvas');gwSrc.width=W2;gwSrc.height=H2;}
  const g=gwSrc.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W2,H2);g.setTransform(q,0,0,q,-GWX*q,-GWY*q);g.lineJoin=g.lineCap='round';
- if(s2)s2draw(g,s2,0,t,K,LQ()?18:S2N);else{g.drawImage(A.turtle[tKey()][0],0,0,42,30);const f=face;face=1;const d=decoOf();face=f;if(d)g.drawImage(d,0,-10,48,40);}
+ if(s2)s2draw(g,s2,0,t,K,LQ()?18:S2N);else{g.drawImage(A.turtle[tKey()][0],0,0,42,30);const f=face;face=1;const d=decoOf();face=f;if(d)g.drawImage(d,-11,-10,60,40);}
  {const D=s2&&S2[s2],bl=GW.blink<0;if((!s2||D.e)&&(bl||Math.abs(GW.px)+Math.abs(GW.py)>.12)){if(s2)NEU.eyeAt(g,D,bl,GW.px,GW.py);else NEU.bEye(g,bl,GW.px,GW.py);}}
  if(!gwGL)gwGL=gwGLInit();if(gwGL.no||gRM){c.drawImage(gwSrc,GWX,GWY,GWW,GWH);return;}
  const L=gwGL,G=L.g;if(L.cv.width!==W2||L.cv.height!==H2){L.cv.width=W2;L.cv.height=H2;G.viewport(0,0,W2,H2);}
@@ -4484,7 +4486,7 @@ function gwGun(k){const q=Math.min(14,Math.ceil(GW.U*GW.DP)),id='gun_'+k+q;if(GL
 /* eigene Bildschleife, läuft nur solange das Fenster offen ist */
 function gwLoop(n){if(!GWC.isConnected||!$('modal').classList.contains('show')){gwRun=0;return;}requestAnimationFrame(gwLoop);const lim=S.saver||LQ()?30:60;if(n-gwLast<1000/lim-3)return;const dt=clamp((n-gwLast)/1000,0,.05);gwLast=n;gwSize();gwStep(dt);gwPaint();}
 const gwPc=v=>(v>0?'+':'')+dec(v*100,1).replace(',0','')+' %',gwNm={w:'Waffe',s:'Panzer',h:'Stirnband'},gwBtn=(it,st)=>' style="--rc:'+RAR[it.r].c+';--mc:'+(SETC[it.man]||'#5b7185')+(st||'')+'" data-p="'+it.id+'" aria-label="'+it.name+'"';
-function gwSlot(k,c,it){const q=setOf(),on=q.n>1&&it.k!=='x'&&c!=='b2'&&c!=='b3'&&(it.man===q.m||it.leg);return '<button class="gs '+c+(on?' inset':'')+'"'+gwBtn(it)+'><span><img src="'+itemIcon(it)+'" alt=""></span><small>'+k+'</small></button>';}
+function gwSlot(k,c,it){const q=setOf(),on=q.n>1&&it.k!=='x'&&c!=='b2'&&c!=='b3'&&it.man===q.m;return '<button class="gs '+c+(on?' inset':'')+'"'+gwBtn(it)+'><span><img src="'+itemIcon(it)+'" alt=""></span><small>'+k+'</small></button>';}
 const gwLock=(c,t,ic,a)=>'<button class="gs lk '+c+'" data-t="'+a+'"><span>'+ic+'</span><small>'+t+'</small></button>';
 function gwSetHtml(q){const c=SETC[q.m];return '<div class="gset" style="--sc:'+(q.n>1?c:'#5b7185')+'"><div class="gsh"><b>'+(q.n>1?WMAN[q.m].n:'Kein Set aktiv')+'</b><span class="gp">'+[0,1,2].map(i=>'<i class="'+(q.n>1&&i<q.n?'on':'')+'"></i>').join('')+'</span><button class="gall" id="gall">Alle Sets</button></div>'+(q.n>1?'<p class="on"><em>2</em>'+SETT[q.m][0]+'</p><p class="'+(q.n>2?'on':'')+'"><em>3</em>'+SETT[q.m][1]+'</p>':'<p><em>2</em>Teile einer Marke starten ihren Bonus</p><p><em>3</em>machen das Set komplett</p>')+'</div>';}
 /* Rucksack als Kästchen: Panzer 2×2, Waffen und Bänder 2×1, sortiert sich selbst */
@@ -4498,12 +4500,12 @@ function gwTip(){if(gwMg)return mgHtml();const it=gwPick;if(!it)return '';const 
  let rows=ks.map(k=>{const p=f(a,k),q=f(b,k),d=(p?p[1]:0)-(q?q[1]:0);return '<tr><th>'+k+'</th><td class="'+(on||Math.abs(d)<.0005?'':d>0?'up':'dn')+'">'+(p?p[2](p[1]):'–')+'</td>'+(on?'':'<td class="old">'+(q?q[2](q[1]):'–')+'</td>')+'</tr>';}).join('');if(it.k==='w'&&(it.el||!on&&o.el))rows+='<tr><th>Element</th><td>'+el(it)+'</td>'+(on?'':'<td class="old">'+el(o)+'</td>')+'</tr>';if(!rows)rows='<tr><th>Ohne Bonus</th><td></td></tr>';
  const cur=setOf(),nw=setOf(swapEq(it)),pc=Math.round((rel(it)-1)*100);let sl='';if(!on){if(nw.n>1&&(nw.n>cur.n||nw.m!==cur.m))sl+='<p class="tset" style="--sc:'+SETC[nw.m]+'"><em>'+nw.n+'</em>'+WMAN[nw.m].n+': '+SETT[nw.m][nw.n-2]+'</p>';if(cur.n>1&&(nw.n<cur.n||nw.m!==cur.m))sl+='<p class="tset bad"><em>!</em>'+WMAN[cur.m].n+(nw.m===cur.m&&nw.n>1?': nur noch '+nw.n+' Teile':': Set-Bonus fällt weg')+'</p>';}
  const L=it.leg?LEGENDS[it.leg]:null,Mn=it.k==='h'?null:it.k==='w'?WMAN[it.man]:SMAN[it.man],sell=it.k==='w'&&!it.leg?'<img src="'+SCRAPICON+'" alt="Schrott">'+fmt(scrapOf(it)):'<img src="'+COINICON+'" alt="Münzen">'+fmt(sellVal(it));
- return '<div class="tbg" id="tbg"></div><div class="tip" role="dialog" aria-label="'+it.name+'" style="--rc:'+R.c+'"><div class="gtth"><span><img src="'+itemIcon(it)+'" alt=""></span><div><b>'+it.name+'</b><small>'+R.sym+' '+R.n+' · Stufe '+fmt(it.lvl)+'</small><small>'+(it.man?WMAN[it.man].n:'Standardausrüstung')+(L?' · Set-Joker':'')+'</small></div>'+(on?'<strong class="an">angelegt</strong>':'<strong class="'+(it.leg?'up':pc>0?'up':pc<0?'dn':'')+'">'+(it.leg||o.leg?'':pc>0?'▲ +'+fmt(pc)+' %':pc<0?'▼ '+pc+' %':'=')+'</strong>')+'</div>'
+ return '<div class="tbg" id="tbg"></div><div class="tip" role="dialog" aria-label="'+it.name+'" style="--rc:'+R.c+'"><div class="gtth"><span><img src="'+itemIcon(it)+'" alt=""></span><div><b>'+it.name+'</b><small>'+R.sym+' '+R.n+' · Stufe '+fmt(it.lvl)+'</small><small>'+(it.man?WMAN[it.man].n:'Standardausrüstung')+'</small></div>'+(on?'<strong class="an">angelegt</strong>':'<strong class="'+(it.leg?'up':pc>0?'up':pc<0?'dn':'')+'">'+(it.leg||o.leg?'':pc>0?'▲ +'+fmt(pc)+' %':pc<0?'▼ '+pc+' %':'=')+'</strong>')+'</div>'
   +(L?'<p class="tfx">'+L.fx+'</p>':Mn&&Mn.info?'<p class="tin">'+Mn.info+'</p>':'')+'<table>'+(on?'':'<tr class="hd"><th></th><td>neu</td><td class="old">angelegt</td></tr>')+rows+'</table>'+sl+(S.skin&&it.k!=='w'?'<p class="tin">Dein Skin verdeckt dieses Teil. Die Werte zählen trotzdem.</p>':'')
   +(it.leg?'<p class="tcp"><b>'+'★'.repeat(AW(it.leg))+'☆'.repeat(3-AW(it.leg))+'</b> '+(it.rb?'Nachgebaut, zählt nicht als Kopie':cpHtml(it.leg))+'</p>'+(mgPair(it)?'<button class="tlk mgb" id="tMg">Mit Kopie verschmelzen</button>':''):on?'':'<button class="tlk'+(it.lk?' on':'')+'" id="tLk" aria-pressed="'+!!it.lk+'">'+(it.lk?'🔒 Geschützt vor Verkauf':'🔓 Vor Verkauf schützen')+'</button>')+'<div class="tbt">'+(X>=0?'<button class="pillbtn" id="tOff">Abnehmen</button>':on?'<button class="pillbtn" id="tX">Schließen</button>':mgPair(it)?'<button class="pillbtn pri" id="tEq">Anlegen</button>':'<button class="pillbtn" id="tSell"'+(it.lk?' disabled':'')+'>Verkaufen<small>'+sell+'</small></button>'+(it.k==='w'&&xSlots()?'<button class="pillbtn" id="tTen">An Tentakel</button>':'')+'<button class="pillbtn pri" id="tEq">Anlegen</button>')+'</div></div>';}
-function gwSets(){const q=setOf(),own=(m,k)=>S.eq[k].man===m?'eq':S.inv.some(i=>i.k===k&&i.man===m&&!i.leg)?'':'no',c=m=>q.m===m&&q.n>1?q.n:0;return '<div class="mtop"><h2>SETS</h2><button class="mx gback" id="gback" aria-label="Zurück">‹</button><button class="mx" id="lootClose" aria-label="Schließen">✕</button></div><p class="gn"><b>★ Wunsch-Marke:</b> Von ihr findest du doppelt so oft Teile. Legendäre zählen in jedem Set mit.</p><div class="gsets">'+Object.keys(WMAN).sort((a,b)=>c(b)-c(a)||(b===S.wish)-(a===S.wish)).map(m=>'<div class="gc" style="--sc:'+SETC[m]+'"><div class="gsh"><b>'+WMAN[m].n+'</b>'+(wsL(m)?'<small>Werkstatt '+wsL(m)+'</small>':'')+'<button class="gwi'+(S.wish===m?' on':'')+'" data-w="'+m+'" aria-label="Wunsch-Marke '+WMAN[m].n+'" aria-pressed="'+(S.wish===m)+'">★</button></div><div class="gic">'+['w','s','h'].map(k=>'<span class="'+own(m,k)+'"><img src="'+itemIcon({k,man:m})+'" alt="'+gwNm[k]+'"></span>').join('')+'</div><p class="'+(c(m)>1?'on':'')+'"><em>2</em>'+SETT[m][0]+'</p><p class="'+(c(m)>2?'on':'')+'"><em>3</em>'+SETT[m][1]+'</p></div>').join('')+'</div>';}
+function gwSets(){const q=setOf(),has=(m,k)=>S.eq[k].man===m?S.eq[k]:S.inv.filter(i=>i.k===k&&i.man===m).sort((a,b)=>score(b)-score(a))[0],own=(m,k)=>S.eq[k].man===m?'eq':has(m,k)?'':'no',c=m=>q.m===m&&q.n>1?q.n:0;return '<div class="mtop"><h2>SETS</h2><button class="mx gback" id="gback" aria-label="Zurück">‹</button><button class="mx" id="lootClose" aria-label="Schließen">✕</button></div><p class="gn"><b>★ Wunsch-Marke:</b> Von ihr findest du doppelt so oft Teile. Legendäre zählen nur für ihre eigene Marke.</p><div class="gsets">'+Object.keys(WMAN).sort((a,b)=>c(b)-c(a)||(b===S.wish)-(a===S.wish)).map(m=>'<div class="gc" style="--sc:'+SETC[m]+'"><div class="gsh"><b>'+WMAN[m].n+'</b>'+(wsL(m)?'<small>Werkstatt '+wsL(m)+'</small>':'')+'<button class="gwi'+(S.wish===m?' on':'')+'" data-w="'+m+'" aria-label="Wunsch-Marke '+WMAN[m].n+'" aria-pressed="'+(S.wish===m)+'">★</button></div><div class="gic">'+['w','s','h'].map(k=>'<span class="'+own(m,k)+'"><img src="'+itemIcon(has(m,k)||{k,man:m})+'" alt="'+gwNm[k]+'"></span>').join('')+'</div><p class="'+(c(m)>1?'on':'')+'"><em>2</em>'+SETT[m][0]+'</p><p class="'+(c(m)>2?'on':'')+'"><em>3</em>'+SETT[m][1]+'</p></div>').join('')+'</div>';}
 const gwKA='Weitere Waffen trägst du mit dem legendären Panzer Kalamari-Kombo.';
-function lootModal(tab){const box=$('box'),m=$('modal');gwPick=gwMg=null;cpSync();gwView='eq';gwFlt=tab&&S.inv.some(i=>i.k===tab)?tab:'';if(autoSweep())save();fixX();S.newLoot=0;ui(true);m.classList.remove('sheet','mnu');m.classList.add('show');gwDraw();if(!gwRun){gwRun=1;gwLast=performance.now();requestAnimationFrame(gwLoop);}}
+function lootModal(tab){const box=$('box'),m=$('modal');gwPick=gwMg=null;cpSync();gwView='eq';gwFlt=tab&&S.inv.some(i=>i.k===tab)?tab:'';if(autoSweep())save();fixX();S.newLoot=0;ui(true);m.classList.remove('sheet','mnu');m.classList.add('show');gwDraw();}
 function gwDraw(){const box=$('box'),q=setOf(),E=S.eq,sc=box.querySelector('.bag'),y=sc?sc.scrollTop:0;box.dataset.tab='';
  if(gwView==='sets'){const g=box.querySelector('.gsets'),gy=g?g.scrollTop:0;box.innerHTML='<div class="gw">'+gwSets()+'</div>';box.querySelector('.gsets').scrollTop=gy;$('gback').onclick=()=>{gwView='eq';gwDraw();};$('lootClose').onclick=closeSheet;box.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.wish=S.wish===b.dataset.w?null:b.dataset.w;save();sfx('click');gwDraw();});return;}
  const n=xSlots(),X=xw(),sk=S.skin&&SKN[S.skin];
@@ -4512,7 +4514,7 @@ function gwDraw(){const box=$('box'),q=setOf(),E=S.eq,sc=box.querySelector('.bag
   +'<button class="gs lk bk" id="gskin"><span>'+(sk?'<img src="'+skinPrev(S.skin)+'" alt="">':'🎨')+'</span><small>Skin</small></button></div>'+gwSetHtml(q)
   +'<div class="gbh"><span>Rucksack '+S.inv.length+'/'+BAGMAX+'</span><div>'+[['','Alle'],['w','Waffen'],['s','Panzer'],['h','Bänder']].map(([k,t])=>'<button class="'+(gwFlt===k?'on':'')+'" data-f="'+k+'">'+t+'</button>').join('')+'</div></div>'+(S.inv.length?gwBag():'<div class="bag"><p class="gnone">Noch leer. Bosse, Truhen und mit etwas Glück normaler Müll lassen Beute fallen.</p></div>')
   +'<label class="gas"><input type="checkbox" id="autoSell"'+(S.autoSell?' checked':'')+'> Schlechtere Beute automatisch verkaufen</label>'+gwTip()+'</div>';
- box.querySelector('.gst').prepend(GWC);const bg=box.querySelector('.bag');if(bg)bg.scrollTop=y;gwSize();if(gwPick)GW.look=gwPick.k;
+ box.querySelector('.gst').prepend(GWC);if(!gwRun){gwRun=1;gwLast=performance.now();requestAnimationFrame(gwLoop);}const bg=box.querySelector('.bag');if(bg)bg.scrollTop=y;gwSize();if(gwPick)GW.look=gwPick.k;
  $('lootClose').onclick=closeSheet;$('gall').onclick=()=>{gwView='sets';sfx('click');gwDraw();};$('gskin').onclick=()=>{sfx('click');box.dataset.tab='';albumModal('k');};
  const all=()=>[E.w,E.s,E.h,...xw(),...S.inv].filter(Boolean);box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;gwPick=all().find(i=>String(i.id)===id)||null;sfx('click');gwDraw();});
  box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{gwFlt=b.dataset.f;gwDraw();});box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>toast(b.dataset.t,2200));
@@ -4522,9 +4524,9 @@ function gwDraw(){const box=$('box'),q=setOf(),E=S.eq,sc=box.querySelector('.bag
  if($('tEq'))$('tEq').onclick=()=>{const it=gwPick,was=setOf();if(!S.inv.includes(it)){shut();return;}equip(it.id);sfx('buy');shut();const nw=setOf(),full=nw.n>2&&(was.n<3||was.m!==nw.m);gwReact(it.k,full?SETC[nw.m]:null);if(full)setTimeout(()=>{sfx('leg');toast(WMAN[nw.m].n+'<br><small>Set komplett! '+SETT[nw.m][1]+'</small>',2400);},450);};}
 /* Lebendige Schildkröte */
 const GWC=document.createElement('canvas');GWC.id='gwcv';const gc=GWC.getContext('2d'),GLC={};
-/* Teilbilder 50×44 (Ursprung 3/12), einmal je Größe gezeichnet */
+/* Teilbilder 60×44 (Ursprung 11/12), einmal je Größe gezeichnet */
 const GPART={fb:g=>NEU.bFoot(g,4.2,0),ff:g=>NEU.bFoot(g,22.2,0),ta:NEU.bTail,hd:NEU.bHead};
-function gl(id){const q=Math.min(13,Math.ceil(GW.U*GW.DP)),k=id+'_'+q;if(GLC[k])return GLC[k];const o=document.createElement('canvas');o.width=50*q;o.height=44*q;const g=o.getContext('2d');g.scale(q,q);g.translate(3,12);g.lineJoin=g.lineCap='round';const [a,b]=id.split(':');
+function gl(id){const q=Math.min(13,Math.ceil(GW.U*GW.DP)),k=id+'_'+q;if(GLC[k])return GLC[k];const o=document.createElement('canvas');o.width=60*q;o.height=44*q;const g=o.getContext('2d');g.scale(q,q);g.translate(11,12);g.lineJoin=g.lineCap='round';const [a,b]=id.split(':');
  if(a==='s')gpShell(g,b);else if(a==='b')hbHead(g,HB[b]);else if(a==='d'){g.setTransform(1,0,0,1,0,0);g.drawImage(gl(b),0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(6,34,40,.5)';g.fillRect(0,0,o.width,o.height);}else GPART[a](g);
  return GLC[k]=o;}
 const GW={U:4,DP:1,CW:376,CH:292,t:0,look:null,lt:0,px:0,py:0,blink:2,act:null,at:0,next:3,rot:0,gunA:-.24,gv:0,rec:0,drop:{w:9,s:9,h:9},aura:0,ac:'#ffd23f',sq:0,sv:0,par:[],fish:[{x:60,y:60,v:9,s:1},{x:250,y:112,v:-6,s:.7},{x:300,y:36,v:-8,s:.8}]};
@@ -4534,8 +4536,8 @@ const gPt=(x,y,o)=>GW.par.length<70&&GW.par.push(Object.assign({x,y,vx:rnd(-3,3)
 function gwReact(k,full){GW.drop[k]=0;GW.look=k;GW.lt=1.2;GW.next=GW.t+3;GW.act=null;if(full){GW.aura=1;GW.ac=full;setTimeout(()=>{gwStart('hop');for(let i=0;i<22;i++){const a=rnd(0,6.28);gPt(17+Math.cos(a)*14,8+Math.sin(a)*10,{vx:Math.cos(a)*rnd(10,26),vy:Math.sin(a)*rnd(10,22)-6,k:'s',c:full,r:rnd(1,2),l:1.1,m:1.1});}},520);}}
 function gwStart(a){GW.act=a;GW.at=0;}
 GWC.onclick=()=>{if(!GW.act)gwStart(pick(S.skin?['hop','nod','shoot','shake']:['duck','hop','shoot','shake']));};
-/* Teil zeichnen: Bild 50×44 mit Ursprung bei 3/12, Drehpunkt (ox,oy) */
-function gPart(s,ox,oy,dx,dy,rot,sx=1,sy=1){gc.save();gc.translate(ox+dx,oy+dy);gc.rotate(rot);gc.scale(sx,sy);gc.drawImage(gl(s),-ox-3,-oy-12,50,44);gc.restore();}
+/* Teil zeichnen: Bild 60×44 mit Ursprung bei 11/12, Drehpunkt (ox,oy) */
+function gPart(s,ox,oy,dx,dy,rot,sx=1,sy=1){gc.save();gc.translate(ox+dx,oy+dy);gc.rotate(rot);gc.scale(sx,sy);gc.drawImage(gl(s),-ox-11,-oy-12,60,44);gc.restore();}
 /* Bandende: Welle, die von hinten nach vorn durchläuft */
 function gRibbon(x,y,len,a0,ph,c,wd,amp){const N=12,P=[];let px=x,py=y;for(let i=0;i<=N;i++){const u=i/N,an=a0+Math.sin(GW.t*4.2-u*4.4+ph)*amp*(.25+u);P.push([px,py,an,wd*(.62+.55*u)]);px+=Math.cos(an)*len/N;py+=Math.sin(an)*len/N;}
  const path=()=>{gc.beginPath();P.forEach(([x,y,a,w],i)=>{const X=x-Math.sin(a)*w,Y=y+Math.cos(a)*w;i?gc.lineTo(X,Y):gc.moveTo(X,Y);});const e=P[N];gc.lineTo(e[0]-Math.cos(e[2])*1.3,e[1]-Math.sin(e[2])*1.3);for(let i=N;i>=0;i--){const[x,y,a,w]=P[i];gc.lineTo(x+Math.sin(a)*w,y-Math.cos(a)*w);}gc.closePath();};
@@ -4572,7 +4574,7 @@ function gwPaint(){const t=GW.t,c=gc,U=GW.U,E=S.eq,sk=S.skin,shl=E.s.leg||E.s.ma
  gPart('ta',6,20,0,by*.6,Math.sin(t*3.1)*.13+sh*.2);
  // Kopf
  c.save();c.translate(26+hx,16+by*.75);c.rotate(hr+sh*.06);c.translate(-26,-16);gPart('hd',0,0,0,0,0);
- c.save();c.translate(0,bandY);c.drawImage(gl('b:'+bnd),-3,-12,50,44);c.restore();
+ c.save();c.translate(0,bandY);c.drawImage(gl('b:'+bnd),-11,-12,60,44);c.restore();
  // Auge
  const bl=GW.blink<0?1:0,lid=Math.max(bl,roar*.9,tuck>.6?1:0);c.beginPath();c.ellipse(36.2,13.3,2.8,2.35,0,0,7);c.fillStyle='#f7f5e6';c.fill();c.save();c.clip();c.fillStyle=OL;c.beginPath();c.ellipse(37+GW.px*1.05,13.5+GW.py*.75,1.2,1.25,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.ellipse(37.4+GW.px*1.05,13.05+GW.py*.75,.38,.38,0,0,7);c.fill();c.translate(36.2,13.3);c.rotate(.22*(1-lid));c.fillStyle='#8cc25a';c.fillRect(-6,-8,12,7.1+lid*2.9+(GW.py<-.4?-.7:0));c.fillStyle=OL;c.fillRect(-6,-.95+lid*2.9+(GW.py<-.4?-.7:0),12,.95);c.restore();c.strokeStyle=OL;c.lineWidth=.7;c.beginPath();c.ellipse(36.2,13.3,2.8,2.35,0,0,7);c.stroke();
  // Mund
@@ -4610,7 +4612,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.88</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.89</b></div></div>'
   +'<div class="mgr" style="margin-top:10px"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSave">💾 Spielstände<em>›</em></button></div>'
   +sndRows()
   +'<div class="mft">Turtle Recall · Pete GameStudios<small>Dein Spielstand liegt nur auf diesem Gerät – sichere ihn ab und zu.</small>'+(ios?'<small>Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ – dann startet das Spiel wie eine App.</small>':'')+'</div>';
@@ -4718,7 +4720,7 @@ const TUT=[
  {k:'loot',ic:'🎁',n:'Beute',st:5,c:()=>S.inv.length>0||riffBest()>=10,t:'Bosse und Truhen lassen Waffen, Panzer und Stirnbänder fallen. Leg das beste Teil an. Schlechtere werden auf Wunsch automatisch verkauft.',
   s:[[0,'#lootBtn','Eine Zahl am Knopf heißt: Es gibt neue Beute.'],[()=>lootModal(),'#box .bag','Hier liegt dein Rucksack. Tippe ein Teil an, dann siehst du den Vergleich. Der Pfeil ▲ heißt: besser als jetzt.']]},
  {k:'sets',ic:'🎽',n:'Marken-Sets',st:12,c:()=>S.inv.length>0||S.eq.h.man||setOf().n>1,t:'Jede Marke baut jetzt Waffe, Panzer und Stirnband. Trägst du 2 oder 3 Teile derselben Marke, bekommst du einen Set-Bonus.',
-  s:[[()=>lootModal(),'#box .gset','Hier siehst du dein Set und seinen Bonus. Legendäre Teile zählen in jedem Set mit.'],[()=>{gwView='sets';gwDraw();},'#box .gwi','Mit dem Stern wählst du deine Wunsch-Marke. Von ihr findest du doppelt so oft Teile.']]},
+  s:[[()=>lootModal(),'#box .gset','Hier siehst du dein Set und seinen Bonus. Legendäre Teile zählen nur für ihre eigene Marke.'],[()=>{gwView='sets';gwDraw();},'#box .gwi','Mit dem Stern wählst du deine Wunsch-Marke. Von ihr findest du doppelt so oft Teile.']]},
  {k:'ab',ic:'🚀',n:'Fähigkeiten',st:6,c:()=>(S.power||0)>=1&&(S.eqAb||[]).length>0,t:'Pfandbons laden deine Power auf. Ist sie voll, zündest du deine Fähigkeit. Bis zu 3 Ladungen kannst du aufheben, am besten für Bosse.',
   s:[[0,'#abBox .ab','Tippe hier, um deine Fähigkeit zu zünden. Neue Fähigkeiten gibt es ab Stufe 20 im Perlen-Shop.']]},
  {k:'alb',ic:'📕',n:'Album',st:10,t:'Hier siehst du, welche legendären Waffen, Panzer und Bosse du schon hast. Eine volle Seite gibt einen dauerhaften Bonus. Auch deine Skins findest du hier.',
