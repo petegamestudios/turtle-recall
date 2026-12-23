@@ -18,13 +18,13 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.94</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.95</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
 ## Technik-Hinweise
 - Tempo-Balancing v0.71: `LD/LH` = 1,14 je Level (v0.67 hatte 1,12, das staute sich bei Stufe 320; Umrechnung `S.m71`) (Kosten 1,15), Müll-Leben `GK` ab 400 stärker (1000: 1,055). Einmalige Umrechnung alter L.dmg/L.hp (`S.m67`). Ziel: ca. 20 Std. bis Stufe 1000.
-- Prüfungen v0.68: `trialDps(boss)` mit Nemesis, Krits, Legendär (×1,3), Fähigkeiten (×1,2); Boss-Sekunden 38–60; in Prüfungen Zäh und Panzer-Schutz halb, Bosse 20 % schneller, Tsunami 25 % dichter. Bestzeiten einmalig zurückgesetzt (`S.m68`).
+- Prüfungen v0.95: Werte stehen je Prüfung in `TRIALS` (`sec` Boss-Sekunden, `sp` Tempo, größer = ruhiger, `dm` Schaden, `heal` Heilung zwischen Bossen, `slip` Schutzblase, `pay` Anteil eines Vermächtnisses, `g`/`gt` Medaillen). Boss-Leben über `trialDps(boss)`. Perlen `trialReward` = `pearlsFor(beste Stufe seit der letzten Großen Flut)` × `pay`, 2 Belohnungen am Tag. Zurückfliegender Boss-Müll zählt in Prüfungen nur 35 %. Normale Bosse: Schaden je Boss in `BDF`. Aufgeben über `#trQuit`/`trialAsk()`/`trialQuit()`. **Verzögerte Schritte in Prüfungen immer mit `tLater()`** statt `setTimeout`, damit nach dem Ende nichts nachkommt. Gemessen mit einem Test-Spieler (mittlere Reaktion): Siege I 100 %, II 73 %, III 66 %, IV 43 %, V 16 %. Bei Änderungen neu messen, I soll am leichtesten und V am schwersten bleiben. Bestzeiten einmalig zurückgesetzt (`S.m95`).
 - Pause v0.69: `pauseSet(on)` mit Banner `#pbar` statt Fenster (Kaufen geht weiter), automatisch nach Neustart und Flut. Sterne `starsFor` ×2, nach Flut ⏩×3 bis halber alter Rekord (`S.prevBest`).
 - Kauf-Multiplikator: `MULTS`=[1,5,10,25,100,MAX], Auswahl-Knopf mit Aufklapp-Menü in `#mult`, Wahl in localStorage `trMult`.
 - Spielzustand `S`, Speicher-Key `turtleRescue_v1`, Spielstand-Slots `KEY+'_slot'+n`.
