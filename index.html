@@ -749,6 +749,16 @@ html{font-synthesis-weight:none;-webkit-font-synthesis-weight:none}
 .wbg{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:8px 6px;margin-top:12px;justify-items:center}.wbt{position:relative;width:52px;height:52px;border:0;border-radius:50%;padding:4px;background:conic-gradient(var(--sc) var(--p),#2a3f55 0);cursor:pointer;touch-action:pan-x;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.wbt span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#132335}.wbt img{width:36px;height:28px;object-fit:contain;pointer-events:none}.wbt.on{outline:3px solid #ffd23f;outline-offset:1px}.wbt.on span{background:#24405a}.wbt.max{background:#ffc93c}.wbt.dr img{opacity:.25}
 .wbt em{position:absolute;right:-3px;bottom:-3px;min-width:19px;height:19px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#0f1c2b;border:1.5px solid #2a3f55;font:800 11.5px/16px system-ui,sans-serif;color:#dbe6ef;text-align:center}.wbt.wr em{background:var(--sc);border-color:#0f1c2b;color:#0a1626}.wbt.max em{color:#ffc93c}.wbt.wr.max em{color:#0a1626}.wbt u{position:absolute;left:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#2ec4b6;border:2px solid #0f1c2b;box-sizing:border-box}.wbt u[hidden]{display:none}
 @media(max-height:700px){.wbt{width:46px;height:46px}.wbv{margin:7px 0}.wbv>div{padding:4px 6px 5px}.wbv>div>img{height:28px}.wbh{min-height:52px}.wbg{margin-top:9px;gap:6px}}
+/* v0.91 Perlen-Kiosk */
+#modal.sheet .box:has(.shl){padding-bottom:0}.shl{margin:0 -14px!important;padding:0 0 max(14px,calc(env(safe-area-inset-bottom) - 8px))}.shs{position:relative;height:clamp(156px,27dvh,226px);overflow:hidden;background:#2c8dbb;border-top:3px solid #0a1626;border-bottom:3px solid #0a1626}#shcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#shq{position:absolute;left:50%;right:14px;top:24%;box-sizing:border-box;padding:6px 10px;border-radius:14px;background:#fff;border:2.5px solid #1a1014;color:#1a1014;font:700 13.5px/1.2 system-ui,sans-serif;text-align:center;opacity:0;transform:scale(.8);transform-origin:0 60%;transition:opacity .18s,transform .18s;pointer-events:none;width:max-content;max-width:calc(50% - 14px)}#shq.on{opacity:1;transform:none}#shq.now{transition:none}#shq::after{content:"";position:absolute;left:-9px;top:55%;width:13px;height:13px;background:#fff;border:solid #1a1014;border-width:0 0 2.5px 2.5px;transform:translateY(-50%) rotate(45deg)}
+#modal.sheet .shr{position:sticky;top:0;z-index:4;margin:0!important;padding:10px 14px 8px;background:#0f1c2b}.gzs{padding:0 14px}
+.shl .rcard{margin:2px 0 4px}.shh{margin:14px 2px 7px;font:400 18px "Lilita One",system-ui,sans-serif;color:#ffd23f;text-align:left}
+.shg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.shc{position:relative;display:flex;flex-direction:column;background:#17283a;border-radius:16px;padding:10px;cursor:pointer;text-align:left}.shi{display:flex;gap:9px;align-items:center}.shi>span{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#24405a}.shi img{width:32px;height:32px;object-fit:contain}.shi div{min-width:0}.shi b{display:block;font:400 14.5px/1.15 "Lilita One",system-ui,sans-serif;color:#fff;overflow-wrap:break-word}.shi small{display:block;margin-top:2px;font:600 12px system-ui,sans-serif;color:#a9c0d4}
+#box .shv,#box .shx{flex:1;margin:8px 0;font:500 13px/1.35 system-ui,sans-serif}.shv{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}#box .shv b{font:800 17px system-ui,sans-serif;color:#fff}#box .shv b.off{color:#8ea3b6}.shv i{font:700 13px system-ui,sans-serif;color:#7fe6da}#box .shx{color:#c4d4e2}
+.shb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;border:0;border-radius:13px;background:#ffd23f;box-shadow:inset 0 -4px 0 #d99a1c;color:#1a1206;font:800 16px system-ui,sans-serif;cursor:pointer;-webkit-user-select:none;user-select:none}.shb:active:not([disabled]){transform:translateY(1px);box-shadow:inset 0 -2px 0 #d99a1c}.shb img{width:19px;height:19px}.shb[disabled]{background:#22364a;box-shadow:none;color:#a9c0d4}.shm{display:grid;place-items:center;min-height:42px;font:700 13.5px system-ui,sans-serif;color:#a9c0d4;text-align:center}
+.shl .ubtn,.shl .bcol .pillbtn{background:#ffd23f!important;color:#1a1206!important;box-shadow:inset 0 -3px 0 #d99a1c!important}.shl .ubtn em{background:rgba(90,50,0,.16)!important;color:#1a1206}.shl .ubtn:disabled,.shl .bcol .pillbtn:disabled{background:#22364a!important;color:#a9c0d4!important;box-shadow:none!important;opacity:1;filter:none}.shl .ubtn:disabled em{background:rgba(255,255,255,.07)!important;color:#a9c0d4}.shl .bcol .pillbtn.abEq{background:#2a4560!important;color:#fff!important;box-shadow:none!important}.shl .bcol .pillbtn.abEq.on{background:#2ec4b6!important;color:#04201e!important}.shl .bcard{background:#17283a!important;border:2px solid transparent!important;border-radius:16px!important}.shl .bcard.eq{border-color:#2ec4b6!important}.shl .bic{border-radius:50%!important;background:#24405a!important}.shl .lvb{left:50%;transform:translateX(-50%);bottom:-8px;white-space:nowrap}
+.shc .ktog{min-height:40px;margin-bottom:7px;width:100%;padding:4px 8px}.shc .ktog:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -2064,7 +2074,39 @@ fin(g,x,y,a){T(g,x,y,a-.728,2,()=>{g.translate(-2.2,-21);N(g,FT,'#8fbf52',{lw:1.
 boom(g,x,y,k){N(g,star(x,y,17*k,8*k,8,.2),'#ffffff',{s:.01,lw:1.6});F(g,star(x,y,11*k,5.4*k,8,.5),'#ffe27a');},
 stamp(g){N(g,star(0,0,15,12.4,14),'#f03a4a',{s:1,lw:1.7});N(g,circ(0,0,9.8),'#fff6e2',{s:.5,lw:1.2});F(g,star(0,.3,7.2,3.2),'#ffb03a');}
 };
-return {mix,WB,LG,MUL,BOS,VOR,VEY,GUN,MST,LSH,txt,gleam,ico,ICO,Q:Object.assign({},Q0,Q1,Q2,Q3,Q4,Q5),eyeAt,bEye,baseTurtle,bShell,bHead,bTail,bFoot,BH,BSK,darkSk:P0(BSK)};})();
+/* ---- Perlen-Kiosk v0.91: Marktstand im offenen Meer (Raum 180×92) ---- */
+const SHP={
+bg(g){F(g,'M-60 -120L240 -120L240 160L-60 160Z','#2c8dbb');F(g,'M-60 40L240 40L240 160L-60 160Z','#23749f');for(const d of['M-20 -120L10 -120L-24 92L-60 92Z','M196 -120L216 -120L240 92L204 92Z'])F(g,d,'rgba(200,242,255,.16)');
+ F(g,'M-60 74Q-40 48 -20 58Q-4 44 14 62L14 100L-60 100Z','#1c5f86');F(g,'M166 66Q184 44 200 58Q220 46 240 66L240 100L166 100Z','#1c5f86');
+ /* Rückwand mit Regal */F(g,'M12 10L168 10L168 80L12 80Z','#1f4a66');for(let x=12;x<168;x+=13)F(g,`M${x} 10L${x+1.1} 10L${x+1.1} 80L${x} 80Z`,'#183c54');
+ F(g,'M96 46.5L164 46.5L164 50L96 50Z','#4f3a34');F(g,'M96 50L164 50L164 51.4L96 51.4Z','#15303f');
+ for(const[x,h,c]of[[101,12,'#3f7f9e'],[151,14,'#3f7f9e'],[139,9,'#54809a']]){F(g,`M${x} ${46.5-h}L${x+10} ${46.5-h}L${x+10} 46.5L${x} 46.5Z`,c);F(g,`M${x+1.4} ${44.6-h}L${x+8.6} ${44.6-h}L${x+8.6} ${46.5-h}L${x+1.4} ${46.5-h}Z`,'#6a4c40');for(let i=0;i<5;i++)O(g,x+2.6+(i%3)*2.4,45-Math.floor(i/3)*2.6,1.3,'#9cc4d6');}
+ /* Pfosten */for(const x of[7,166])N(g,`M${x} -4L${x+8} -4L${x+8.6} 100L${x-.6} 100Z`,'#a86e3c',{s:.8,lw:1.8,in:()=>L(g,`M${x+3} 20L${x+3} 44M${x+5.4} 52L${x+5.4} 80`,.8,'#7a4a26')});
+ for(const[x,y]of[[8.6,60],[13,66],[168,34],[172.6,40]]){N(g,circ(x,y,2.4),'#e8dcc4',{s:.4,lw:1});O(g,x,y,.9,'#7a6a58');}
+},
+/* Markise und Tresen liegen vor dem Verkäufer */
+top(g,t){const n=10,w=17.6,x0=2;for(let i=0;i<n;i++){const x=x0+i*w,a=Math.sin(t*1.3+i*.7)*.7,d=`M${x} -3L${x+w} -3L${x+w} 14Q${x+w/2} ${23+a} ${x} 14Z`;N(g,d,i%2?'#fff4e0':'#f0465a',{s:.9,lw:1.7});}N(g,'M-1 -6L181 -6L181 1L-1 1Z','#a86e3c',{s:.7,lw:1.7});},
+counter(g){N(g,'M-3 71L183 71L183 79.4L-3 79.4Z','#d08c4e',{s:1,lw:2,in:()=>L(g,'M14 75.4L52 75.4M74 76.8L112 76.8M130 75L166 75',.8,'#9c5f2e')});N(g,'M2 79.4L178 79.4L178 130L2 130Z','#a86e3c',{s:1.2,lw:2,in:()=>{for(let x=20;x<178;x+=19.6)L(g,`M${x} 79L${x} 130`,1.1,'#7a4a26');F(g,'M0 79.4L180 79.4L180 82.4L0 82.4Z','#7a4a26');}});
+ for(const[x,c]of[[24,'#ff8a9a'],[156,'#ffc85a']])T(g,x,90.6,0,.9,()=>N(g,'M0 6.4L-7 1Q-8 -7 0 -7.4Q8 -7 7 1Z',c,{s:.6,lw:1.5,in:()=>L(g,'M0 6L-4 -5M0 6L0 -7M0 6L4 -5',.8,P(c)[1])}));},
+/* Kugelfisch von vorn: p = Aufpusten 0–1, a = Atmung, f = Flossenschlag */
+fish(g,p,a,f,bl,px,hp,Q){const C='#ffb63c',k=1.12+p*.17+a*.012,R=(q,r)=>[Math.cos(q)*r*1.1,Math.sin(q)*r];g.save();g.scale(k,k);
+ for(const s of[-1,1]){g.save();g.scale(s,1);T(g,21.5,3,f*.4+.06,1,()=>N(g,'M-2 -4.6Q7 -10.6 13 -5.4Q11.4 -2.4 13.6 .6Q11.4 3 12 6.2Q5.6 9 -2 4.4Z','#ff8a3a',{s:.7,lw:1.6,in:()=>L(g,'M1 -1L10.4 -4M1.4 .6L11 .8M1 2.2L9.6 4.8',.9,'#c85a1c')}));g.restore();}
+ for(let i=0;i<20;i++){const q=i*Math.PI/10+.16;if(q>1.05&&q<2.1)continue;const l=22+5.4+p*4.4,b=.115,A=R(q-b,20.5),B=R(q,l),D=R(q+b,20.5);N(g,`M${A}L${B}L${D}Z`,Math.sin(q)>.35?'#fff0d0':'#e8902a',{s:.3,lw:1.3});}
+ N(g,'M-24 0Q-24 -21.6 0 -21.6Q24 -21.6 24 0Q24 21.6 0 21.6Q-24 21.6 -24 0Z',C,{s:1.4,lw:2,in:()=>{F(g,'M-26 4Q-14 9 0 8.4Q14 9 26 4L26 26L-26 26Z','#fff2d6');for(const[x,y,r]of[[-15,-13,2.4],[-9.6,-17,1.7],[15.6,-12.4,2.4],[9.8,-17.4,1.6],[-19.6,-5.6,1.8],[19.8,-5,1.8]])O(g,x,y,r,'#e0852a');F(g,'M-26 16Q0 25 26 14L26 26L-26 26Z','rgba(150,90,60,.22)');}});
+ for(const x of[-8.6,8.6])eye(g,{x,y:-3.4,r:6.2,ry:6,sk:C,m:hp?'happy':'proud',p:'#1a1014'},bl,px,.1);
+ for(const x of[-17.4,17.4])O(g,x,5.6,2.6,'rgba(255,110,90,.5)',1.7);
+ if(hp||p>.4)N(g,'M-4.4 6.4Q0 7.6 4.4 6.4Q4 12.6 0 12.6Q-4 12.6 -4.4 6.4Z','#7a1a2c',{s:.3,lw:1.4,in:()=>F(g,'M-3 5.6L3 5.6L2.6 8.4L-2.6 8.4Z','#fff')});else{L(g,'M-4.6 7.4Q0 10.6 4.6 7.4',1.5);N(g,'M-1.9 8.6L1.9 8.6L1.6 11L-1.6 11Z','#fff',{s:.2,lw:1});}
+ /* Perlenkette */for(let i=0;i<9;i++){const u=(i-4)/4,x=u*17,y=17.6-u*u*5.2;N(g,circ(x,y,2.05),'#fbf4ff',{s:.4,lw:1.05});}
+ /* grüner Kassierer-Schirm */N(g,'M-19.4 -10.6Q0 -20.6 19.4 -10.6L18.6 -14.6Q0 -25 -18.6 -14.6Z','#fff4e0',{s:.4,lw:1.4});N(g,'M-20.4 -10Q0 -20 20.4 -10Q23.4 -7.4 21.6 -5.6Q0 -14.4 -21.6 -5.6Q-23.4 -7.4 -20.4 -10Z','#3fbf7a',{s:.8,lw:1.6,in:()=>F(g,'M-15 -12.6L-10 -14.8L-13 -4L-18 -4Z','rgba(255,255,255,.45)')});g.restore();},
+/* Schatztruhe voller Perlen, l = Glitzerphase */
+chest(g,t){N(g,'M-20 -19L20 -19Q22 -30 0 -31Q-22 -30 -20 -19Z','#8a5230',{s:.9,lw:1.8});F(g,'M-17.6 -19L17.6 -19Q18 -26.4 0 -27Q-18 -26.4 -17.6 -19Z','#4a2a1c');
+ for(const[x,y,r]of[[-13,-16,4],[13,-16,4],[-5,-18,4.6],[5.6,-18.4,4.8],[0,-22,4.6],[-9,-20.6,3.8],[10,-20.8,3.8]])N(g,circ(x,y,r),'#fdf6ff',{s:.7,lw:1.4});
+ N(g,'M-20.4 -14.6L20.4 -14.6L18.6 0L-18.6 0Z','#b06a38',{s:1,lw:1.9,in:()=>{F(g,'M-14.6 -16L-9.6 -16L-9 2L-13.6 2Z','#ffc83a');F(g,'M9.6 -16L14.6 -16L13.6 2L9 2Z','#ffc83a');}});N(g,'M-4 -15.6L4 -15.6L3.4 -7L-3.4 -7Z','#ffc83a',{s:.5,lw:1.4});O(g,0,-11.4,1.2,NI);
+ const u=(t*.6)%1,q=[[-5,-20],[10,-22],[1,-25],[-12,-18]][Math.floor(t*.6)%4];spark(g,q[0],q[1],5*Math.sin(u*Math.PI),'#fff');},
+/* Ware je Reiter */
+ware(g,k,t){if(k==='boni'){SHP.chest(g,t);return;}g.fillStyle='rgba(30,12,4,.3)';g.beginPath();g.ellipse(1,.4,20,2.6,0,0,7);g.fill();N(g,'M-17 -4Q0 -8.6 17 -4L18 0L-18 0Z','#f0465a',{s:.6,lw:1.7});const b=Math.sin(t*1.8)*1;T(g,0,-24+b,k==='ab'?.5:0,k==='flut'?1.5:1.6,()=>{g.translate(-12,-12);ICO[k==='ab'?'🚀':k==='flut'?'🌊':'🧪'](g);});if(k==='flut')T(g,14,-36+b,Math.sin(t)*.2,.8,()=>{g.translate(-12,-12);ICO['⭐'](g);});}
+};
+return {mix,SHP,WB,LG,MUL,BOS,VOR,VEY,GUN,MST,LSH,txt,gleam,ico,ICO,Q:Object.assign({},Q0,Q1,Q2,Q3,Q4,Q5),eyeAt,bEye,baseTurtle,bShell,bHead,bTail,bFoot,BH,BSK,darkSk:P0(BSK)};})();
 const SCRAPICON=NEU.ico('scrap'),WSICON=NEU.ico('🔧');
 const gold=(g,y0,y1)=>lg(g,y0,y1,'#fff0a0','#d99a10');
 function drawGun(g,k){(NEU.GUN[k]||NEU.GUN.std)(g);}
@@ -4327,8 +4369,8 @@ function modal(title,html,btns){
   for(const [label,fn] of btns){const b=document.createElement('button');b.className='pillbtn'+(/lösch|Ja, |aufgeben|zurücksetzen/i.test(label)?' dng':btns.indexOf(btns.find(x=>x[0]===label))===pri?' pri':'');b.textContent=label;b.onclick=()=>{$('modal').classList.remove('show','mnu');fn&&fn();};row.appendChild(b);}
   $('modal').classList.add('show');
 }
-let legTab='boni',legCat='kampf';const abOpen=new Set();
-const LCATS=[['kampf','Kampf',['dmg','rate','arm']],['leben','Überleben',['hp']],['geld','Wirtschaft',['coin']],['boss','Boss-Kampf',['tough','stam','refl','nemesis']],['komfort','Komfort',['fin','equip','auto','abauto']],['fort','Fortschritt',['start']]];
+let legTab='boni';const abOpen=new Set();
+const LCATS=[['kraft','Stärker werden',['dmg','hp','rate','coin','start','arm']],['boss','Gegen Bosse',['tough','stam','refl','nemesis']],['komfort','Von allein',['fin','equip','auto','abauto']]];
 const LINFO={arm:'Besser Arm dran als Arm ab: Mit der Kalamari-Kombo hält ein zweiter Tentakel eine dritte Waffe',dmg:'mehr Schaden für alle Schüsse',rate:'höhere Schussrate',hp:'mehr maximales Leben',coin:'mehr Münzen pro Abschuss',start:'Startstufe – gilt sofort und nach jedem Neustart',fin:'Schildkröte schwimmt selbst zu Pfandbons · ab Lv 3 weicht sie Bossangriffen manchmal selbst aus (25 %, +5 % je Stufe, kostet Ausdauer)',auto:'kauft Upgrades automatisch – Schalter „Auto“ bei den Upgrades',equip:'legt neue Beute automatisch an, wenn sie besser ist – Legendäres bleibt',tough:'du hältst mehr Boss-Treffer aus',stam:'mehr Panzer-Rollen am Stück im Bosskampf',refl:'längere Unverwundbarkeit beim Rollen, perfektes Ausweichen gelingt leichter',nemesis:'mehr Schaden gegen Bosse',abauto:'Fähigkeiten zünden automatisch, wenn die Power voll ist'};
 const pct=v=>v<10?'+'+Math.round((v-1)*100)+' %':'×'+(v<1000?dec(v,1):fmt(v));
 function legVal(id,l){switch(id){case 'dmg':return pct(LD(l));case 'hp':return pct(LH(l));case 'coin':return pct(LC(l));case 'rate':return pct(Math.pow(1.05,l));
@@ -4405,27 +4447,44 @@ function mdSync(){const want=!!mdCloser();if(want&&!mdCW&&window.CloseWatcher){t
  m.addEventListener('click',e=>{if(e.target===m&&mdDown)mdClose();mdDown=false;});
  if(!window.CloseWatcher)document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tutOn&&!$('story')&&mdCloser())mdClose();});}
 function closeSheet(){$('modal').classList.remove('show','sheet','mnu');}
+/* ================= v0.91 Perlen-Shop als Marktstand =================
+   Szene (NEU.SHP) oben im Scrollbereich, Reiter bleiben beim Scrollen stehen, Boni als offene Warenkarten. Preise und Wirkung unverändert. */
+const SHC=document.createElement('canvas'),shx=SHC.getContext('2d'),SH={bg:null,t:0,last:0,run:0,p:0,pv:0,bl:2,buy:9,fly:[],bu:[],q:'',qt:0,look:0,lt:''};SHC.id='shcv';const shInfo=new Set();
+const SHQ={boni:['Willkommen bei Perla!','Perlen gegen Kraft. Fairer Deal!','Alles frisch aus der Tiefe.','Hält ewig. Versprochen!'],ab:['Mit Wumms oder ohne? Mit!','Bitte nicht im Laden zünden.'],flut:['Einmal alles neu? Mutig!','Sterne sind was für Geduldige.'],lab:['Nicht schütteln!','Tüftel hat das getestet. Fast.'],kauf:['Gute Wahl!','Danke! Beehr mich wieder.','Das steht dir!','Puh, schwere Perlen!','Umtausch ausgeschlossen.'],tap:['He! Nicht pusten!','Ich bin nur vollschlank.','Kitzelt!']};
+function shSay(k){if(!quipOn())return;const l=SHQ[k].filter(x=>x!==SH.q);SH.q=pick(l);SH.qt=k==='kauf'?1.9:3.6;const b=$('shq');if(b){b.textContent=SH.q;b.className='on';}}
+function shBuy(){SH.buy=0;SH.pv=9;if(SH.qt<=.4||Math.random()<.35)shSay('kauf');for(let i=0;i<(LQ()?3:6);i++)SH.fly.push({t:-i*.045,x:rnd(20,60),y:-20,a:rnd(-6,6)});}
+function shOpen(){const w=$('box').querySelector('.shs');if(!w)return;w.prepend(SHC);const b=$('shq');if(SH.lt!==legTab||!SH.run){SH.lt=legTab;shSay(legTab);}else if(SH.qt>0&&b){b.textContent=SH.q;b.className='on now';}SHC.onclick=()=>{SH.pv=11;sfx('pop','ente');shSay('tap');};if(!SH.run){SH.run=1;SH.last=performance.now();requestAnimationFrame(shLoop);}}
+function shLoop(n){if(!SHC.isConnected||!$('modal').classList.contains('show')){SH.run=0;return;}requestAnimationFrame(shLoop);if(n-SH.last<(SH.buy>1.5&&Math.abs(SH.pv)<.3||S.saver||LQ()?31:15))return;const dt=clamp((n-SH.last)/1000,0,.05);SH.last=n;SH.t+=dt;SH.buy+=dt;if(SH.qt>0&&(SH.qt-=dt)<=0){const b=$('shq');if(b)b.className='';}const sc=SHC.closest('.lscroll');if(sc&&sc.scrollTop>SHC.clientHeight)return;shPaint(dt);}
+function shPaint(dt){const W=NEU.SHP,p=SHC.parentNode,w=p.clientWidth,h=p.clientHeight,D=Math.min(LQ()?2:3,devicePixelRatio||1),c=shx,t=gRM?0:SH.t;if(!w)return;if(SHC.width!==Math.round(w*D)||SHC.height!==Math.round(h*D)){SHC.width=Math.round(w*D);SHC.height=Math.round(h*D);SH.bg=null;}
+ const s=Math.min(w/180,h/92),ox=(w-180*s)/2,oy=4*s,set=g=>{g.setTransform(D*s,0,0,D*s,ox*D,oy*D);g.lineJoin=g.lineCap='round';};
+ if(!SH.bg){SH.bg=document.createElement('canvas');SH.bg.width=SHC.width;SH.bg.height=SHC.height;const g=SH.bg.getContext('2d');set(g);W.bg(g);SH.fg=document.createElement('canvas');SH.fg.width=SHC.width;SH.fg.height=SHC.height;const f=SH.fg.getContext('2d');set(f);W.counter(f);W.top(f,0);}
+ c.setTransform(1,0,0,1,0,0);c.drawImage(SH.bg,0,0);set(c);
+ /* Aufpusten federt nach */SH.pv+=(-SH.p*150-SH.pv*8)*dt;SH.p=clamp(SH.p+SH.pv*dt,-.25,1.2);if(gRM)SH.p=0;SH.bl-=dt;if(SH.bl<-.13)SH.bl=rnd(1.8,4.6);const lk=SH.buy<1.4?0:Math.sin(t*.5)>.3?.9:Math.sin(t*.5)<-.6?-.9:0;SH.look+=(lk-SH.look)*Math.min(1,dt*6);
+ c.save();c.translate(54,47+(gRM?0:Math.sin(t*1.5)*1.3));W.fish(c,Math.max(0,SH.p),gRM?0:Math.sin(t*1.5+1),gRM?0:Math.sin(t*(SH.buy<1?16:4.4)),SH.bl<0,SH.look,SH.buy<1.3);c.restore();
+ c.setTransform(1,0,0,1,0,0);c.drawImage(SH.fg,0,0);set(c);c.save();c.translate(128,74);W.ware(c,legTab,t);c.restore();
+ for(const q of SH.fly){q.t+=dt;if(q.t<0)continue;const u=Math.min(1,q.t/.5),x=q.x+(54+q.a-q.x)*u,y=-10+76*u-Math.sin(u*Math.PI)*16;c.fillStyle='#1a1014';c.beginPath();c.arc(x,y,3.6,0,7);c.fill();c.fillStyle='#fdf6ff';c.beginPath();c.arc(x,y,2.7,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x-.9,y-.9,.9,0,7);c.fill();}SH.fly=SH.fly.filter(q=>q.t<.5);
+ if(!gRM&&Math.random()<dt*(SH.buy<.6?14:.9))SH.bu.push({x:54+rnd(-20,20),y:44,v:rnd(12,24),r:rnd(1,2.6),w:rnd(0,6)});for(const q of SH.bu){q.y-=q.v*dt;q.w+=dt*4;const x=q.x+Math.sin(q.w)*1.4;c.fillStyle='rgba(200,240,255,.28)';c.strokeStyle='rgba(235,250,255,.85)';c.lineWidth=.9;c.beginPath();c.arc(x,q.y,q.r,0,7);c.fill();c.stroke();}SH.bu=SH.bu.filter(q=>q.y>-14).slice(-30);}
+const SHN={dmg:'Schaden',hp:'Leben',rate:'Tempo',coin:'Münzen',start:'Start',arm:'Waffen',tough:'Boss-Treffer',stam:'Rollen',refl:'Schutz',nemesis:'Boss-Schaden',fin:'Schwimmen',equip:'Anlegen',auto:'Upgrades',abauto:'Zünden'};
+/* Boni als Karten: Bild, Wert jetzt › danach, Preis. Antippen zeigt die Erklärung */
+function shBoni(P){let h='';for(const[cid,n,ids0]of LCATS){const ids=ids0.filter(x=>x!=='arm'||(S.album||{}).kalamari);h+='<h3 class="shh">'+n+'</h3><div class="shg">';
+ for(const id of ids){const i=LEG.findIndex(u=>u.id===id),u=LEG[i],l=S.L[id]||0,mx=u.max?u.max():Infinity,c=legCost(u,l),full=l>=mx,ok=!full&&S.pearls>=c,km=KOMF.includes(id)&&l>0,off=km&&!kon(id),op=shInfo.has(id),v=legVal(id,l),nx=legVal(id,l+1);
+  h+='<div class="shc'+(ok?' can':'')+(full&&id!=='start'?' full':'')+'" data-in="'+id+'"><div class="shi"><span><img src="'+u.icon+'" alt=""></span><div><b>'+u.name+'</b>'+'<small>'+SHN[id]+(l?' · '+l+(mx<Infinity?'/'+mx:''):'')+'</small>'+'</div></div>'
+   +(op?'<p class="shx">'+LINFO[id]+'</p>':'<p class="shv"><b'+(off?' class="off"':'')+'>'+(off?'aus':v)+'</b>'+(full?'':'<i>› '+nx+'</i>')+'</p>')
+   +(km?'<button class="ktog'+(off?'':' on')+'" data-kt="'+id+'" aria-pressed="'+!off+'"><i></i><span>'+(off?'Aus':'An')+'</span></button>':'')
+   +(full?(km&&id!=='start'?'':'<span class="shm">'+(id==='start'?'Beste Stufe steigern':'Ausverkauft')+'</span>'):'<button class="shb buy" data-i="'+i+'"'+(ok?'':' disabled')+' aria-label="'+u.name+' kaufen">'+P+fmt(c)+'</button>')+'</div>';}
+ h+='</div>';if(cid==='kraft'&&S.stage<startStage())h+='<button class="bigbtn gold wide" id="jump">Jetzt auf Stufe '+startStage()+' springen</button>';}
+ return h+'<p class="lnote">Perlen-Boni bleiben für immer, auch nach einem Neustart. Tippe eine Karte an, um mehr zu erfahren.</p>';}
 function legacyModal(tab){
   const keepSc=!tab&&$('modal').classList.contains('show')&&!!$('legClose'),oldSc=keepSc&&$('box').querySelector('.lscroll')?$('box').querySelector('.lscroll').scrollTop:0;
   if(tab)legTab=tab;
   const box=$('box'),p=legPearls(),P='<img src="'+PEARLICON+'" alt="">';
   $('modal').classList.add('sheet');
   let h='<button class="xbtn" id="legClose" aria-label="Schließen">✕</button><h2 class="o atitle">Perlen-Shop</h2>';
-  h+='<div class="rcard"><img src="'+PEARLICON+'" alt=""><div class="rt"><span>Vermächtnis-Belohnung</span><b class="o">+'+fmt(p)+'</b><small>'+(p>0?'Beste Stufe: '+Math.max(S.bestEver||0,S.runBest||0,S.best||0):'Perlen gibt es für Fortschritt über deine Startstufe '+runStart()+' hinaus')+'</small></div>'+
-    '<button class="bigbtn gold" id="legGo"'+(p>0?'':' disabled')+'>Neustart</button></div>';
-  h+='<div class="sbar"><div class="seg"><button class="'+(legTab==='boni'?'sel':'')+'" data-lt="boni">Boni</button><button class="'+(legTab==='ab'?'sel':'')+'" data-lt="ab">Fähigkeiten</button><button class="'+(legTab==='flut'?'sel':'')+'" data-lt="flut">Flut</button><button class="'+(legTab==='lab'?'sel':'')+'" data-lt="lab">Labor</button></div><div class="ppill">'+P+'<b>'+fmt(S.pearls)+'</b></div></div><div class="lscroll">';
+  h+='<div class="ppill wsp">'+P+'<b>'+fmt(S.pearls)+'</b></div><div class="lscroll shl"><div class="shs"><div id="shq" aria-live="polite"></div></div>';
+  h+='<div class="sbar shr"><div class="seg">'+[['boni','Boni'],['ab','Fähigkeiten'],['flut','Flut'],['lab','Labor']].map(([k,n])=>'<button class="'+(legTab===k?'sel':'')+'" data-lt="'+k+'">'+n+'</button>').join('')+'</div></div><div class="gzs">';
   if(legTab==='boni'){
-    const SHORT={dmg:'Schaden',rate:'Tempo',hp:'Leben',coin:'Münzen',start:'Start',fin:'Flossen',auto:'Autopilot',abauto:'Fähigkeiten',equip:'Ausrüstung',tough:'Treffer',stam:'Rollen',refl:'Reflex',nemesis:'Boss-Schaden',arm:'Arme'};
-    for(const [cid,n,ids0] of LCATS){const ids=ids0.filter(x=>x!=='arm'||(S.album||{}).kalamari);const can=ids.some(x=>{const u=LEG.find(q=>q.id===x),l=S.L[x]||0;return (!u.max||l<u.max())&&S.pearls>=legCost(u,l);}),op=legCat===cid;
-      h+='<div class="lacc'+(op?' open':'')+'"><button class="lhd" data-cat="'+cid+'"><span class="ln">'+n+'</span><span class="ls">'+ids.map(x=>SHORT[x]+' '+(KOMF.includes(x)&&(S.L[x]||0)>0&&!kon(x)?'aus':legVal(x,S.L[x]||0))).join(' · ')+'</span>'+(can?'<i class="ld"></i>':'')+'<span class="lc">›</span></button>';
-      if(op){h+='<div class="lbody">';
-    for(const id of ids){const i=LEG.findIndex(u=>u.id===id),u=LEG[i],l=S.L[id]||0,mx=u.max?u.max():Infinity,c=legCost(u,l),full=l>=mx,ok=!full&&S.pearls>=c;
-      h+='<div class="bcard'+(ok?' can':'')+'"><div class="bic"><img src="'+u.icon+'" alt=""><span class="lvb">Lv '+l+'</span></div><div class="bt"><b>'+u.name+'</b><span class="bv o">'+(KOMF.includes(id)&&l>0&&!kon(id)?'aus'+(id==='fin'?' · '+legVal(id,l):''):legVal(id,l))+'</span><small>'+LINFO[id]+(full?'':' · nächste: '+legVal(id,l+1))+'</small></div>'+
-        (KOMF.includes(id)&&l>0?'<div class="bcol">'+(full?'':'<button class="ubtn buy sm" data-i="'+i+'"'+(ok?'':' disabled')+'><span>Upgrade</span><em>'+P+fmt(c)+'</em></button>')+'<button class="ktog'+(kon(id)?' on':'')+'" data-kt="'+id+'"><i></i><span>'+(kon(id)?'An':'Aus')+'</span></button></div>':
-        '<button class="ubtn buy" data-i="'+i+'"'+(ok?'':' disabled')+'>'+(full?(id==='start'?'<span>Beste Stufe<br>steigern</span>':'<span>Max</span>'):'<span>Upgrade</span><em>'+P+fmt(c)+'</em>')+'</button>')+'</div>';
-      if(id==='start'&&S.stage<startStage())h+='<button class="bigbtn gold wide" id="jump">Jetzt auf Stufe '+startStage()+' springen</button>';}
-      h+='</div>';}h+='</div>';}
-    h+='<p class="lnote">Perlen-Boni bleiben für immer. Beim Neustart gehen Münzen, Upgrades, Stufe und Ausrüstung verloren – nur Perlen und Perlen-Boni bleiben.</p>';
+    h+='<div class="rcard"><img src="'+PEARLICON+'" alt=""><div class="rt"><span>Vermächtnis</span><b class="o">+'+fmt(p)+'</b><small>'+(p>0?'Beste Stufe: '+Math.max(S.bestEver||0,S.runBest||0,S.best||0):'Perlen gibt es ab Stufe '+(runStart()+1))+'</small></div><button class="bigbtn gold" id="legGo"'+(p>0?'':' disabled')+'>Neustart</button></div>';
+    h+=shBoni(P);
   }else if(legTab==='lab'){h+=labHtml();
   }else if(legTab==='flut'){const n=starsFor(S.best);
     let tip='';if(n<10){let b=200;while(starsFor(b)<10&&b<5000)b++;tip='<small class="ftip">Lohnt sich meist erst ab Stufe '+b+' (⭐ 10+)</small>';}
@@ -4448,22 +4507,22 @@ function legacyModal(tab){
       else{const full=S.eqAb.length>=S.slots&&S.slots>1;btns='<div class="bcol">'+(eq?'<button class="pillbtn abEq on" data-ab="'+id+'">✓ Platz '+(S.eqAb.indexOf(id)+1)+'</button>':full?'<div class="slotpick"><button class="pillbtn abEq" data-ab="'+id+'" data-sl="0">→ 1</button><button class="pillbtn abEq" data-ab="'+id+'" data-sl="1">→ 2</button></div>':'<button class="pillbtn abEq" data-ab="'+id+'">Ausrüsten</button>')+(l<ABMAX?'<button class="pillbtn abUp" data-ab="'+id+'"'+(S.pearls>=abUp(l)?'':' disabled')+'>Lv+ '+P+fmt(abUp(l))+'</button>':'<span class="maxl">Max</span>')+'</div>';}
       h+='<div class="bcard ab2'+(eq?' eq':'')+'"><div class="bic"><img src="'+AB_URL[id]+'" alt="">'+(l?'<span class="lvb">Lv '+l+'</span>':'')+'</div><div class="bt abt" data-a="'+id+'"><b>'+A.n+'</b><small>'+(op?A.d+(l>1?' Stärke +'+(l-1)*35+' %.':''):(l?'Tippen für Details':'Noch nicht freigeschaltet · Tippen für Details'))+'</small>'+(op?'<small class="quote">'+A.q+'</small>':'')+'</div>'+btns+'</div>';}
   }
-  h+='</div>';
-  box.innerHTML=icx(h);$('modal').classList.add('show');
+  h+='</div></div>';
+  box.innerHTML=icx(h);$('modal').classList.add('show');shOpen();
   box.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>legacyModal(b.dataset.lt));
-  box.querySelectorAll('.labGo').forEach(b=>b.onclick=()=>{labStart(b.dataset.lab);legacyModal('lab');});
-  box.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{legCat=legCat===b.dataset.cat?null:b.dataset.cat;legacyModal();});
+  box.querySelectorAll('.labGo').forEach(b=>b.onclick=()=>{labStart(b.dataset.lab);legacyModal();shBuy();});
+  box.querySelectorAll('.shc').forEach(b=>b.onclick=e=>{if(e.target.closest('button'))return;const id=b.dataset.in;shInfo.has(id)?shInfo.delete(id):shInfo.add(id);sfx('click');legacyModal();});
   box.querySelectorAll('.abt').forEach(b=>b.onclick=()=>{const id=b.dataset.a;abOpen.has(id)?abOpen.delete(id):abOpen.add(id);legacyModal();});
   box.querySelectorAll('.ktog').forEach(b=>b.onclick=()=>{const id=b.dataset.kt;S.koff=S.koff||{};S.koff[id]=!S.koff[id];sfx('click');save();ui(true);legacyModal();});
   box.querySelectorAll('.buy[data-i]').forEach(b=>b.onclick=()=>{const u=LEG[+b.dataset.i],l=S.L[u.id]||0,c=legCost(u,l);if(S.pearls<c||(u.max&&l>=u.max()))return;const m0=maxHP();S.pearls-=c;S.L[u.id]=l+1;if(u.id==='hp')S.hp+=maxHP()-m0;save();ui(true);
-    legacyModal();sfx('buy');buyFlash('.buy[data-i="'+b.dataset.i+'"]',1);{const q=$('box').querySelector('.buy[data-i="'+b.dataset.i+'"]');const c=q&&q.parentElement;if(c){c.classList.remove('bflash');void c.offsetWidth;c.classList.add('bflash');}}});
+    legacyModal();shBuy();sfx('buy');buyFlash('.buy[data-i="'+b.dataset.i+'"]',1);{const q=$('box').querySelector('.buy[data-i="'+b.dataset.i+'"]');const c=q&&q.parentElement;if(c){c.classList.remove('bflash');void c.offsetWidth;c.classList.add('bflash');}}});
   if($('jump'))$('jump').onclick=()=>{closeSheet();jumpTo();};
-  if($('slotBuy'))$('slotBuy').onclick=()=>{const sc=slotCost();if(S.pearls<sc)return;S.pearls-=sc;S.slots=2;save();ui(true);legacyModal();sfx('buy');buyFlash(null,1);};
-  box.querySelectorAll('.abBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,A=ABS[id];const ac=abCost(id);if(S.pearls<ac||(S.best||0)<(AB_MIN[id]||0))return;S.pearls-=ac;S.ab[id]=1;if(S.eqAb.length<S.slots)S.eqAb.push(id);save();ui(true);legacyModal();sfx('buy');buyFlash('[data-ab="'+id+'"]',1);});
-  box.querySelectorAll('.abUp').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,c=abUp(abLv(id));if(S.pearls<c||abLv(id)>=ABMAX)return;S.pearls-=c;S.ab[id]++;save();ui(true);legacyModal();sfx('buy');buyFlash('.abUp[data-ab="'+id+'"]',1);});
+  if($('slotBuy'))$('slotBuy').onclick=()=>{const sc=slotCost();if(S.pearls<sc)return;S.pearls-=sc;S.slots=2;save();ui(true);legacyModal();shBuy();sfx('buy');buyFlash(null,1);};
+  box.querySelectorAll('.abBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,A=ABS[id];const ac=abCost(id);if(S.pearls<ac||(S.best||0)<(AB_MIN[id]||0))return;S.pearls-=ac;S.ab[id]=1;if(S.eqAb.length<S.slots)S.eqAb.push(id);save();ui(true);legacyModal();shBuy();sfx('buy');buyFlash('[data-ab="'+id+'"]',1);});
+  box.querySelectorAll('.abUp').forEach(b=>b.onclick=()=>{const id=b.dataset.ab,c=abUp(abLv(id));if(S.pearls<c||abLv(id)>=ABMAX)return;S.pearls-=c;S.ab[id]++;save();ui(true);legacyModal();shBuy();sfx('buy');buyFlash('.abUp[data-ab="'+id+'"]',1);});
   box.querySelectorAll('.abEq').forEach(b=>b.onclick=()=>{const id=b.dataset.ab;if(b.dataset.sl!=null&&!S.eqAb.includes(id))S.eqAb[+b.dataset.sl]=id;else if(S.eqAb.includes(id))S.eqAb=S.eqAb.filter(x=>x!==id);else if(S.eqAb.length<S.slots)S.eqAb.push(id);else S.eqAb[S.eqAb.length-1]=id;save();ui(true);legacyModal();});
   $('legClose').onclick=closeSheet;
-  box.querySelectorAll('.skBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,c=skCost(id),k=SK[id];if((S.stars||0)<c||(k.max&&skL(id)>=k.max))return;S.stars-=c;S.sk[id]=skL(id)+1;save();ui(true);legacyModal();});
+  box.querySelectorAll('.skBuy').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,c=skCost(id),k=SK[id];if((S.stars||0)<c||(k.max&&skL(id)>=k.max))return;S.stars-=c;S.sk[id]=skL(id)+1;save();ui(true);legacyModal();shBuy();});
   if($('floodGo'))$('floodGo').onclick=()=>{const n=starsFor(S.best);if(n<=0)return;closeSheet();modal('Große Flut auslösen?','Du erhältst <b>⭐ '+n+' Seesterne</b>. <b>Alles</b> wird zurückgesetzt: Münzen, Upgrades, Ausrüstung, Stufe, beste Stufe, Perlen und Perlen-Boni. Bleiben: Seesterne, Album, Erfolge, Fähigkeiten, Flossen-Training und Autopilot.',[['Abbrechen',()=>legacyModal('flut')],['FLUTEN!',()=>flood()]]);};
   if($('legGo'))$('legGo').onclick=()=>{if(p<=0)return;closeSheet();askRebirth(p,()=>legacyModal());};
   if(keepSc){const l=box.querySelector('.lscroll');if(l)l.scrollTop=oldSc;}
@@ -4711,7 +4770,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.90</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.91</b></div></div>'
   +'<div class="mgr" style="margin-top:10px"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSave">💾 Spielstände<em>›</em></button></div>'
   +sndRows()
   +'<div class="mft">Turtle Recall · Pete GameStudios<small>Dein Spielstand liegt nur auf diesem Gerät – sichere ihn ab und zu.</small>'+(ios?'<small>Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ – dann startet das Spiel wie eine App.</small>':'')+'</div>';
@@ -4739,7 +4798,7 @@ function gzTabs(){const b=$('box'),w=b.querySelector('.rseg,.sbar .seg,.tabs.t3'
   if(!g.m){if(Math.hypot(dx,dy)<4)return;
    if(GZ.hold)g.m='n';
    else if(dy>Math.abs(dx)*1.2&&g.sc.every(s=>s.scrollTop<=0)&&gzAll()){g.m='y';g.el=g.tip||box;}
-   else if(Math.abs(dx)>Math.abs(dy)*1.4&&!g.hs&&!g.tip){const T=gzTabs(),bk=box.querySelector('.gback'),gw=!!box.querySelector('.gw');g.T=T&&(!gw||g.bag)?T:null;g.bk=bk;if(g.T||bk&&dx>0){g.m='x';g.el=box.querySelector('.lscroll,.bag')||box;}else g.m='n';}
+   else if(Math.abs(dx)>Math.abs(dy)*1.4&&!g.hs&&!g.tip){const T=gzTabs(),bk=box.querySelector('.gback'),gw=!!box.querySelector('.gw');g.T=T&&(!gw||g.bag)?T:null;g.bk=bk;if(g.T||bk&&dx>0){g.m='x';g.el=box.querySelector('.gzs')||box.querySelector('.lscroll,.bag')||box;}else g.m='n';}
    else g.m='n';
    if(g.m!=='n')gzStop();}
   if(g.m==='n')return;if(e.cancelable)e.preventDefault();
@@ -4750,7 +4809,7 @@ function gzTabs(){const b=$('box'),w=b.querySelector('.rseg,.sbar .seg,.tabs.t3'
    const fin=()=>{free(q.el);const b=gzAll();if(b)b.click();};sfx('click');if(gRM||!q.el.animate){fin();return;}q.el.style.transform='translateY('+innerHeight+'px)';let done=0;const f1=()=>{if(!done){done=1;fin();}};q.el.animate([{transform:'translateY('+q.d+'px)'},{transform:'translateY('+innerHeight+'px)'}],{duration:190,easing:'ease-in'}).onfinish=f1;setTimeout(f1,260);return;}
   const go=!off&&(Math.abs(q.d)>70||Math.abs(q.d)>28&&v>.35),nx=q.T&&q.T.l[q.T.i+(q.d<0?1:-1)];
   if(!go||!nx&&!(q.d>0&&q.bk)){anim(q.el,[{transform:q.el.style.transform},{transform:'none'}],160);free(q.el);return;}
-  free(q.el);sfx('click');(nx||q.bk).click();anim(box.querySelector('.lscroll,.bag')||box,[{transform:'translateX('+(q.d<0?60:-60)+'px)',opacity:.25},{transform:'none',opacity:1}],190);};
+  free(q.el);sfx('click');(nx||q.bk).click();anim(box.querySelector('.gzs')||box.querySelector('.lscroll,.bag')||box,[{transform:'translateX('+(q.d<0?60:-60)+'px)',opacity:.25},{transform:'none',opacity:1}],190);};
  m.addEventListener('touchend',end);m.addEventListener('touchcancel',end);}
 /* Halten: Kaufknöpfe kaufen weiter, Beute bekommt ein Schloss */
 let gzT=0,gzEl=null;
@@ -4826,9 +4885,9 @@ const TUT=[
  {k:'riff',ic:'🪸',n:'Mein Riff',st:15,t:'Baue mit Münzen ein eigenes Riff. Jedes Teil gibt einen dauerhaften Bonus, der auch nach einem Neustart bleibt.',
   s:[[0,'#riffBtn','Ein türkiser Punkt heißt: Du kannst etwas ausbauen.'],[()=>riffModal('riff'),'#rfAll,#box .rztabs','„Alles kaufen“ baut aus, was deine Münzen hergeben. Jedes Biom hat ein eigenes Riff.']]},
  {k:'leg',ic:'🔮',n:'Perlen-Shop',st:20,t:'Perlen sind das Wertvollste im Ozean. Hier tauschst du sie gegen Boni, die für immer bleiben, und gegen neue Fähigkeiten.',
-  s:[[0,'#legBtn','Hier geht es zum Perlen-Shop.'],[()=>{legCat='kampf';legacyModal('boni');},'#box .lacc .bcard,#box .lacc','Hier gibst du deine Perlen aus. Mit Schaden und Leben machst du am Anfang nichts falsch.'],[()=>legacyModal('ab'),'#box .seg','Unter „Fähigkeiten“ kaufst du neue Spezialangriffe und rüstest sie aus.']]},
+  s:[[0,'#legBtn','Hier geht es zum Perlen-Shop.'],[()=>legacyModal('boni'),'#box .shg','Das ist Perla. Bei ihr gibst du deine Perlen aus. Mit Schaden und Leben machst du am Anfang nichts falsch.'],[()=>legacyModal('ab'),'#box .seg','Unter „Fähigkeiten“ kaufst du neue Spezialangriffe und rüstest sie aus.']]},
  {k:'ws',ic:'🔧',n:'Werkstatt',st:30,t:'Bosse und verkaufte Waffen geben Schrott. Damit verbesserst du eine Marke, und alle ihre Teile werden stärker.',
-  s:[[0,'#wsBtn','Hier geht es zur Werkstatt.'],[()=>wsModal(),'#box .wbg','Tippe eine Marke an, dann liegt sie auf dem Amboss. Bei bunter Zahl trägst du gerade etwas davon.'],[()=>wsModal(),'#box .wbh','Jeder Schlag ist eine Stufe und kostet Schrott. Gedrückt halten schmiedet weiter.']]},
+  s:[[0,'#wsBtn','Hier geht es zur Werkstatt.'],[()=>wsModal(),'#box .wbg','Das ist Tüftel, dein Handwerker. Tippe eine Marke an, dann liegt sie auf dem Amboss. Bei bunter Zahl trägst du gerade etwas davon.'],[()=>wsModal(),'#box .wbh','Jeder Schlag ist eine Stufe und kostet Schrott. Gedrückt halten schmiedet weiter.']]},
  {k:'pets',ic:'🐬',n:'Meerestiere & Expeditionen',st:30,c:()=>PETS.some(p=>petL(p[0])>0),t:'Bosse lassen manchmal Meerestiere frei, die dir helfen. Schick sie auf Expeditionen, dann bringen sie Belohnungen mit, auch wenn das Spiel zu ist.',
   s:[[0,'#riffBtn','Deine Tiere wohnen im Riff.'],[()=>riffModal('pets'),'#box .petc:not(.lock),#box .petgrid','Jedes gefundene Tier gibt einen Bonus. Findest du es noch einmal, steigt seine Stufe.'],[()=>riffModal('exp'),'#box .rlist .rrow,#box .lscroll','Wähle eine Dauer und schick deine Crew los. Je länger, desto mehr Beute.']]},
  {k:'verm',ic:'🔁',n:'Vermächtnis',st:50,t:'Kommst du nicht mehr weiter, fang neu an. Münzen, Upgrades und Ausrüstung sind dann weg, dafür bekommst du Perlen. Mit denen geht es beim nächsten Mal deutlich weiter.',

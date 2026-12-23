@@ -18,7 +18,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.90</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.91</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -57,6 +57,8 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Verschmelzen v0.88 (ersetzt Erwachen, keine Perlen mehr, Wunsch von Patrick: **nur gleiche Teile**): zwei gleiche Legendäre (Waffen und Panzer) ziehen oder Knopf → Bestätigung `mgHtml()` → `mgDo()`. `S.cp[leg]` = Kopien (dauerhaft), Sterne `S.aw[leg]` bei 1/3/6 Kopien (`cpStars`), je Stern +25 % Schaden bzw. Leben (`AWM()`), Waffen zusätzlich stärkerer Effekt über `AW()`. `cpSync()` schreibt Funde gut, die es nicht mehr gibt (nach Vermächtnis/Flut): Kopien = `S.album[leg]-1` minus gleiche Teile in der Hand. Jeder legendäre Fund muss deshalb über `addLoot()` laufen. Nachgebaute (`it.rb`) zählen nicht. Ziehen: `mgLift/mgMove/mgEnd`, Zustand `GZ.drag`.
 - Werkstatt (eine Liste je Marke): `S.ws={lv:{marke},scrap}`, Panzer `wsH/wsRg/wsRed/wsCo`, `sRed()` (bleibt bei Sintflut), `wsL/wsD/wsR/wsJam/wsCost`, Schrott von Bossen (`addScrap`) und Waffenverkauf (`sellGain`, `scrapOf`), Fenster `wsModal()`, Knopf `wsBtn` ab Stufe 30.
 - Werkstatt-Szene v0.90: Unterwasser-Werkstatt im Schiffswrack, gezeichnet in `NEU.WB` (`bg` fest und zwischengespeichert, dazu `anvil/sign/jelly/fish/weed/hammer/fin/strap/boom/stamp`, Raum 180×112). Handwerker `MEI` = `mk({...})` wie ein Skin. Ablauf `wbHit()` (kauft eine Stufe) → `wbPaint(dt)` (Schlag in `WBS.hit`, Treffer bei 0,17 s), gewählte Marke `wbM`, Schleife `wbLoop()` läuft nur bei offenem Fenster. Werte `wbStats()`, Kacheln `.wbt`.
+- Perlen-Shop v0.91 (`legacyModal()`): Marktstand `NEU.SHP` (`bg`, `counter/top` als Vordergrund zwischengespeichert, `fish`, `ware` je Reiter), Schleife `shLoop()/shPaint()`, Kauf `shBuy()`, Sprüche `SHQ`/`shSay()` (Schalter „Sprüche“). Boni als Karten `shBoni()` mit Gruppen `LCATS`, Kurznamen `SHN`, Erklärung `LINFO` beim Antippen. Reiter `.shr` klebt oben, Wischen bewegt nur `.gzs`.
+- **Figuren:** Tüftel = Handwerker-Schildkröte in der Werkstatt, Perla = Kugelfisch im Perlen-Shop (Namen von Patrick), Meister Panzerbart = Erzähler.
 - **Gestaltung (von Patrick):** Alles spielt unter Wasser, also keine offenen Feuer, Holzböden oder Baustellen-Dinge. Tiere und Schildkröten behalten ihre normalen Flossen (`FT`), keine Menschenarme, keine neuen Flossenformen. Vor dem Zeigen prüfen, ob eine Form ungewollt anzüglich wirkt. Szenen brauchen ein großes Hauptmotiv statt vieler kleiner Dinge. Neue Orte immer erst als Vorschau zeigen.
 - Meerestiere `PETS` / `S.pets`, Futter `S.petF[seltenheit]` (Funde über MAX, `petFeed()`), Pech-Sicherung `S.petP` (spätestens jeder 40. Boss), Expeditionen `S.exp`, Labor `LAB` / `S.lab`.
 - iOS 26 zeichnet bei Home-Bildschirm-Web-Apps einen Streifen unten nicht. **Keine eigene Höhenberechnung** (`#app` bleibt `position:fixed; top:0; bottom:0`), sonst wird die Upgrade-Leiste abgeschnitten.
