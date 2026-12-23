@@ -800,6 +800,69 @@ html{font-synthesis-weight:none;-webkit-font-synthesis-weight:none}
 #modal.sheet .tip.abd2{left:10px;right:10px;bottom:max(16px,env(safe-area-inset-bottom));background:#fbf2dc;border:3px solid #0a1626;color:#2a2030;text-align:center;padding:16px 14px 12px}#abx .tbg{inset:-90px 0 0}.abb{height:128px;display:grid;place-items:center}.abb img{height:120px;width:200px;max-width:80%;object-fit:contain;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 4px 3px rgba(70,45,10,.45))}.abb.no img{filter:brightness(0) opacity(.16)}
 .abd2 h4{margin:8px 0 0;font:400 22px/1.1 "Lilita One",system-ui,sans-serif;color:#2a2030}.abd2>small{display:block;font:700 13px system-ui,sans-serif;color:#8a7350;margin:2px 0 4px}#box .abd2 p{margin:7px 0 0;font:500 14px/1.4 system-ui,sans-serif;color:#4a3a28}#box .abd2 p.fx{font-weight:700;color:#2a2030}#box .abd2 p.qu{font-style:italic;color:#b8283a}#box .abd2 p b{color:#e08a00;letter-spacing:1px}.box .abd2 .tbt .pillbtn{flex-direction:row;gap:5px;border:0!important;background:#e6d6b0!important;color:#2a2030!important}.box .abd2 .tbt .pillbtn.pri{background:#ffd23f!important}.box .abd2 .tbt .pillbtn:disabled{opacity:.5}
 @media(max-height:700px){.abreg button{height:36px;font-size:13.5px}.abreg button.sel{height:42px;font-size:14.5px}.abh h3{font-size:19px}.abg{gap:6px;padding:7px 0 4px}.abst>b{font-size:12px;padding-top:2px}.abf{min-height:44px}#abkr{width:60px;height:51px}}
+/* ================= v0.96 Einheitliches Aussehen =================
+   Ein Rahmen, eine Karte, ein Knopf, eine Schrift für alle Fenster. Neue Fenster nutzen diese Bausteine und bringen nur ihr eigenes Bild mit. */
+#modal{--ln:#0a1626;--kopf:#10395a;--kar:#16293d;--sch:#24405a;--sub:#a9c0d4;--gelb:#ffd23f;--akt:#2ec4b6}
+/* Rahmen: große Fenster immer volle Breite, Kopfstreifen gleich hoch */
+#modal:has(.mtop .mx){align-items:flex-end;padding:calc(env(safe-area-inset-top) + 8px) 0 0}
+#modal:has(.mtop .mx) .box{width:100%;max-width:480px;height:100%;max-height:100%!important;border-radius:22px 22px 0 0;border-bottom:0;padding:16px 14px max(14px,calc(env(safe-area-inset-bottom) - 8px))}
+#modal .box,#modal.sheet .box,#modal.mnu .box{background:linear-gradient(#0c2c47,#0a1c2f 60%)!important;border:2px solid var(--ln)!important}
+#modal.sheet .box,#modal:has(.mtop .mx) .box{border-bottom:0!important;background:linear-gradient(var(--kopf) 0 62px,var(--ln) 62px 65px,#0c2c47 65px,#0a1c2f 70%)!important}
+#modal .atitle{margin:0 0 17px!important}
+#modal:not(.sheet) .box>.mtop{background:var(--kopf);border-bottom:3px solid var(--ln);margin:-16px -14px 12px;padding:16px 14px 6px;border-radius:20px 20px 0 0}
+#modal:not(.sheet) .box:not(:has(.mtop .mx))>.mtop{margin:-16px -16px 12px;border-radius:18px 18px 0 0}
+#modal .gw .mtop{margin-bottom:17px}
+/* Fenster mit eigener Szene: Bild sitzt direkt unter dem Kopfstreifen */
+#modal .box:has(.shl) .atitle,#modal .box:has(#abk) .atitle,#modal .box:has(.wbs) .atitle{margin-bottom:9px!important}
+/* kleine Fenster ohne ✕ bekommen denselben Kopfstreifen */
+#modal:not(.sheet) .box>h2:first-child{background:var(--kopf);border-bottom:3px solid var(--ln);margin:-16px -16px 13px;padding:13px 14px 9px;border-radius:18px 18px 0 0}
+#modal .box:not(:has(.mx))>p{text-align:center}
+#modal .tabs{margin-bottom:12px}
+/* Karten */
+#modal .bcard,#modal .rrow,#modal .petc,#modal .grp,#modal .mgr,#modal .shc,#modal .hgrid>div,#modal .gset,#modal .gc,#modal .dcell,#modal .ocell{background:var(--kar)!important;border:2px solid var(--ln)!important;border-radius:14px!important}
+#modal .gset,#modal .gc{border-left:6px solid var(--sc)!important}#modal .petc{border-top:4px solid var(--pc)!important}
+#modal .box:has(#gClose) .bcard.can,#modal .dcell.now{border-color:var(--gelb)!important}#modal .bcard.eq{border-color:var(--akt)!important}
+#modal .rrow{padding:9px 10px;gap:11px}#modal .bcard{padding:10px;gap:11px}
+/* Namen und Nebentexte */
+#modal .rtx b,#modal .bt b,#modal .petc b,#modal .slh b,#modal .shi b,#modal .gsh b,#modal .grp>summary b,#modal .mit{font:400 16px/1.2 "Lilita One",system-ui,sans-serif;color:#fff;letter-spacing:.2px}
+#modal .mit.red{color:#ff8a94}
+#modal .rtx small,#modal .bt small,#modal .petc small,#modal .slot2 small,#modal .shi small{font:500 12.5px/1.3 system-ui,sans-serif;color:var(--sub)!important}#modal .petc small[style]{font-weight:700}
+#modal .lnote{font:500 14px/1.45 system-ui,sans-serif;color:var(--sub);text-align:center;margin:0 4px 11px}
+#modal .shi b{font-size:14.5px}
+/* Symbole immer in einer runden Scheibe */
+#modal .ric{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sch);display:grid;place-items:center;font-size:24px}#modal .ric img{width:30px;height:30px;object-fit:contain}
+#modal .mit>.emo:first-child,#modal .mit>span:first-child>.emo:first-child,#modal .mdet>summary .emo:first-child{box-sizing:border-box;width:34px;height:34px;padding:6px;border-radius:50%;background:var(--sch);margin:0;vertical-align:middle}
+#modal .mit{padding:8px 12px;gap:11px;min-height:50px}#modal .mit em{color:var(--sub)}
+#modal .mit.mseg{gap:6px;padding:8px 8px 8px 12px}#modal .mit.mseg>span:first-child{font-size:15px;letter-spacing:0;flex:none}#modal .mit.mseg>span:first-child>.emo:first-child{margin-right:9px}#modal .mit.mseg .mseg2 button{padding:5px 6px;font-size:11.5px}
+/* Knöpfe: gelb = tun, blau = nebenbei, rot = Achtung */
+#modal .box .pillbtn,#modal .gall,#modal .ktog{background:var(--sch);color:#fff;border:0!important;border-radius:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28)!important;font-family:system-ui,sans-serif;font-weight:700}
+#modal .box .pillbtn.pri,#modal .box .pillbtn.on,#modal .box .pillbtn.gold,#modal .bigbtn,#modal .ubtn{background:var(--gelb)!important;color:#14161c!important;border:0!important;border-radius:12px!important;box-shadow:inset 0 -3px 0 #d39c14!important}
+#modal .bcol .pillbtn.on{background:var(--akt)!important;color:#062a28!important;box-shadow:none!important}
+#modal .ubtn em{background:rgba(0,0,0,.13)!important;color:#14161c!important}#modal .ubtn span,#modal .ubtn b{color:#14161c!important;-webkit-text-stroke:0!important}
+#modal .box .pillbtn.dng{background:#5b2733;color:#ffb3ba}
+#modal .box .pillbtn:disabled,#modal .bigbtn:disabled,#modal .ubtn:disabled{background:#1d3348!important;color:#7d95aa!important;box-shadow:none!important;filter:none!important;opacity:1!important}#modal .ubtn:disabled *{color:#7d95aa!important}
+/* Reiter und Auswahl */
+#modal .seg,#modal .rseg,#modal .tabs{background:var(--ln)!important}
+#modal .tabs .pillbtn{background:none;box-shadow:none!important;color:var(--sub)}#modal .tabs .pillbtn.sel{background:var(--gelb);color:#14161c}
+#modal .rzt,#modal .gbh button,#modal .mseg2 button{border:0;border-radius:9px;background:var(--sch);color:#d5e3ee;font:600 13px system-ui,sans-serif}
+#modal .rzt{padding:6px 12px}#modal .mseg2{background:var(--ln)}#modal .mseg2 button{background:none;padding:5px 8px;font-size:12px}
+#modal .rzt.on,#modal .gbh button.on,#modal .mseg2 button.on{background:var(--gelb);color:#14161c}
+/* Aufklappen überall mit demselben Pfeil */
+#modal .grp[data-sg]>summary b::after{content:"›";font:700 20px/1 system-ui,sans-serif;color:var(--sub);transition:transform .15s}#modal .grp[data-sg][open]>summary b::after{content:"›";transform:rotate(90deg)}
+#modal .hpb{padding-top:8px}
+/* Panzerbart erklärt */
+.hnt{display:flex;align-items:center;gap:12px;flex:none;margin:0 0 12px;text-align:left}.hnt img{flex:none;width:70px;height:66px;object-fit:contain}
+#modal .hnt p{position:relative;flex:1;margin:0;padding:10px 12px;border-radius:14px;background:#f4f8fb;color:#1c2b3a;font:600 14px/1.35 system-ui,sans-serif;text-align:left}#modal .hnt p b{color:#a35a00}
+.hnt p::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;background:#f4f8fb;transform:rotate(45deg);border-radius:2px}
+.wba:not(:has(button)){display:none}
+#modal .ocell:last-child:nth-child(even){grid-column:1/-1}
+/* Stickerheft: drei je Reihe */
+.abw{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start}
+.abg{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:7px 8px;padding:8px 0 5px;max-height:calc(var(--n)*132px)}
+.abh.h2{margin-top:4px}.abh h3{font-size:20px}.abh.h2 h3{font-size:18px}
+.abst>span{border-radius:11px}.abst>i{left:6px;top:3px;font-size:11px}.abst>b{font-size:11.5px;letter-spacing:-.1px;width:calc(100% + 6px);max-width:none;text-align:center;line-height:1.1;padding:3px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.abst>span>img,.abst.sk>span>img{position:absolute;left:5%;top:5%;width:90%;height:90%;max-width:none;max-height:none}
+.abst>em{font-size:13px;right:3px;top:2px}.abst>u{width:22px;height:22px;font-size:11px;right:3px;top:3px}.abst.no>span,.abst.lo>span{border-width:2px}
 </style>
 </head>
 <body>
@@ -2783,7 +2846,7 @@ function expClaim(slot){const e=S.exp&&S.exp[slot];if(!e||Date.now()<e.end)retur
 const expReady=()=>(S.exp||[]).some(e=>e&&Date.now()>=e.end);
 function hhmm(ms){ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.ceil((ms%3600000)/60000);return h?h+' Std. '+m+' Min.':m+' Min.';}
 function expHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Expeditionen öffnen sich ab Stufe '+PET_UNL+'.</p>';
-  const ns=expSlots(),crew=expCrew();let h='<p class="lnote">Schick deine Meerestiere auf Erkundung. Je stärker die Crew und je länger die Reise, desto größer die Beute.</p><div class="rlist">';
+  const ns=expSlots(),crew=expCrew();let h=hnt('Schick deine Tiere auf Erkundung. Starke Crew und lange Reise bringen mehr Beute.')+'<div class="rlist">';
   for(let i=0;i<Math.max(3,ns);i++){const e=S.exp&&S.exp[i];
     if(i>=ns){h+='<div class="rrow lock"><span class="ric">🔒</span><div class="rtx"><b>Expedition '+(i+1)+'</b><small>Ab Stufe '+(i===1?80:150)+'</small></div></div>';continue;}
     if(e){const done=Date.now()>=e.end,pc=Math.min(100,(Date.now()-e.t0)/(e.end-e.t0)*100);
@@ -2791,7 +2854,7 @@ function expHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Expeditionen �
     else h+='<div class="rrow"><span class="ric">⛵</span><div class="rtx"><b>Expedition '+(i+1)+' frei</b><small>'+(crew.length?'Crew: '+crew.map(id=>PETS.find(p=>p[0]===id)[1]).join(' '):'Keine freien Tiere – Tiere bekommst du von Bossen.')+'</small></div>'+(crew.length?'<div class="expbt">'+EXPD.map(([hh,lb])=>'<button class="pillbtn" data-exs="'+i+'" data-h="'+hh+'">'+lb+'</button>').join('')+'</div>':'')+'</div>';}
   return h+'</div>';}
 function petsHtml(){if(riffBest()<PET_UNL)return '<p class="lnote">Meerestiere findest du ab Stufe '+PET_UNL+' bei Bossen und auf Expeditionen.</p>';
-  const n=PETS.filter(p=>petL(p[0])).length;let h='<p class="lnote">'+n+' / '+PETS.length+' gefunden. Bosse (20 %, spätestens jeder 40.) und Expeditionen bringen Tiere. Doppelte heben die Stufe. Funde über MAX werden zu Futter für Tiere gleicher Seltenheit.</p>'+((S.petF||[]).some(x=>x>0)?'<p class="lnote pfl">🍤 Futter: '+PRAR.map((R,i)=>(S.petF[i]||0)?'<b style="color:'+R[1]+'">'+R[0]+' '+S.petF[i]+'</b>':'').filter(Boolean).join(' · ')+'</p>':'')+'<div class="petgrid">';
+  const n=PETS.filter(p=>petL(p[0])).length;let h=hnt('<b>'+n+' / '+PETS.length+' gefunden.</b> Bosse (20 %, spätestens jeder 40.) und Expeditionen bringen Tiere. Doppelte heben die Stufe, ab MAX werden sie Futter.')+((S.petF||[]).some(x=>x>0)?'<p class="lnote pfl">🍤 Futter: '+PRAR.map((R,i)=>(S.petF[i]||0)?'<b style="color:'+R[1]+'">'+R[0]+' '+S.petF[i]+'</b>':'').filter(Boolean).join(' · ')+'</p>':'')+'<div class="petgrid">';
   for(const p of PETS){const l=petL(p[0]),o=S.pets&&S.pets[p[0]],R=PRAR[p[3]];
     h+='<div class="petc'+(l?'':' lock')+'" style="--pc:'+R[1]+'"><span class="pi">'+(l?p[1]:'❔')+'</span><b>'+(l?p[2]:'???')+'</b><small style="color:'+R[1]+'">'+R[0]+'</small>'+(l?'<small>+'+Math.round(p[5]*l*1000)/10+' % '+PBTXT[p[4]]+'</small><div class="pl">Stufe '+l+(l<PMAX?' · '+(o.n||0)+'/'+l:' · MAX')+'</div>'+(l<PMAX&&S.petF&&S.petF[p[3]]>0?'<button class="pillbtn pfeed" data-pf="'+p[0]+'">🍤 Füttern</button>':''):'')+'</div>';}
   return h+'</div>';}
@@ -3102,7 +3165,7 @@ function goalsModal(tab){if(tab)goalTab=tab;dqCheck();const box=$('box'),P='<img
   let h='<button class="xbtn" id="gClose" aria-label="Schließen">✕</button><h2 class="o atitle">Ziele</h2>';
   h+='<div class="sbar"><div class="seg"><button class="'+(goalTab==='tag'?'sel':'')+'" data-gt="tag">Heute'+(qReadyN()?'<i class="tcnt">'+qReadyN()+'</i>':'')+'</button><button class="'+(goalTab==='ach'?'sel':'')+'" data-gt="ach">Erfolge'+(achReadyN()?'<i class="tcnt">'+achReadyN()+'</i>':'')+'</button></div><div class="ppill">'+P+'<b>'+fmt(S.pearls)+'</b></div></div><div class="lscroll">';
   if(goalTab==='tag'){const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),left=Math.max(0,(mid-now)/1000);
-    h+='<p class="lnote">Neue Aufgaben in <b>'+Math.floor(left/3600)+' h '+Math.floor(left%3600/60)+' min</b>. Jede Aufgabe: <b>'+fmt(qReward())+' Perlen</b>.</p>';
+    h+=hnt('Neue Aufgaben in <b>'+Math.floor(left/3600)+' h '+Math.floor(left%3600/60)+' min</b>. Jede bringt <b>'+fmt(qReward())+' Perlen</b>.');
     const all=S.dq.q.every(q=>q.c),bonusRow=()=>'<div class="bcard'+(all&&!S.dq.bonus?' can':'')+'"><div class="bt"><b>Alle 3 geschafft</b><small>Bonus-Truhe: '+fmt(qReward()*2)+' Perlen + epische Beute (10 % Chance auf Legendär)</small></div>'+(S.dq.bonus?'<button class="ubtn" disabled><span>✓ Erledigt</span></button>':'<button class="ubtn" id="qBonus"'+(all?'':' disabled')+'><span>Öffnen</span></button>')+'</div>';
     if(all&&!S.dq.bonus)h+=bonusRow();
     const rank=q=>q.c?2:qProg(q)>=q.g?0:1;
@@ -3110,7 +3173,7 @@ function goalsModal(tab){if(tab)goalTab=tab;dqCheck();const box=$('box'),P='<img
       h+='<div class="bcard'+(ok&&!q.c?' can':'')+'"><div class="bt"><b>'+QDEF[q.id].t(q.g)+'</b><div class="qbar"><i style="width:'+(pr/q.g*100)+'%"></i></div><small>'+fmt(Math.max(0,pr))+' / '+fmt(q.g)+'</small></div>'+
         (q.c?'<button class="ubtn" disabled><span>✓ Erledigt</span></button>':'<button class="ubtn qClaim" data-i="'+i+'"'+(ok?'':' disabled')+'><span>Abholen</span><em>'+P+fmt(qReward())+'</em></button>')+'</div>';});
     if(!(all&&!S.dq.bonus))h+=bonusRow();}
-  else{const n=achN();h+='<p class="lnote">Jede Erfolgsstufe gibt Perlen und <b>+1 % Schaden für immer</b>. Aktuell: <b>+'+n+' % Schaden</b>.</p>';
+  else{const n=achN();h+=''+hnt('Jede Erfolgsstufe gibt Perlen und <b>+1 % Schaden für immer</b>. Du hast <b>+'+n+' %</b>.');
     const arank=a=>{const c=S.ach[a[0]]||0,t=a[4];return c>=t.length?2:a[3]()>=t[c]?0:1;};
     for(const [id,nm,desc,f,t] of ACH.slice().sort((a,b)=>arank(a)-arank(b))){const c=S.ach[id]||0,v=f(),done=c>=t.length,nx=done?t[t.length-1]:t[c],ok=!done&&v>=nx;
       const stars='<span class="stars">'+t.map((_,i)=>i<c?'★':'☆').join('')+'</span>';
@@ -4580,6 +4643,7 @@ function mdSync(){const want=!!mdCloser();if(want&&!mdCW&&window.CloseWatcher){t
  m.addEventListener('pointerdown',e=>{mdDown=e.target===m&&performance.now()-mdT>350;});
  m.addEventListener('click',e=>{if(e.target===m&&mdDown)mdClose();mdDown=false;});
  if(!window.CloseWatcher)document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tutOn&&!$('story')&&mdCloser())mdClose();});}
+let MSTU='';const hnt=t=>{if(!MSTU){const c=document.createElement('canvas');c.width=224;c.height=212;const g=c.getContext('2d');g.scale(4,4);g.translate(0,2);g.lineJoin=g.lineCap='round';NEU.MST(g);MSTU=c.toDataURL();}t=t.replace(/ %/g,'&nbsp;%');return '<div class="hnt"><img src="'+MSTU+'" alt=""><p>'+t+'</p></div>';};
 function closeSheet(){$('modal').classList.remove('show','sheet','mnu');}
 /* ================= v0.91 Perlen-Shop als Marktstand =================
    Szene (NEU.SHP) oben im Scrollbereich, Reiter bleiben beim Scrollen stehen, Boni als offene Warenkarten. Preise und Wirkung unverändert. */
@@ -4673,21 +4737,26 @@ const ABA={};function abArt(k){if(ABA[k])return ABA[k];const b=/^boss_/.test(k)?
  if(b){g.translate(2,2);if(b==='strudel')NEU.VOR(g);else{const f=NEU.BOS[b];if(BIGB[b])g.scale(.52,.52);f(g);}if(b==='strudel'&&NEU.VEY){g.translate(16,21);NEU.VEY(g);}}else if(LEGENDS[k].k==='w'){g.translate(2.5,4.5);if(LGMUZ[k])drawLGun(g,k,.15);else drawGun(g,LEGENDS[k].man);}else{g.translate(.3,.3);drawShellIcon(g,k);}
  return ABA[k]=c.toDataURL();}
 /* Seiten eines Kapitels: {t Überschrift, l Sticker} */
-function abPages(tb){const a=S.album||{},cut=(t,l)=>{const o=[];for(let i=0;i<l.length;i+=6)o.push({t,l:l.slice(i,i+6)});return o;};let n=0;
- if(tb==='w'||tb==='s')return cut(tb==='w'?'Legendäre Waffen':'Legendäre Panzer',ALB[tb].map(id=>{const L=LEGENDS[id];return {k:id,ty:'leg',no:++n,got:!!a[id],n:L.n,img:abArt(id)};}));
- if(tb==='b')return cut('Boss-Galerie',ALB.b.map(id=>({k:'boss_'+id,ty:'boss',id,no:++n,got:!!a['boss_'+id],n:BOSSDEF[id][0],img:abArt('boss_'+id)})));
- if(tb==='t'){const ts=TS();return cut('Pokale',TRIALS.map(T=>({k:T.id,ty:'pok',T,no:++n,got:!!ts.troph[T.id],n:T.n,img:NEU.ico(ts.res[T.id]&&ts.res[T.id].gold&&ts.troph[T.id]?'👑':'🏆',200)})));}
+/* Reihen je Seite nach Bildschirmhöhe, drei Sticker je Reihe. Kurze Serien teilen sich eine Seite. */
+const ABSP=3,abRows=k=>clamp(Math.floor((innerHeight-312)/(k?77:88)),3,7-!k);
+const abPack=(l,sk)=>{const R=abRows(sk),o=[];let p=null,u=0;for(const c of l){let k=0;const w=()=>Math.ceil((c.l.length-k)/ABSP);if(!c.l.length&&c.code){o.push(p={t:c.t,l:[],s:[{t:c.t,a:0,n:0,tot:0,got:0}],code:1});p=null;continue;}
+ while(k<c.l.length){const hd=p&&p.l.length?.45:0,fr=p?Math.floor(R-u-hd):0;if(!p||(c.code&&!p.code)||(w()>fr&&fr<2)||fr<1){p={t:c.t,l:[],s:[]};if(c.code)p.code=1;o.push(p);u=0;continue;}const n=Math.min(c.l.length-k,fr*ABSP);p.s.push({t:c.t,a:p.l.length,n,tot:c.l.length,got:c.l.filter(x=>x.got).length});u+=Math.ceil(n/ABSP)+hd;p.l.push(...c.l.slice(k,k+n));k+=n;}if(c.code)p=null;}return o;};
+function abPages(tb){const a=S.album||{},cut=(t,l)=>[{t,l}];let n=0;
+ if(tb==='w'||tb==='s')return abPack(cut(tb==='w'?'Legendäre Waffen':'Legendäre Panzer',ALB[tb].map(id=>{const L=LEGENDS[id];return {k:id,ty:'leg',no:++n,got:!!a[id],n:L.n,img:abArt(id)};})));
+ if(tb==='b')return abPack(cut('Boss-Galerie',ALB.b.map(id=>({k:'boss_'+id,ty:'boss',id,no:++n,got:!!a['boss_'+id],n:BOSSDEF[id][0],img:abArt('boss_'+id)}))));
+ if(tb==='t'){const ts=TS();return abPack(cut('Pokale',TRIALS.map(T=>({k:T.id,ty:'pok',T,no:++n,got:!!ts.troph[T.id],n:T.n,img:NEU.ico(ts.res[T.id]&&ts.res[T.id].gold&&ts.troph[T.id]?'👑':'🏆',200)}))));}
  const sk=id=>({k:id,ty:'skin',got:skinOwned(id),n:SKN[id].n,r:SKN[id].r,q:SKN[id].q,on:S.skin===id,no:++n}),by=c=>Object.keys(SKN).filter(id=>SKN[id].cat===c).map(sk),tsk=Object.keys(TS().skins||{}),trn={kippe:'Glimmstängel',tsunami:'Tsunami',tanker:'Ölpest',qualle:'Danke-Qualle',teppich:'Müllteppich'};
- return [...cut('Neon-Serie',by('neon')),...cut('Glitzer-Serie',by('glitzer')),...cut('Metall-Serie',by('metall')),...cut('Bunte Mischung',by('mehr')),...cut('Aus Prüfungen',TRIALS.filter(T=>T.skin).map(T=>({k:T.skin,ty:'skin',got:tsk.includes(T.skin),n:trn[T.skin]||T.n,q:'',pr:T.id,on:S.skin===T.skin,no:++n}))),...cut('Geschosse',Object.keys(PSK).map(id=>({k:id,ty:'psk',got:true,n:PSK[id].n,r:PSK[id].r,q:PSK[id].q,on:S.pskin===id,img:pskPv(id),no:++n}))),...cut('Tester-Dank',by('tester')).map(p=>Object.assign(p,{code:1}))];}
+ return abPack([...cut('Neon, Glitzer & Metall',[...by('neon'),...by('glitzer'),...by('metall')]),...cut('Bunte Mischung',by('mehr')),...cut('Aus Prüfungen',TRIALS.filter(T=>T.skin).map(T=>({k:T.skin,ty:'skin',got:tsk.includes(T.skin),n:trn[T.skin]||T.n,q:'',pr:T.id,on:S.skin===T.skin,no:++n}))),...cut('Geschosse',Object.keys(PSK).map(id=>({k:id,ty:'psk',got:true,n:PSK[id].n,r:PSK[id].r,q:PSK[id].q,on:S.pskin===id,img:pskPv(id),no:++n}))),...cut('Tester-Dank',by('tester')).map(p=>Object.assign(p,{code:1}))],1);}
 const abTabs=()=>ABCH.filter(c=>c[0]!=='t'||trialOpen());
 const abImg=(q,c)=>'<img class="'+(c||'')+'" '+(q.ty==='skin'&&!SKPRV[q.k]?'data-pv="'+q.k+'"':'src="'+(q.ty==='skin'?SKPRV[q.k]:q.img)+'"')+' alt="" draggable="false">';
 /* Bleistiftskizzen für halb leere Seiten */
 const ABSK='<svg class="absk" viewBox="0 0 300 150" aria-hidden="true"><path d="M20 140Q8 112 22 92Q34 72 24 50M40 142Q32 120 42 104Q52 88 44 74M262 142Q276 118 264 98Q252 80 264 58M280 142Q290 126 282 110M96 92Q124 66 158 84Q168 92 158 100Q124 118 96 92ZM96 92L76 78L80 92L76 108ZM144 88a2.4 2.4 0 1 0 .1 0M122 84Q130 92 122 101M190 52a7 7 0 1 0 .1 0M204 34a4.6 4.6 0 1 0 .1 0M182 28a3.4 3.4 0 1 0 .1 0M206 132L212 118L218 132L233 132L221 141L226 154L212 146L198 154L203 141L191 132ZM8 146Q60 138 120 145Q200 152 296 143"/></svg>';
-function abPageHtml(tb,i){const pg=abPages(tb),p=pg[i],ch=ABCH.find(c=>c[0]===tb),loose=new Set(abNew()),all=pg.flatMap(x=>x.l),got=all.filter(x=>x.got).length,done=ch[3]&&got===all.length&&!all.some(x=>loose.has(x.k)),few=p.l.length<5,ser=tb==='k'?pg.filter(x=>x.t===p.t).flatMap(x=>x.l):all;
- return (few&&!p.code?ABSK:'')+'<div class="abh"><h3>'+p.t+'</h3>'+(done&&!few?'<em>KOMPLETT!</em>':'<span>'+ser.filter(x=>x.got).length+' / '+ser.length+'</span>')+'</div>'+(ch[3]?'<p class="abo2">Alle '+all.length+' gesammelt: <b>+5 % '+ch[3]+'</b> für immer</p>':'')+'<div class="abg">'+p.l.map((q,j)=>{const lo=(q.ty==='leg'||q.ty==='boss')&&loose.has(q.k),r=[-3,2.4,-1.6,3,-2.4,1.8][(j+i*2)%6];return '<button class="abst '+(q.got?lo?'lo':'in':'no')+(q.on?' on':'')+(q.ty==='skin'?' sk':'')+'" data-ab="'+j+'" style="--r:'+r+'deg'+(q.r?';--rc:'+ABR[q.r]:'')+'" aria-label="'+(q.got?q.n:'Noch nicht gefunden')+'"><i>'+q.no+'</i><span>'+abImg(q)+'</span><b>'+(lo?'Neu! Einkleben':q.got?q.n:'???')+'</b>'+(q.ty==='leg'&&q.got&&!lo&&AW(q.k)?'<em>'+'★'.repeat(AW(q.k))+'</em>':'')+(q.on?'<u>✓</u>':'')+'</button>';}).join('')+'</div>'
+function abPageHtml(tb,i){const pg=abPages(tb),p=pg[i],ch=ABCH.find(c=>c[0]===tb),loose=new Set(abNew()),all=pg.flatMap(x=>x.l),got=all.filter(x=>x.got).length,done=ch[3]&&got===all.length&&!all.some(x=>loose.has(x.k)),few=p.s.reduce((q,x)=>q+Math.ceil(x.n/ABSP),0)<=2;
+ const card=(q,j)=>{const lo=(q.ty==='leg'||q.ty==='boss')&&loose.has(q.k),r=[-3,2.4,-1.6,3,-2.4,1.8][(j+i*2)%6];return '<button class="abst '+(q.got?lo?'lo':'in':'no')+(q.on?' on':'')+(q.ty==='skin'?' sk':'')+'" data-ab="'+j+'" style="--r:'+r+'deg'+(q.r?';--rc:'+ABR[q.r]:'')+'" aria-label="'+(q.got?q.n:'Noch nicht gefunden')+'"><i>'+q.no+'</i><span>'+abImg(q)+'</span><b>'+(lo?'Neu! Einkleben':q.got?q.n:'???')+'</b>'+(q.ty==='leg'&&q.got&&!lo&&AW(q.k)?'<em>'+'★'.repeat(AW(q.k))+'</em>':'')+(q.on?'<u>✓</u>':'')+'</button>';};
+ return (few&&!p.code?ABSK:'')+'<div class="abw">'+p.s.map((c,k)=>'<div class="abh'+(k?' h2':'')+'"><h3>'+c.t+'</h3>'+(done&&!few?'<em>KOMPLETT!</em>':'<span>'+c.got+' / '+c.tot+'</span>')+'</div>'+(ch[3]?'<p class="abo2">Alle '+all.length+' gesammelt: <b>+5 % '+ch[3]+'</b> für immer</p>':'')+(c.n?'<div class="abg" style="flex:'+Math.ceil(c.n/ABSP)+' 1 0;--n:'+Math.ceil(c.n/ABSP)+'">'+p.l.slice(c.a,c.a+c.n).map((q,j)=>card(q,c.a+j)).join('')+'</div>':'')).join('')+'</div>'
   +(p.code?'<div class="codebox abq"><input id="skCode" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="Tester-Code"><button class="pillbtn pri" id="skCodeGo">Einlösen</button></div>':'')
   +(done&&few?'<div class="abd">KOMPLETT!<small>+5 % '+ch[3]+'</small></div>':'')
-  +'<div class="abf"><button data-go="-1" aria-label="Zurückblättern">‹</button><div class="abz">Seite '+(i+1)+' von '+pg.length+'</div><button data-go="1" aria-label="Weiterblättern">›</button></div>';}
+  +'<div class="abf"><button data-go="-1" aria-label="Zurückblättern">‹</button><div class="abz">'+(pg.length>1?'Seite '+(i+1)+' von '+pg.length:'')+'</div><button data-go="1" aria-label="Weiterblättern">›</button></div>';}
 /* wohin führt Blättern? [Kapitel, Seite] oder null */
 function abNext(d){const t=abTabs(),i=t.findIndex(c=>c[0]===albTab),n=abPages(albTab).length,p=abPg[albTab]+d;if(p>=0&&p<n)return [albTab,p];const c=t[i+d];return c?[c[0],d>0?0:abPages(c[0]).length-1]:null;}
 function albumModal(tab){const box=$('box'),m=$('modal'),re=!!$('abk')&&m.classList.contains('show')&&!tab;abInit();if(tab){albTab=tab;}if(albTab==='t'&&!trialOpen())albTab='w';m.classList.add('sheet');abSel=null;abBusy=0;
@@ -4696,7 +4765,7 @@ function albumModal(tab){const box=$('box'),m=$('modal'),re=!!$('abk')&&m.classL
  if(!abKleb)abKleb=(()=>{const c=document.createElement('canvas');c.width=256;c.height=216;const g=c.getContext('2d');g.scale(4,4);g.lineJoin=g.lineCap='round';NEU.KLEB(g);return c.toDataURL();})();
  box.innerHTML='<button class="xbtn" id="albClose" aria-label="Schließen">✕</button><h2 class="o atitle">Album</h2><div class="ppill wsp"><img src="'+PEARLICON+'" alt="Perlen"><b>'+fmt(S.pearls)+'</b></div><div id="abk"><div class="abreg" role="tablist"></div><div class="abc"><div class="abu"></div><div class="abp gzs"></div><img id="abkr" src="'+abKleb+'" alt=""></div><div id="abx"></div></div>';
  box.dataset.tab='';m.classList.add('show');$('albClose').onclick=closeSheet;abDraw();}
-function abDraw(){const box=$('box'),lo=abNew();box.querySelector('.abreg').innerHTML=abTabs().map(([k,n,c])=>{const pg=ALB[k]?albumDone(k):0,dot=lo.some(q=>/^boss_/.test(q)?k==='b':LEGENDS[q].k===k);return '<button role="tab" class="'+(k===albTab?'sel':'')+'" data-pg="'+k+'" style="--c:'+c+'">'+n+(dot?'<i></i>':'')+'</button>';}).join('');
+function abDraw(){const box=$('box'),lo=abNew();abPg[albTab]=clamp(abPg[albTab]||0,0,abPages(albTab).length-1);box.querySelector('.abreg').innerHTML=abTabs().map(([k,n,c])=>{const pg=ALB[k]?albumDone(k):0,dot=lo.some(q=>/^boss_/.test(q)?k==='b':LEGENDS[q].k===k);return '<button role="tab" class="'+(k===albTab?'sel':'')+'" data-pg="'+k+'" style="--c:'+c+'">'+n+(dot?'<i></i>':'')+'</button>';}).join('');
  box.querySelector('.abc').style.setProperty('--c',ABCH.find(c=>c[0]===albTab)[2]);box.querySelector('.abp').innerHTML=abPageHtml(albTab,abPg[albTab]);abBind();}
 function abBind(){const box=$('box'),pg=box.querySelector('.abp');box.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const k=b.dataset.pg;if(k===albTab||abBusy)return;const ks=abTabs().map(c=>c[0]),d=ks.indexOf(k)>ks.indexOf(albTab)?1:-1;abTurn(k,abPg[k]||0,d);});
  pg.querySelectorAll('[data-go]').forEach(b=>{const d=+b.dataset.go;b.disabled=!abNext(d);b.onclick=()=>abGo(d);});
@@ -4734,7 +4803,7 @@ function statsModal(tab){
   let h='<div class="mtop"><h2>STATUSWERTE</h2><button class="mx" id="stClose" aria-label="Schließen">✕</button><button class="mx gback" id="stCloseB" aria-label="Zurück">‹</button></div><div class="tabs t3">'+[['werte','Werte'],['erbe','Vermächtnis'],['stat','Statistik']].map(([k,n])=>'<button class="pillbtn'+(stTab===k?' sel':'')+'" data-st="'+k+'">'+n+'</button>').join('')+'</div><div class="lscroll">';
   if(stTab==='werte'){
     const up=(1+.6*l.dmg)*Math.pow(2,Math.floor(l.dmg/25)),cr=CRIT+w.cr+setCrit(),dps=shotDmg()*rate()*(1+cr*(CRITX-1));
-    h+='<p class="lnote">Antippen zeigt, woher ein Wert kommt.</p>';
+    h+=hnt('Tippe auf einen Wert, dann zeige ich dir, woher er kommt.');
     {const q=setOf();if(q.n>1)h+=row('Set: '+WMAN[q.m].n,q.n+'/3',SETT[q.m][0]+(q.n>2?' · '+SETT[q.m][1]:''));}
     h+=grp('kampf','Kampf',
       row('Schaden pro Schuss',fmt(shotDmg()),'Grundwert 0,44 · Upgrades '+x(up)+' · Beute '+x(w.dm)+' · Vermächtnis '+x(LD())+stRest(shotDmg()/(.44*up*w.dm*LD())))+
@@ -4929,7 +4998,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.95</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.96</b></div></div>'
   +'<div class="mgr" style="margin-top:10px"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSave">💾 Spielstände<em>›</em></button></div>'
   +sndRows()
   +'<div class="mft">Turtle Recall · Pete GameStudios<small>Dein Spielstand liegt nur auf diesem Gerät – sichere ihn ab und zu.</small>'+(ios?'<small>Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ – dann startet das Spiel wie eine App.</small>':'')+'</div>';
@@ -5096,7 +5165,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&tutOn)tutE
 addEventListener('keydown',e=>{if(!tutOn)return;e.stopPropagation();if(e.key==='Enter'||e.key===' '){e.preventDefault();const t=$('tut'),b=t&&t.querySelector('button.pri');if(b&&!t.classList.contains('arm')&&!e.repeat)b.click();}else if(e.key==='Escape')($('tutNo')||$('tutNx')).click();},true);
 function helpModal(){const m=$('modal'),box=$('box'),b=riffBest();m.classList.remove('sheet');
   const row=(k,ic,n,t,lk,go)=>'<button class="mit hph'+(lk?' lk':'')+'" data-h="'+k+'">'+ic+' '+n+(lk?'<em>🔒 ab Stufe '+lk+'</em>':'<em>›</em>')+'</button>'+(lk?'':'<div class="hpb" hidden><p>'+t+'</p><button class="pillbtn" data-hg="'+k+'">'+go+'</button></div>');
-  box.innerHTML='<div class="mtop"><h2>HILFE</h2><button class="mx" id="hpClose" aria-label="Schließen">✕</button><button class="mx gback" id="hpCloseB" aria-label="Zurück">‹</button></div><div class="mgr">'+row('boss','👾','Bosskampf','Im Bosskampf musst du ausweichen: raus aus roten Zonen und durch Bodenwellen rollen. Knapp vor dem Treffer gerollt gibt es kurz doppelten Schaden.',0,'Alle Angriffe ansehen')+TUT.map(T=>row(T.k,T.ic,T.n,T.t,b>=T.st?0:T.st,'Zeig mir')).join('')+row('intro','🎬','Intro','Wie alles begann.',0,'Ansehen')+row('end','🎬','Endszene','Wie es nach dem letzten Boss weiterging.',(S.st.final||0)>0||b>1000?0:1000,'Ansehen')+'</div>';
+  box.innerHTML='<div class="mtop"><h2>HILFE</h2><button class="mx" id="hpClose" aria-label="Schließen">✕</button><button class="mx gback" id="hpCloseB" aria-label="Zurück">‹</button></div>'+hnt('Such dir ein Thema aus. Ich erkläre es dir.')+'<div class="mgr">'+row('boss','👾','Bosskampf','Im Bosskampf musst du ausweichen: raus aus roten Zonen und durch Bodenwellen rollen. Knapp vor dem Treffer gerollt gibt es kurz doppelten Schaden.',0,'Alle Angriffe ansehen')+TUT.map(T=>row(T.k,T.ic,T.n,T.t,b>=T.st?0:T.st,'Zeig mir')).join('')+row('intro','🎬','Intro','Wie alles begann.',0,'Ansehen')+row('end','🎬','Endszene','Wie es nach dem letzten Boss weiterging.',(S.st.final||0)>0||b>1000?0:1000,'Ansehen')+'</div>';
   m.classList.add('show','mnu');box.scrollTop=0;$('hpClose').onclick=closeSheet;$('hpCloseB').onclick=()=>menuModal();
   box.querySelectorAll('.hph:not(.lk)').forEach(h=>h.onclick=()=>{const o=h.nextElementSibling,was=o.hidden;box.querySelectorAll('.hpb').forEach(x=>x.hidden=true);box.querySelectorAll('.hph').forEach(x=>x.classList.remove('op'));if(was){o.hidden=false;h.classList.add('op');o.scrollIntoView({block:'nearest'});}});
   box.querySelectorAll('[data-hg]').forEach(g=>g.onclick=()=>{const k=g.dataset.hg;if(k==='boss'){m.classList.remove('mnu');bossHelp();return;}if(trial||bossOn()||dead){toast('Erst den Kampf beenden',1400);return;}if(k==='intro'||k==='end'){audioInit();story(k,true);return;}tutTour(TUT.find(T=>T.k===k));});}
