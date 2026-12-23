@@ -4479,8 +4479,32 @@ const itemIcon=it=>it.k==='h'?IC.band[HB[it.man]?it.man:'std']:it.k==='w'?(hasLG
 /* ================= Ausrüstungsfenster v0.81 ================= */
 let gwPick=null,gwFlt='',gwView='eq',gwRun=0,gwLast=0;
 /* mit Skin: ganze Figur, atmet und blinzelt (Einzelteile gibt es nur ohne Skin) */
-function gwSkin(c,t){const A=ART,s2=s2on(),fr=Math.floor(t*1.4)%2;S2F=false;if(s2)s2draw(c,s2,fr,t,K,LQ()?18:S2N);else{c.drawImage(tbw(A.turtle[tKey()][fr]),0,0,42,30);const f=face;face=1;const d=decoOf();face=f;if(d)c.drawImage(d,0,-10,48,40);}
- if(GW.blink<0&&!skBW()&&!(s2&&S2[s2].nb)){c.fillStyle=s2?S2[s2].pal.sk:'#8cc25a';c.beginPath();EL(c,36.2,12.8,2.9,2.3);c.fill();c.strokeStyle=OL;c.lineWidth=.8;c.beginPath();c.moveTo(33.4,13);c.quadraticCurveTo(36.2,14.2,39,13);c.stroke();}}
+/* Skins im Fenster: fertige Figur zeichnen und dann weich verformen (WebGL-Netz), dadurch gehen Hüte, Hörner und Flügel mit. Ohne WebGL steht die Figur wie im Spiel. */
+const GWX=-30,GWY=-44,GWW=100,GWH=84;let gwSrc=null,gwGL=null;
+function gwGLInit(){try{const cv=document.createElement('canvas'),g=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!g)return {no:1};
+ const sh=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o;},p=g.createProgram();
+ g.attachShader(p,sh(g.VERTEX_SHADER,`attribute vec2 a;uniform vec4 h,w;uniform vec4 e;varying vec2 v;
+ void main(){v=(a-e.xy)/e.zw;vec2 q=a;
+  float wh=smoothstep(23.,31.5,a.x)*(1.-smoothstep(20.5,24.5,a.y)),wf=smoothstep(21.5,27.,a.y),bk=1.-smoothstep(14.,21.,a.x),wr=1.-smoothstep(-13.,3.,a.x),wt=1.-smoothstep(-22.,0.,a.y);
+  if(q.y<20.)q.y=20.-(20.-q.y)*(1.+w.x);
+  float s=sin(h.x*wh),c=cos(h.x*wh);vec2 d=q-vec2(26.,16.);q=vec2(26.,16.)+vec2(d.x*c-d.y*s,d.x*s+d.y*c)+h.yz*wh;
+  q.x+=wf*(bk*w.y+(1.-bk)*w.z);q.y-=wf*.35*max(0.,bk*w.y-(1.-bk)*w.z);
+  q.y+=wr*sin(w.w*2.1+a.x*.13)*1.15;q.x+=wt*(1.-wh)*sin(w.w*1.5+a.y*.11)*.9;
+  gl_Position=vec4((q.x-e.x)/e.z*2.-1.,1.-(q.y-e.y)/e.w*2.,0.,1.);}`));
+ g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}'));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error('link');g.useProgram(p);
+ const NX=50,NY=42,V=[],I=[];for(let y=0;y<=NY;y++)for(let x=0;x<=NX;x++)V.push(GWX+x*GWW/NX,GWY+y*GWH/NY);for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const k=y*(NX+1)+x;I.push(k,k+1,k+NX+1,k+1,k+NX+2,k+NX+1);}
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(V),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),g.STATIC_DRAW);const a=g.getAttribLocation(p,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+ g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[k,v]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+ cv.addEventListener('webglcontextlost',()=>{gwGL=null;});g.uniform4f(g.getUniformLocation(p,'e'),GWX,GWY,GWW,GWH);return {cv,g,h:g.getUniformLocation(p,'h'),w:g.getUniformLocation(p,'w'),n:I.length};}catch(e){return {no:1};}}
+function gwSkin(c,t,hr,hx,by,br,hop){const A=ART,s2=s2on(),q=K,W2=Math.round(GWW*q),H2=Math.round(GWH*q);S2F=false;if(!gwSrc||gwSrc.width!==W2||gwSrc.height!==H2){gwSrc=document.createElement('canvas');gwSrc.width=W2;gwSrc.height=H2;}
+ const g=gwSrc.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W2,H2);g.setTransform(q,0,0,q,-GWX*q,-GWY*q);g.lineJoin=g.lineCap='round';
+ if(s2)s2draw(g,s2,0,t,K,LQ()?18:S2N);else{g.drawImage(tbw(A.turtle[tKey()][0]),0,0,42,30);const f=face;face=1;const d=decoOf();face=f;if(d)g.drawImage(d,0,-10,48,40);}
+ if(!(s2&&S2[s2].nb)){const P=s2?S2[s2].pal:{},bw=skBW(),sk=P.sk||'#8cc25a',bl=GW.blink<0&&!bw,mv=Math.abs(GW.px)+Math.abs(GW.py)>.12&&!bw;
+  if(bl){g.fillStyle=sk;g.beginPath();EL(g,36.2,12.8,2.9,2.3);g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.beginPath();g.moveTo(33.4,13);g.quadraticCurveTo(36.2,14.2,39,13);g.stroke();}
+  else if(mv){g.save();g.beginPath();EL(g,36.2,12.8,2.45,1.85);g.clip();g.fillStyle=P.ey||'#f4f1e0';g.fillRect(33,11.9,7,4);g.fillStyle=P.pu||OL;g.beginPath();if(P.slit)EL(g,37.2+GW.px*.9,13+GW.py*.4,.5,1.5);else EL(g,37.3+GW.px*.9,13.2+GW.py*.5,1.05,1.05);g.fill();g.fillStyle=sk;g.fillRect(32,9,9,2.95);g.restore();}}
+ if(!gwGL)gwGL=gwGLInit();if(gwGL.no||gRM){c.drawImage(gwSrc,GWX,GWY,GWW,GWH);return;}
+ const L=gwGL,G=L.g;if(L.cv.width!==W2||L.cv.height!==H2){L.cv.width=W2;L.cv.height=H2;G.viewport(0,0,W2,H2);}
+ G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.texImage2D(G.TEXTURE_2D,0,G.RGBA,G.RGBA,G.UNSIGNED_BYTE,gwSrc);const up=hop>0?1.6:0;G.uniform4f(L.h,hr,hx,by,0);G.uniform4f(L.w,.014*br,Math.sin(t*1.9)*1.15-up,-Math.sin(t*1.9+2.2)*1.1+up,t);G.drawElements(G.TRIANGLES,L.n,G.UNSIGNED_SHORT,0);c.drawImage(L.cv,GWX,GWY,GWW,GWH);}
 function gwGun(k){const q=Math.min(14,Math.ceil(GW.U*GW.DP)),id='gun_'+k+q;if(GLC[id])return GLC[id];const o=document.createElement('canvas');o.width=19*q;o.height=15*q;const g=o.getContext('2d');g.scale(q,q);g.translate(1,1);g.lineJoin=g.lineCap='round';drawGun(g,k);return GLC[id]=o;}
 /* eigene Bildschleife, läuft nur solange das Fenster offen ist */
 function gwLoop(n){if(!GWC.isConnected||!$('modal').classList.contains('show')){gwRun=0;return;}requestAnimationFrame(gwLoop);const lim=S.saver||LQ()?30:60;if(n-gwLast<1000/lim-3)return;const dt=clamp((n-gwLast)/1000,0,.05);gwLast=n;gwSize();gwStep(dt);gwPaint();}
@@ -4534,7 +4558,7 @@ const gRM=matchMedia('(prefers-reduced-motion:reduce)').matches,gEa=x=>1-Math.po
 const gPt=(x,y,o)=>GW.par.length<70&&GW.par.push(Object.assign({x,y,vx:rnd(-3,3),vy:rnd(-9,-4),l:1.4,m:1.4,r:1,k:'b'},o));
 function gwReact(k,full){GW.drop[k]=0;GW.look=k;GW.lt=1.2;GW.next=GW.t+3;GW.act=null;if(full){GW.aura=1;GW.ac=full;setTimeout(()=>{gwStart('hop');for(let i=0;i<22;i++){const a=rnd(0,6.28);gPt(17+Math.cos(a)*14,8+Math.sin(a)*10,{vx:Math.cos(a)*rnd(10,26),vy:Math.sin(a)*rnd(10,22)-6,k:'s',c:full,r:rnd(1,2),l:1.1,m:1.1});}},520);}}
 function gwStart(a){GW.act=a;GW.at=0;}
-GWC.onclick=()=>{if(!GW.act)gwStart(pick(S.skin?['hop','shoot','shake']:['duck','hop','shoot','shake']));};
+GWC.onclick=()=>{if(!GW.act)gwStart(pick(S.skin?['hop','nod','shoot','shake']:['duck','hop','shoot','shake']));};
 /* Teil zeichnen: Bild 50×44 mit Ursprung bei 3/12, Drehpunkt (ox,oy) */
 function gPart(s,ox,oy,dx,dy,rot,sx=1,sy=1){gc.save();gc.translate(ox+dx,oy+dy);gc.rotate(rot);gc.scale(sx,sy);gc.drawImage(gl(s),-ox-3,-oy-12,50,44);gc.restore();}
 /* Bandende: Welle, die von hinten nach vorn durchläuft */
@@ -4543,7 +4567,7 @@ function gRibbon(x,y,len,a0,ph,c,wd,amp){const N=12,P=[];let px=x,py=y;for(let i
  path();gc.strokeStyle=OL;gc.lineWidth=1.5;gc.lineJoin='round';gc.stroke();gc.fillStyle=c[0];gc.fill();gc.save();gc.clip();gc.strokeStyle=c[1];gc.lineWidth=wd*.9;gc.beginPath();P.forEach(([x,y,a,w],i)=>{const X=x-Math.sin(a)*w,Y=y+Math.cos(a)*w;i?gc.lineTo(X,Y):gc.moveTo(X,Y);});gc.stroke();gc.restore();}
 function gwStep(dt){GW.t+=dt;const t=GW.t;GW.blink-=dt;if(GW.blink<-.14)GW.blink=Math.random()<.22?.12:rnd(1.8,4.6);
  if(GW.lt>0){GW.lt-=dt;}else if(!gwPick)GW.look=null;for(const k in GW.drop)GW.drop[k]+=dt;{const q=setOf();GW.aura=Math.max(q.n>2?.55:0,GW.aura-dt*.35);if(q.n>2)GW.ac=SETC[q.m];}
- if(GW.act){GW.at+=dt;const D={duck:2.1,hop:.75,shoot:1.1,shake:.8,glance:2.2,yawn:1.8}[GW.act];if(GW.at>=D){GW.act=null;GW.next=t+rnd(2.6,5.2);}}else if(t>GW.next&&!gRM){gwStart(pick(S.skin?['shoot','shake','hop']:['glance','glance','shoot','duck','yawn','shake']));}
+ if(GW.act){GW.at+=dt;const D={duck:2.1,hop:.75,shoot:1.1,shake:.8,glance:2.2,yawn:1.8,nod:1.5}[GW.act];if(GW.at>=D){GW.act=null;GW.next=t+rnd(2.6,5.2);}}else if(t>GW.next&&!gRM){gwStart(pick(S.skin?['glance','glance','nod','shoot','shake','hop']:['glance','glance','shoot','duck','yawn','shake']));}
  if(GW.act==='shoot'&&GW.at>.5&&!GW.fired){GW.fired=1;GW.rec=1;const a=GW.gunA;for(let i=0;i<3;i++)gPt(18+Math.cos(a)*12,-4+Math.sin(a)*12,{vx:Math.cos(a)*rnd(22,34),vy:Math.sin(a)*rnd(22,34)-3,r:rnd(.9,1.9),l:1.7,m:1.7});}if(GW.act!=='shoot')GW.fired=0;GW.rec*=Math.exp(-dt*9);
  if(Math.random()<dt*.55)gPt(40,15,{r:rnd(.5,1),vx:rnd(1,3)});
  for(const p of GW.par){p.l-=dt;p.x+=p.vx*dt+(p.k==='b'?Math.sin(t*5+p.r*9)*dt*2:0);p.y+=p.vy*dt;p.vx*=1-1.3*dt;if(p.k!=='b')p.vy+=14*dt;}GW.par=GW.par.filter(p=>p.l>0);
@@ -4559,7 +4583,7 @@ function gwPaint(){const t=GW.t,c=gc,U=GW.U,E=S.eq,sk=S.skin,shl=E.s.leg||E.s.ma
  if(a==='duck'){tuck=gEa(q/.22)*(q<1.3?1:1-gBo((q-1.3)/.6));sq=.05*tuck;}
  if(a==='shake')sh=Math.sin(q*34)*(1-q/.8);if(a==='yawn')roar=Math.sin(Math.min(1,q/1.8)*Math.PI);
  const ds=GW.drop.s,dg=GW.drop.w,dh=GW.drop.h;if(ds>.3&&ds<.75)sq+=Math.sin((ds-.3)/.45*Math.PI*2)*.12*(1-(ds-.3)/.45);if(dg>.3&&dg<.6)sq+=.06*Math.sin((dg-.3)/.3*Math.PI);
- if(dh<.8)hr+=Math.sin(dh*22)*.12*(1-dh/.8);hx+=.7*Math.sin(t*1.05)-tuck*13;hr+=.035*Math.sin(t*1.3+1)+GW.py*.075-roar*.16;
+ if(dh<.8)hr+=Math.sin(dh*22)*.12*(1-dh/.8);if(a==='nod')hr+=Math.sin(Math.min(1,q/1.5)*Math.PI*4)*.13*(1-q/1.7);hx+=.7*Math.sin(t*1.05)-tuck*13;hr+=.035*Math.sin(t*1.3+1)+GW.py*.075-roar*.16;
  const bandY=dh<.42?-15*(1-gBo(dh/.42)):0;
  // Schatten
  c.fillStyle='rgba(20,12,0,.32)';c.beginPath();c.ellipse(18,29.4,19-hop*.7,2.8-hop*.12,0,0,7);c.fill();
@@ -4584,7 +4608,7 @@ function gwPaint(){const t=GW.t,c=gc,U=GW.U,E=S.eq,sk=S.skin,shl=E.s.leg||E.s.ma
  }
  // Panzer: atmet, fällt beim Anlegen von oben
  const sy=(1+.016*br)*(1-sq),sx=(1+.007*br)*(1+sq*.7),fall=ds<.34?-34*(1-gEa(ds/.34)*gEa(ds/.34)):0,top=20-(20-1.4)*sy+by;
- c.save();c.globalAlpha=ds<.34?Math.min(1,ds*8):1;if(sk){c.translate(17.5,29);c.scale(sx,sy);c.rotate(sh*.04);c.translate(-17.5,-29);gwSkin(c,t);}else gPart('s:'+shl,17.5,22,0,by*.45+fall,sh*.03,sx,sy);c.restore();
+ c.save();c.globalAlpha=ds<.34?Math.min(1,ds*8):1;if(sk){c.translate(17.5,29);c.scale(sx,sy);c.rotate(sh*.04);c.translate(-17.5,-29);gwSkin(c,t,hr*1.25+GW.px*.03,hx+GW.px*.9,by*.75,br,hop);}else gPart('s:'+shl,17.5,22,0,by*.45+fall,sh*.03,sx,sy);c.restore();
  // Bandenden
  {const kx=27.4+hx*.45,ky=9.4+by*.75+bandY*.8;if(tuck<.5&&!sk){const w=dh<1.2?1+(1.2-dh)*1.2:1,C=[HB[bnd].c,HB[bnd].d];gRibbon(kx,ky,11.5,-2.95+hop*.07,0,C,1.25,.3*w);gRibbon(kx,ky,9.5,-2.5+hop*.07,1.7,C,1.2,.34*w);c.fillStyle=C[0];c.strokeStyle=OL;c.lineWidth=.9;c.beginPath();c.ellipse(kx,ky,1.35,1.75,.3,0,7);c.fill();c.stroke();}}
  // Waffe
@@ -4611,7 +4635,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.81</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.82</b></div></div>'
   +'<div class="mgr" style="margin-top:10px"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSave">💾 Spielstände<em>›</em></button></div>'
   +sndRows()
   +'<div class="mft">Turtle Recall · Pete GameStudios<small>Dein Spielstand liegt nur auf diesem Gerät – sichere ihn ab und zu.</small>'+(ios?'<small>Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ – dann startet das Spiel wie eine App.</small>':'')+'</div>';
