@@ -1,5 +1,5 @@
 /* Turtle Recall – Offline-Speicher. Bei jedem Update die Versionsnummer erhöhen! */
-const CACHE='turtle-recall-v0.82';
+const CACHE='turtle-recall-v0.83';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/icon-maskable-192.png','./icons/apple-touch-icon.png','./fonts/Bangers-Regular.ttf','./fonts/LilitaOne-Regular.ttf'];
 // Stimme und Musik: eigener Speicher, bleibt bei Updates erhalten. Geaenderte Datei = neuer Dateiname!
 const VOC='turtle-recall-ton',VO=['./vo/intro.mp3','./vo/end.mp3','./vo/m-intro.mp3','./vo/m-end.mp3'];
