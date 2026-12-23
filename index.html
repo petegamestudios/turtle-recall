@@ -2781,7 +2781,43 @@ function baseTurtle(g,k,fl,P){const hb=P.hb&&HB[P.hb],bd=hb||{c:'#d8322e',d:'#7a
  const dk=P0(BSK);bFoot(g,11.4-u*.8,-.2,dk);bFoot(g,26.4+u*.8,-.2-(fl?.6:0),dk);N(g,'M4 18L31 18Q31 23.4 26 24L9 24Q4 23.4 4 18Z','#d9c07a',{lw:1.1});bTail(g);bFoot(g,4.2+u*.8,fl?-.8:0);bFoot(g,22.2-u*.8,fl?0:-.8);
  bHead(g);if(!SNB)hbHead(g,hb||HB.std);bEye(g,0,0,0);bMouth(g);bShell(g,k);}
 const P0=c=>P(c)[1];
-return {Q:Object.assign({},Q0,Q1,Q2,Q3,Q4,Q5),eyeAt,bEye,baseTurtle,bShell,bHead,bTail,bFoot,BH,BSK,darkSk:P0(BSK)};})();
+/* ---- Glanz: gezeichnet und live über die fertige Figur, ohne Einzelbilder ---- */
+const hsh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);};
+const clipP=(g,d,f)=>{g.save();g.clip(d instanceof Path2D?d:NP(d));g.clip(NP('M-40 -40L80 -40L80 17.6L34.8 17.6Q16 19.5 -1.2 17.6L-40 17.6Z'));f();g.restore();};
+/* Lichtstreifen: alle per Sekunden von links nach rechts, harte Kanten */
+const gStreak=(g,T,d,per=3.6,c='#ffffff',a=.62)=>{const u=(T%per)/1.05;if(u>=1)return;const x=-12+u*52,k=Math.min(1,Math.sin(u*Math.PI)*2.2);clipP(g,d,()=>{g.globalAlpha=a*k;F(g,`M${x} 21L${x+5.4} 21L${x+13} -3L${x+7.6} -3Z`,c);g.globalAlpha=a*k*.85;F(g,`M${x+7.2} 21L${x+8.8} 21L${x+16.4} -3L${x+14.8} -3Z`,c);});};
+/* Sterne blitzen an wechselnden Stellen auf */
+const gStars=(g,T,n,cs,z=3,sp=.62,box=[4,3,26,15])=>{for(let i=0;i<n;i++){const q=T*sp*(1+(i%3)*.16)+i*.41,k=Math.floor(q),p=q-k;if(p>.42)continue;const v=Math.sin(p/.42*Math.PI),r=z*(.65+hsh(i,k+9)*.5)*v;if(r>.15)spark(g,box[0]+hsh(i,k)*box[2],box[1]+hsh(i,k+4)*box[3],r,cs[(i+k)%cs.length]);}};
+/* leuchtende Linien atmen */
+const gPulse=(g,T,d,c,w,sp=2.6,clip)=>{const v=.5+.5*Math.sin(T*sp),f=()=>{g.globalAlpha=.42*v;L(g,d,w*3.6,c);g.globalAlpha=.9*v;L(g,d,w*.75,'#ffffff');g.globalAlpha=1;};g.save();clip?clipP(g,clip,f):f();g.restore();};
+/* Lichtpunkt wandert auf einer Linie */
+const gRun=(g,T,d,c,w,len,sp)=>{g.save();g.setLineDash([2.6,len]);g.lineDashOffset=-T*sp;g.globalAlpha=.55;L(g,d,w*3,c);g.globalAlpha=1;L(g,d,w,'#ffffff');g.restore();};
+const HL='M9.6 3.6L11 12L3.4 14M11 12L18 15L17 21M18 15L22 9L17.6 1M22 9L30 11L31.4 20M30 11L33 9',LV='M17.4 -1Q15 5 18.6 8.4Q21.4 12 18 20M16.8 5Q10 8 9.4 12Q9.4 16 6 20M19.4 9.4Q26 11 26.4 14.6Q27 18 30 20',OB='M7 6.4L12 10L9 20M10 2.4L7 6.4M17 3L22 8L12 10M27 5.4L22 8L26 14L18 20M31.6 8.6L26 14L33 17',W='#ffffff';
+const GLZ={
+ gold:(g,T,d)=>{gStreak(g,T,d,3.4,'#fff6c8',.7);gStars(g,T,3,[W,'#fff2a0'],3.2);},
+ chrom:(g,T,d)=>gStreak(g,T,d,2.8,W,.8),
+ titan:(g,T,d)=>{gStreak(g,T,d,3.4,W,.55);gStreak(g,T-.32,d,3.4,'#8affff',.45);},
+ rosegold:(g,T,d)=>{gStreak(g,T,d,3.8,'#fff4ec',.7);gStars(g,T,2,[W],2.6);},
+ damast:(g,T,d)=>gStreak(g,T,d,4.6,W,.5),
+ diamant:(g,T,d)=>{gStreak(g,T,d,3,W,.6);gStars(g,T,6,[W,'#c8f8ff','#f0dcff'],3.8,.7,[0,-4,33,22]);},
+ diamantstaub:(g,T,d)=>{gStreak(g,T,d,3.6,W,.5);gStars(g,T,6,[W,'#dfe8ff'],3.4,.7,[-2,-6,34,24]);},
+ roseglitter:(g,T,d)=>clipP(g,d,()=>gStars(g,T,9,[W,'#ffd0de','#ffe0ea'],2.8,.75,[3,1,28,17])),
+ hologlitter:(g,T,d)=>{gStreak(g,T,d,3.2,W,.5);clipP(g,d,()=>gStars(g,T,9,[W,'#fff2b0','#ffc8ec','#c8fff4'],2.8,.75,[3,0,28,18]));},
+ goldglitter:(g,T,d)=>{clipP(g,d,()=>gStars(g,T,9,[W,'#fff6c8'],2.8,.75,[3,0,20,18]));gStars(g,T+3,2,[W],2.4,.5,[33,-9,8,8]);},
+ neontiger:(g,T,d)=>{gPulse(g,T,'M10 15Q11 12 10.4 9.4M25.4 16.4Q24.6 12.6 25.6 9','#ffc23a',1,3,d);gPulse(g,T+1,'M-6.4 20.4L-3.4 16M-10 12L-4.4 11M-11.4 7.4L-7 3.8','#ff8a2a',.8,3);},
+ neoncircuit:(g,T,d)=>{const p='M17.6 9L17.6 14L14 17.6M6 18L6 13.4L8.4 11M28 18L28 14.4M13 6L15 4.6L20 4.6';gPulse(g,T,p,'#2ef0e0',.65,3,d);gRun(g,T,'M1 20.4Q16 22 33 20.2','#2ef0e0',.7,15,13);const v=.5+.5*Math.sin(T*4);g.save();g.globalAlpha=v;O(g,34,-3,1.1,'#ffc8f4');g.globalAlpha=1;g.restore();},
+ neonwave:(g,T,d)=>clipP(g,d,()=>{const k=(T*.5)%1;g.save();g.globalAlpha=.9;for(let i=0;i<3;i++){const q=(k+i)/3,y=14.7+Math.pow(q,1.8)*6;L(g,`M-2 ${y}L38 ${y}`,.3+q*.5,'#a8fff6');}g.globalAlpha=.25+.25*Math.sin(T*2.4);O(g,17.4,12,7.4,'#fff2a0');g.restore();gStars(g,T,4,[W],1.8,.6,[4,2,26,7]);}),
+ neonring:(g,T,d)=>clipP(g,d,()=>{[['#2ef0e0',6.9],['#ff3ab4',5.4],['#ffd23f',4.1]].forEach(([c,r],i)=>gPulse(g,T-i*.5,circ(16,13.6,r),c,.6,4));g.save();g.translate(16,13.6);g.rotate(T*2.2);g.globalAlpha=.3;F(g,'M0 0L-2.4 -8.2L2.4 -8.2ZM0 0L-2.4 8.2L2.4 8.2Z','#fff');g.restore();}),
+ hoelle:(g,T,d)=>gPulse(g,T,HL,'#ff9a1e',1.4,2.4,d),
+ lava:(g,T,d)=>{gPulse(g,T,LV,'#ffae1e',1.6,1.8,d);},
+ obsidian:(g,T,d)=>{gPulse(g,T,OB,'#c86aff',.9,2.2,d);gStreak(g,T,d,4.6,'#e8c8ff',.4);},
+ galaxis:(g,T,d)=>{clipP(g,d,()=>gStars(g,T,8,[W,'#ffe2a0','#e8c8ff'],2.2,.55,[3,0,28,18]));gRun(g,T,'M-9.2 10.6Q-10.4 14 3 17.5Q20 21.5 36 20.7','#ffffff',.9,46,15);},
+ disco:(g,T,d)=>clipP(g,d,()=>{const b=Math.floor(T*3);for(let j=0;j<7;j++){const k=b-(j%2),r=Math.floor(hsh(j,k)*5.99),i=Math.floor(hsh(j+20,k)*7)-3,y=1+r*3.4,w=(r+1.6)*1.02,v=1-((T*3)%1)*.5-(j%2)*.4;g.globalAlpha=Math.max(0,v);F(g,`M${17.4+(i-.5)*w} ${y}L${17.4+(i+.5)*w} ${y}L${17.4+(i+.5)*(w+1.02)} ${y+3.4}L${17.4+(i-.5)*(w+1.02)} ${y+3.4}Z`,['#ffffff','#fff2a0','#ff9ad8','#8af4ff'][(j+b)%4]);}g.globalAlpha=1;gStars(g,T,3,[W],3.4,.8);})
+};
+const gleam=(id,g,T)=>{const f=GLZ[id];if(f){g.save();f(g,T,DOM[id]||DM.round);g.restore();}};
+const DOM={gold:DM.low,chrom:DM.low,titan:DM.facet,damast:'M1.4 19.4Q1.6 10.4 7 5.4Q11.6 -.2 17.6 -.2Q23.6 -.2 28 5.4Q32.8 11.4 33.4 19.4Z',diamant:'M.4 19.6L2 11.4L8.4 4.6L13 .4L22.4 .4L27 4.6L32.6 11.4L34 19.6Z',diamantstaub:DM.facet,roseglitter:DM.high,hologlitter:DM.high,goldglitter:DM.high,neontiger:DM.low,neoncircuit:DM.facet,neonring:DM.low,hoelle:DM.facet,lava:DM.point,obsidian:'M.6 19.6L1.4 12L7 6.4L10 2.4L17 3L22.4 .4L27 5.4L31.6 8.6L33.6 19.6Z',galaxis:DM.high};
+for(const k in DOM)DOM[k]=NP(DOM[k]);
+return {gleam,Q:Object.assign({},Q0,Q1,Q2,Q3,Q4,Q5),eyeAt,bEye,baseTurtle,bShell,bHead,bTail,bFoot,BH,BSK,darkSk:P0(BSK)};})();
 const S2=NEU.Q;
 /* ---- Bilder je Skin, Auflösung und Zeitpunkt ---- */
 const S2C={};
@@ -2797,7 +2833,7 @@ const s2on=()=>S.skin&&S2[S.skin]?S.skin:null;
 /* Bilder nach und nach vorab berechnen, damit nichts ruckelt; bis dahin das nächstliegende fertige Bild */
 function s2warm(C){if(C.run)return;C.run=1;const D=S2[C.id];if(!D.back&&!D.front)return;let i=0;const step=()=>{if(!Object.values(S2C).includes(C))return;while(i<C.n&&C.f[i])i++;if(i>=C.n)return;s2frame(C,i);setTimeout(step,C.slot?22:14);};setTimeout(step,20);}
 /* zeichnet die ganze Schildkröte; c steht mit Einheit 1 auf dem Panzer-Ursprung (0,0) */
-function s2draw(c,id,fr,T,q,n){const C=s2get(id,q,n),i=Math.floor((T/S2T%1)*n)%n;let F=C.f[i];if(!F){for(let k=1;k<n&&!F;k++)F=C.f[(i-k+n)%n];if(!F)F=s2frame(C,i);}if(n>1)s2warm(C);for(const im of[F[0],C.b[fr],F[1]])if(im)c.drawImage(im,-S2X,-S2Y,S2W,S2H);}
+function s2draw(c,id,fr,T,q,n){const C=s2get(id,q,n),i=Math.floor((T/S2T%1)*n)%n;let F=C.f[i];if(!F){for(let k=1;k<n&&!F;k++)F=C.f[(i-k+n)%n];if(!F)F=s2frame(C,i);}if(n>1)s2warm(C);for(const im of[F[0],C.b[fr],F[1]])if(im)c.drawImage(im,-S2X,-S2Y,S2W,S2H);if(n>1&&!gRM)NEU.gleam(id,c,T);}
 /* ---- Baukasten: SVG-Pfade, Muster, Teilchen ---- */
 const s2P={},s2path=d=>s2P[d]||(s2P[d]=new Path2D(d));
 const s2f=(g,f)=>Array.isArray(f)?s2l(g,...f):f;
@@ -4734,7 +4770,7 @@ function checkOffline(){
 }
 function menuModal(){const m=$('modal');m.classList.remove('sheet');const box=$('box');const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
   box.innerHTML='<div class="mtop"><h2>MENÜ</h2><button class="mx" id="mClose" aria-label="Schließen">✕</button></div>'
-  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.83</b></div></div>'
+  +'<div class="msc"><div><small>Beste Stufe</small><b>'+fmt(S.best)+'</b></div><div><small>Vermächtnisse</small><b>'+fmt(S.runs)+'</b></div><div style="text-align:right"><small>Version</small><b id="verTap">0.84</b></div></div>'
   +'<div class="mgr" style="margin-top:10px"><button class="mit" id="mStat">📊 Statuswerte<em>›</em></button><button class="mit" id="mHelp">❓ Hilfe<em>›</em></button><button class="mit" id="mSave">💾 Spielstände<em>›</em></button></div>'
   +sndRows()
   +'<div class="mft">Turtle Recall · Pete GameStudios<small>Dein Spielstand liegt nur auf diesem Gerät – sichere ihn ab und zu.</small>'+(ios?'<small>Tipp: In Safari „Teilen“ → „Zum Home-Bildschirm“ – dann startet das Spiel wie eine App.</small>':'')+'</div>';
