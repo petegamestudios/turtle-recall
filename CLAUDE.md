@@ -5,6 +5,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 ## Arbeitsablauf (wichtig)
 - Wünsche und Fehler erst als **Aufgabenliste** sammeln, nichts vorab programmieren.
 - Gebaut wird erst, wenn Patrick **„erstellen“** schreibt. „erstellen“ heißt: bauen, testen und **direkt auf `main` pushen** (live über GitHub Pages).
+- Ist ein Paket bereit, Patrick eine **Auswahl zum Antippen** zeigen („Erstellen“ / „Noch sammeln“), statt ihn das Wort tippen zu lassen. Ein Tipp auf „Erstellen“ gilt wie das Wort.
 - Fehler sofort als kleines Paket, Neuerungen bündeln (3–6 Punkte, große nicht mit vielen großen).
 - Von nicht empfohlenen Umsetzungen begründet abraten (Vor-/Nachteile), Patrick entscheidet.
 - Gründlich nachdenken, damit keine Nacharbeit nötig ist. Bei Unsicherheit erst eine Vorschau zeigen.
@@ -17,7 +18,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.79</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.80</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -30,6 +31,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `STORE=true`: Entwicklermodus ist aus.
 - Grafik v0.71: `farScene(z,Z)` (ferne Kulissen, in `BGF` eingebacken), `softBlur()` statt `ctx.filter` (Safari), `drawLight()` (Strahlen, Leuchten, Teilchen in einem 1/6-Canvas), `shellLight()`. Nichts davon zusätzlich pro Bild zeichnen (Leistung).
 - Album > Skins: Karten nur für offene Serien, Bilder werden nach und nach gezeichnet (`data-pv`). Titel passen sich mit `bnFit()` an. Zeitraffer gilt nicht in Prüfungen. `window.__save` für den Service-Worker-Block.
+- Bildschirm-Bewegung v0.80: `camStep(dt)` läuft einmal je Bild in Echtzeit und glättet den Schwenk (`camV`, gelesen über `camX()`); Hintergrund-Animationen nutzen `bgT` statt `time`, damit sie bei ⏩×3 nicht schneller laufen. `calm()` = Schalter „Bildschirm-Bewegung“ (`S.snd.shake`) aus oder `fastRun()`: kein Wackeln, kein Schwenk. `shake(t,m)` klingt gleichmäßig ab, schwächere Stöße verlängern nichts.
 - Fähigkeiten-Grafik v0.79 (`ab2…`/`a2…`, Block vor `activate()`): Figuren als Vektor-Funktionen `a2opa/a2gull/a2phone/a2sub/a2whale/a2master/a2jelly`, zwischengespeichert über `a2spr()`; Symbole `a2ic` → `AB_URL` (32×32); Farbe je Fähigkeit `ABC`. Ablauf: `ab2Start(id)`, `ab2Upd(dt)`, `ab2Clear()`. Zeichnen: `ab2Back()` hinter, `ab2Front()` vor der Schildkröte, `ab2Fx()` auf der Leucht-Ebene, `ab2Rocket()` statt der Schildkröte. Teilchen: Comic-Wolken `a2puff()`, Einzelteile `a2bit()` (`A2BIT`: Feder, Pommes, Note, Herz …), Bodenrisse `abDe`. `ab2Dance()` lässt den Müll in der Disco tanzen. Nur Optik, Schaden/Dauer stehen weiter in `activate()`/`updateAbilities()`. `drawMaster()` nutzt dieselbe Figur (Geschichte, Tutorial).
 - Skins v0.78 (`S2`): Jeder Skin außer Lexy ist ein Eintrag in `S2` (auch die 5 aus `TRIALS`): `pal` (Farben der Schildkröte), Panzer über `shell(A,H,M,E)` (Farbe, Höhe, Metall/Glanz, Leuchten malen) oder `pix:px((x,y)=>[r,g,b,metall,glanz,höhe,leuchten,r,g,b,phase])`, dazu `back/front` (Teile hinter/vor der Schildkröte), `over` (Animation auf der Kuppel), `orb` (kreist herum), `fx(T,P)` (Funken), `post` (Nachbearbeitung). `s2shell()` rechnet Relief und Licht je Bildpunkt; Bilder werden mit `s2warm()` nach und nach vorab berechnet (`S2C`, `S2N` Bilder je 2,4 s, bei `LQ()` 18 und ohne Funken). Zeichnen immer über `s2draw()`. Maße: Schildkröte 42×30, Kopf x 25–42, Auge 36/12,8, Waffe sitzt oben in der Mitte der Kuppel. Formen mit `V(g,'SVG-Pfad',Füllung,{sh,in,lw})`, Text auf dem Panzer braucht `txt:1` (wird für links gespiegelt gerechnet, `S2F`). Je seltener, desto mehr: Episch = Relief + Kopfteil, Legendär = eigene Form, Mythisch = eigener Effekt. Alte Routinen (`drawASkin`) nur noch für Lexy. Skin `synth` heißt jetzt „Tiefseetaucher“.
 - Fenster-Stil v0.77: Kopf immer Titel + ✕ in einer Zeile (`.mtop` mit `.mx` oder Blatt mit `.xbtn` + `.atitle`), Guthaben links oben (`.sbar .ppill`), Reiter `.seg/.rseg/.tabs` einheitlich. 🪙/🫧 im Text werden über `icx()` zu den gezeichneten Symbolen. Begriffe: nur „Beste Stufe“ und „Große Flut“. Menü: oben Statuswerte/Hilfe/Spielstände, dann Ton, der Rest eingeklappt (`.mdet`); Löschen liegt unter Spielstände. `frameCap()`: Pause 20, Geschichte 5 Bilder/s. Große Zahlen immer mit `fmt()`.
