@@ -18,7 +18,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.87</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.88</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -54,7 +54,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen. Punkte `riffZCan()`, „Alles kaufen“ `riffPlan(z)` (nur offenes Biom, günstigstes zuerst). Level-Schwelle `riffGate()` = Freischaltstufe + `RGATE`(80, Riff komplett vor Stufe 1000 = Endboss, danach Endlos-Modus) × Level.
 - Geschoss-Skins `PSK` / `S.pskin` (Album > Skins), Farbsehen `S.snd.cb` / `cbApply()`. Tester-Skins: Serie `tester` in `ASKINS`, nur per Code (`SKCODES` = FNV-Hash → Skin-ID, `skRedeem()`, `S.codes`), Code-Feld in Album > Skins. Lexy-Code: LEXY-W7K3. Zeitraffer ⏩×3 nach Vermächtnis bis `S.prevBest` (`fastRun()`): ohne Boss-Bildschirme. Sprüche-Schalter `S.snd.quip` / `quipOn()`. PC: E/F = Fähigkeit 1/2.
 - Fähigkeiten `ABS` (Perlen-Shop), Preis über `AB_RS`, Mindeststufe `AB_MIN`. Max-Level `ABMAX`=25 (Preis ab Lv 10 nach Perlen-Ertrag, Dauer/Anzahl-Effekte gedeckelt bei Lv 10). Effekte: Ringe `abR`/`abRing()`, Herzen `abH`, `LQn()` halbiert Partikel bei schwachen Geräten. Meister Panzerbart: `pz` / `pzGold()` / `a2master`.
-- Erwachen legendärer Waffen: `S.aw[leg]` (0–3 Sterne, dauerhaft, übersteht Sintflut), `AW()/AWM()/awDup()/awCost()/awaken()`, Duplikate = `S.album[leg]-1` (Nachbauen zählt nicht), ab Stufe `AWMIN=250`. Perlenpreis `awCost()` = max(alt, Perlen-Ertrag × 0,5/1,5/5).
+- Verschmelzen v0.88 (ersetzt Erwachen, keine Perlen mehr, Wunsch von Patrick: **nur gleiche Teile**): zwei gleiche Legendäre (Waffen und Panzer) ziehen oder Knopf → Bestätigung `mgHtml()` → `mgDo()`. `S.cp[leg]` = Kopien (dauerhaft), Sterne `S.aw[leg]` bei 1/3/6 Kopien (`cpStars`), je Stern +25 % Schaden bzw. Leben (`AWM()`), Waffen zusätzlich stärkerer Effekt über `AW()`. `cpSync()` schreibt Funde gut, die es nicht mehr gibt (nach Vermächtnis/Flut): Kopien = `S.album[leg]-1` minus gleiche Teile in der Hand. Jeder legendäre Fund muss deshalb über `addLoot()` laufen. Nachgebaute (`it.rb`) zählen nicht. Ziehen: `mgLift/mgMove/mgEnd`, Zustand `GZ.drag`.
 - Werkstatt (eine Liste je Marke): `S.ws={lv:{marke},scrap}`, Panzer `wsH/wsRg/wsRed/wsCo`, `sRed()` (bleibt bei Sintflut), `wsL/wsD/wsR/wsJam/wsCost`, Schrott von Bossen (`addScrap`) und Waffenverkauf (`sellGain`, `scrapOf`), Fenster `wsModal()`, Knopf `wsBtn` ab Stufe 30.
 - Meerestiere `PETS` / `S.pets`, Futter `S.petF[seltenheit]` (Funde über MAX, `petFeed()`), Pech-Sicherung `S.petP` (spätestens jeder 40. Boss), Expeditionen `S.exp`, Labor `LAB` / `S.lab`.
 - iOS 26 zeichnet bei Home-Bildschirm-Web-Apps einen Streifen unten nicht. **Keine eigene Höhenberechnung** (`#app` bleibt `position:fixed; top:0; bottom:0`), sonst wird die Upgrade-Leiste abgeschnitten.
