@@ -18,7 +18,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.97</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.98</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -52,6 +52,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Intro/Endszene v0.74 (Anime-Stil): `story('intro'|'end',nochmal)`, Texte und Zeiten in `STX` (Sekunden der Aufnahme), Szenen in `SC`, Anime-Mittel `slam/focus/streak/burst2/aura/panel/eyes/still`. Dateien `STV`: Stimme „Reinhardt Ego“ `vo/intro.mp3`, `vo/end.mp3` (Lautstärke 0.46 in `speak()`), Musik `vo/m-intro.mp3`, `vo/m-end.mp3` (Eleven Music, 70 bpm, auf die Szenenzeit geschnitten; `mplay()` senkt sie beim Sprechen). **Szenenzeiten `d` nie ohne neuen Musikschnitt ändern.** Tondateien liegen im Service Worker in einem eigenen Speicher `turtle-recall-ton`, der Updates überlebt: **geänderte Datei = neuer Dateiname** (in `STV` und `sw.js`). Ende über `theEnd()` nach Boss 1000, beides in Menü > Hilfe. `stRun()` wartet am iPhone auf die Tonfreigabe. CSS-Klasse `.stbar` (nicht `.sbar`, die gehört dem Album). Keine schnellen Blitze (max. 3 je Sekunde).
 - Tutorial v0.72: `TUT` (Bereich, Stufe `st`, Bedingung `c`, Text `t`, Schritte `s` = [Öffnen, Selektor, Hinweis]), gesehen in `S.tut`. `tutTick()` zeigt Karten nur in ruhigen Momenten (kein Boss, Prüfung, Zeitraffer, Fenster), mind. 45 s Abstand. Schalter `S.snd.tut`, Nachlesen in `helpModal()`. **Neue Spielbereiche immer auch in `TUT` eintragen.**
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
+- Licht auf Figuren v0.98 (Wunsch von Patrick: nicht glänzend): `lit()` dunkelt nur sanft nach unten ab, **kein heller Rand, kein Lichtfleck** über fertigen Figuren, der schwarze Umriss bleibt sauber. Licht und Schatten sind in den Figuren selbst gezeichnet. `shellLight()` nur ganz schwach. Bodenschatten für Schildkröte und Müll über `gShadow(x,y,rx,ry,a)`. Der Glanz besonderer Skins (`GLZ`) bleibt.
 - Kein „+Pfand“-Text beim Einsammeln (v0.97, Wunsch von Patrick: Texte dürfen die Schildkröte nicht verdecken). Rückmeldung nur über Ton, Funken und Power-Anzeige.
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen. Punkte `riffZCan()`, „Alles kaufen“ `riffPlan(z)` (nur offenes Biom, günstigstes zuerst). Level-Schwelle `riffGate()` = Freischaltstufe + `RGATE`(80, Riff komplett vor Stufe 1000 = Endboss, danach Endlos-Modus) × Level.
