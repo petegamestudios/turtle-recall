@@ -18,7 +18,7 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - `manifest.webmanifest`, `icons/`, `fonts/` (Bangers, Lilita One lokal eingebunden).
 
 ## Versionen
-- Versionsnummer steht im Menü: `<b id="verTap">0.98</b>` und muss mit `sw.js` übereinstimmen.
+- Versionsnummer steht im Menü: `<b id="verTap">0.99</b>` und muss mit `sw.js` übereinstimmen.
 - Zählung ab 0.36 (Store-Version). 1.0 = öffentlicher Store-Start.
 - Commit-Nachricht: `vX.XX: Kurztitel` plus Stichpunkte auf Deutsch.
 
@@ -53,6 +53,8 @@ Idle-Game (Unterwasser, jugendfrei) von **Pete GameStudios**. Entwickler: Patric
 - Tutorial v0.72: `TUT` (Bereich, Stufe `st`, Bedingung `c`, Text `t`, Schritte `s` = [Öffnen, Selektor, Hinweis]), gesehen in `S.tut`. `tutTick()` zeigt Karten nur in ruhigen Momenten (kein Boss, Prüfung, Zeitraffer, Fenster), mind. 45 s Abstand. Schalter `S.snd.tut`, Nachlesen in `helpModal()`. **Neue Spielbereiche immer auch in `TUT` eintragen.**
 - 2,5D: `D25`, Hintergrund-Ebenen `BGL/BGF`, Lichtmuster `drawCaus()`, Licht je Biom `LZ` / `zoneFloor()`.
 - Licht auf Figuren v0.98 (Wunsch von Patrick: nicht glänzend): `lit()` dunkelt nur sanft nach unten ab, **kein heller Rand, kein Lichtfleck** über fertigen Figuren, der schwarze Umriss bleibt sauber. Licht und Schatten sind in den Figuren selbst gezeichnet. `shellLight()` nur ganz schwach. Bodenschatten für Schildkröte und Müll über `gShadow(x,y,rx,ry,a)`. Der Glanz besonderer Skins (`GLZ`) bleibt.
+- Farbstimmung je Biom v0.99: Grundfarben in `ZONES` (`w` Wasser, `r` Felsen, `s` Sand), Strahlenfarbe `RAYC`, dazu `MOOD[z]` (`gl` Gegenlicht, `ms` Dunst zwischen den Ebenen, `vg` Farbe der dunklen Ecken). Alles wird in `BGpost()` einmal in die Hintergrund-Ebenen eingebacken, nichts pro Bild. **Jedes Biom hat eine eigene Hauptfarbe** (Riff türkisblau, Kelp gelbgrün, Mangroven bernstein, Schiffsfriedhof violett, Hafen petrol, Eismeer eisblau, Tiefsee nachtblau, Vulkan rot, Gift oliv, Plastikinsel mint); neue Biome dürfen keine davon wiederholen. Test `fs.py` zeigt alle zehn nebeneinander.
+- Schrift auf Panzern und Waffen v0.99: immer über `txt()` im Modul `NEU`, gespiegelt gezeichnet mit `NEU.mir(true,f)`. Legendäre Waffen mit Schrift in `LGTXT` eintragen.
 - Kein „+Pfand“-Text beim Einsammeln (v0.97, Wunsch von Patrick: Texte dürfen die Schildkröte nicht verdecken). Rückmeldung nur über Ton, Funken und Power-Anzeige.
 - Leistung: `LQ()` (schwaches Gerät, Akku sparen oder automatische Stufe `PERF_LOW`).
 - Riff: `RIFF`, 10 Stufen (`RMAX`), ein Riff pro Biom (`S.riff` / `S.riffB`), Freischaltung in `ZORDER`-Reihenfolge ab 50 % des vorherigen. Punkte `riffZCan()`, „Alles kaufen“ `riffPlan(z)` (nur offenes Biom, günstigstes zuerst). Level-Schwelle `riffGate()` = Freischaltstufe + `RGATE`(80, Riff komplett vor Stufe 1000 = Endboss, danach Endlos-Modus) × Level.
